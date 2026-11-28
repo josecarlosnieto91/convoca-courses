@@ -1,3 +1,9 @@
+## [0.26.2] — 2026-11-28
+
+### Seguridad
+
+- **CSV sin fórmulas (#62)**: una única función `Csv::celda()` neutraliza `=`, `+`, `-`, `@`, tabulador y retorno de carro al inicio; acta, export de acta e informes pasan por ella. El texto visible no cambia.
+
 ## [0.26.1] — 2026-11-28
 
 ### Corregido
