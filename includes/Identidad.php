@@ -290,7 +290,20 @@ class Identidad {
 	 * @return string
 	 */
 	public static function firma_cookie( int $id, int $expira ): string {
-		return hash_hmac( 'sha256', $id . '|' . $expira, self::secreto() );
+		$semilla = (string) get_option( 'convoca_identidad_sesion_' . $id, '' );
+		return hash_hmac( 'sha256', $id . '|' . $expira . $semilla, self::secreto() );
+	}
+
+	/**
+	 * Invalida en servidor todas las cookies de una identidad.
+	 *
+	 * @param int $id Identidad.
+	 * @return void
+	 */
+	public static function cerrar_sesion( int $id ): void {
+		if ( $id > 0 ) {
+			update_option( 'convoca_identidad_sesion_' . $id, bin2hex( random_bytes( 16 ) ), false );
+		}
 	}
 
 	/**
