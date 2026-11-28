@@ -1,3 +1,9 @@
+## [0.26.4] — 2026-11-28
+
+### Corregido
+
+- **dos cursos de la misma identidad (#57)**: `find_por_identidad()` filtra también por curso en la consulta; ya no se queda con la primera matrícula de la persona y descarta la del curso abierto.
+
 ## [0.26.3] — 2026-11-28
 
 ### Corregido

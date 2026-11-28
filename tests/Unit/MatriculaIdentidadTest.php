@@ -7,6 +7,8 @@
 
 namespace Convoca\Courses\Tests;
 
+use Convoca\Courses\CPT_Base;
+use Convoca\Courses\CPT_Matricula;
 use Convoca\Courses\Enrollment;
 use Convoca\Courses\Identidad;
 use PHPUnit\Framework\TestCase;
@@ -107,5 +109,24 @@ final class MatriculaIdentidadTest extends TestCase {
 
 		$this->assertNotEmpty( $fila['verificado'] );
 		$this->assertNotSame( '0000-00-00 00:00:00', $fila['verificado'] );
+	}
+
+	/**
+	 * Dos cursos de la misma identidad: cada búsqueda devuelve su matrícula.
+	 */
+	public function test_dos_cursos_devuelven_su_matricula(): void {
+		$id = 7;
+		foreach ( array(
+			901 => 10,
+			902 => 20,
+		) as $mid => $course ) {
+			$GLOBALS['convoca_test_post_types'][ $mid ]                                 = CPT_Matricula::TYPE;
+			$GLOBALS['convoca_test_meta'][ $mid ][ Identidad::META_MATRICULA ]          = (string) $id;
+			$GLOBALS['convoca_test_meta'][ $mid ][ CPT_Base::META_PREFIX . 'curso_id' ] = (string) $course;
+			$GLOBALS['convoca_test_meta'][ $mid ][ CPT_Base::META_PREFIX . 'estado' ]   = 'activa';
+		}
+
+		$this->assertSame( 901, Enrollment::find_por_identidad( $id, 10, true ) );
+		$this->assertSame( 902, Enrollment::find_por_identidad( $id, 20, true ) );
 	}
 }
