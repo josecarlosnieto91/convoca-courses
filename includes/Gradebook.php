@@ -280,8 +280,7 @@ class Gradebook {
 		$salida = array();
 
 		foreach ( $fields as $field ) {
-			$valor    = (string) $field;
-			$salida[] = '"' . str_replace( '"', '""', $valor ) . '"';
+			$salida[] = Csv::celda( (string) $field );
 		}
 
 		return implode( ';', $salida );
