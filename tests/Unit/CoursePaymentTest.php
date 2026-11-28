@@ -26,7 +26,7 @@ class CoursePaymentTest extends TestCase {
 			'gratuito con gateway' => array( 0.0, true, false ),
 			'gratuito sin gateway' => array( 0.0, false, false ),
 			'de pago con gateway'  => array( 25.0, true, true ),
-			'de pago sin gateway'  => array( 25.0, false, false ),
+			'de pago sin gateway'  => array( 25.0, false, true ),
 			'precio negativo'      => array( -5.0, true, false ),
 			'precio muy bajo'      => array( 0.01, true, true ),
 		);

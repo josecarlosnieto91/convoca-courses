@@ -8,6 +8,7 @@
 namespace Convoca\Courses\Tests;
 
 use Convoca\Courses\CPT_Base;
+use Convoca\Courses\CPT_Curso;
 use Convoca\Courses\CPT_Matricula;
 use Convoca\Courses\Enrollment;
 use Convoca\Courses\Identidad;
@@ -128,5 +129,46 @@ final class MatriculaIdentidadTest extends TestCase {
 
 		$this->assertSame( 901, Enrollment::find_por_identidad( $id, 10, true ) );
 		$this->assertSame( 902, Enrollment::find_por_identidad( $id, 20, true ) );
+	}
+
+	/**
+	 * Curso de pago: la matrícula nace pendiente y sin acceso.
+	 */
+	public function test_curso_de_pago_queda_pendiente(): void {
+		$GLOBALS['convoca_test_posts'][10]                   = (object) array(
+			'ID'          => 10,
+			'post_type'   => CPT_Curso::TYPE,
+			'post_status' => 'publish',
+			'post_title'  => 'Curso',
+		);
+		$GLOBALS['convoca_test_post_types'][10]              = CPT_Curso::TYPE;
+		$GLOBALS['convoca_test_post_status'][10]             = 'publish';
+		$GLOBALS['convoca_test_meta'][10]['_convoca_precio'] = '25';
+
+		$id = Enrollment::enroll_por_identidad( 'ana@ejemplo.test', 'Ana', 10 );
+
+		$this->assertIsInt( $id );
+		$this->assertSame( 'pendiente', CPT_Matricula::status( (int) $id ) );
+		$this->assertSame( '25', (string) CPT_Matricula::get_int( (int) $id, 'importe', 0 ) );
+	}
+
+	/**
+	 * Curso gratuito: acceso directo aunque no haya pasarela.
+	 */
+	public function test_curso_gratuito_se_activa(): void {
+		$GLOBALS['convoca_test_posts'][10]                   = (object) array(
+			'ID'          => 10,
+			'post_type'   => CPT_Curso::TYPE,
+			'post_status' => 'publish',
+			'post_title'  => 'Curso',
+		);
+		$GLOBALS['convoca_test_post_types'][10]              = CPT_Curso::TYPE;
+		$GLOBALS['convoca_test_post_status'][10]             = 'publish';
+		$GLOBALS['convoca_test_meta'][10]['_convoca_precio'] = '0';
+
+		$id = Enrollment::enroll_por_identidad( 'bea@ejemplo.test', 'Bea', 10 );
+
+		$this->assertIsInt( $id );
+		$this->assertSame( 'activa', CPT_Matricula::status( (int) $id ) );
 	}
 }

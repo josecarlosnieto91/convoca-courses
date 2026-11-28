@@ -219,15 +219,15 @@ class CoursePurchaseTest extends TestCase {
 	}
 
 	/**
-	 * Sin gateway activo no se ofrece compra y no se crea nada.
+	 * Sin gateway activo el curso de pago sigue exigiendo cobro: no se regala el acceso.
 	 *
 	 * @return void
 	 */
-	public function test_without_gateway_the_course_is_not_charged(): void {
+	public function test_without_gateway_a_paid_course_still_needs_payment(): void {
 		$GLOBALS['cc_gateway']['available'] = false;
 
 		$this->assertFalse( Course_Payment::gateway_available() );
-		$this->assertFalse( Course_Payment::course_needs_payment( $this->course_id ) );
+		$this->assertTrue( Course_Payment::course_needs_payment( $this->course_id ), 'el precio manda aunque falte la pasarela' );
 
 		$payment = Course_Payment::create( $this->enroll_pending(), $this->course_id );
 		$this->assertInstanceOf( \WP_Error::class, $payment );

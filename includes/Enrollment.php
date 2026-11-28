@@ -140,7 +140,19 @@ class Enrollment {
 			return $previa;
 		}
 
-		return self::enroll( 0, $course_id, array( 'identidad_id' => $identidad_id ) );
+		$precio = Pricing::for_user( $course_id, 0 );
+		$pago   = Course_Payment::needs_payment( (float) $precio['precio'] );
+
+		return self::enroll(
+			0,
+			$course_id,
+			array(
+				'identidad_id'  => $identidad_id,
+				'estado'        => $pago ? 'pendiente' : 'activa',
+				'importe'       => $precio['precio'],
+				'motivo_precio' => $precio['motivo'],
+			)
+		);
 	}
 
 	/**
