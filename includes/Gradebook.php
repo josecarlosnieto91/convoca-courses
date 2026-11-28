@@ -224,7 +224,7 @@ class Gradebook {
 		$filas = array();
 
 		foreach ( Roster::students( $course_id ) as $alumno ) {
-			$nota    = self::for_user( (int) $alumno['user_id'], $course_id );
+			$nota    = self::for_user( (int) $alumno['user_id'], $course_id, (int) $alumno['identidad'] );
 			$filas[] = array(
 				'user_id'  => (int) $alumno['user_id'],
 				'nombre'   => (string) $alumno['nombre'],

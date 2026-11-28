@@ -186,4 +186,17 @@ final class GradebookTest extends TestCase {
 
 		$this->assertSame( '"B";"b***@ejemplo.test";"10.0";"";"no";"no"', $lineas[1] );
 	}
+
+	/**
+	 * El acta pasa la identidad del alumno a la nota.
+	 *
+	 * El cálculo por identidad ya está probado en `Attempts`/`Task`; aquí se comprueba
+	 * que `rows()` no vuelve a llamar con `user_id = 0` y pierde esa vía.
+	 */
+	public function test_el_acta_pasa_la_identidad_del_alumno(): void {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichero local del repo.
+		$fuente = (string) file_get_contents( dirname( __DIR__, 2 ) . '/includes/Gradebook.php' );
+
+		$this->assertStringContainsString( "self::for_user( (int) \$alumno['user_id'], \$course_id, (int) \$alumno['identidad'] )", $fuente );
+	}
 }

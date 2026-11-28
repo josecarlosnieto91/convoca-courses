@@ -1,3 +1,9 @@
+## [0.26.5] — 2026-11-28
+
+### Corregido
+
+- **el acta usa la nota por identidad (#60)**: `Gradebook::rows()` pasa la identidad del alumno a `for_user()`; el acta y su CSV dejan de calcular con `user_id = 0`.
+
 ## [0.26.4] — 2026-11-28
 
 ### Corregido
