@@ -1,3 +1,9 @@
+## [0.26.1] — 2026-11-28
+
+### Corregido
+
+- **cerrar sesión de identidad (#63)**: la página de acceso muestra «Cerrar sesión»; al usarlo se borra la cookie en cliente y se invalida en servidor con una semilla por identidad, así que la cookie anterior deja de valer. Prueba de que la cookie vieja ya no autentica.
+
 ## [0.26.0] — 2026-11-23
 
 ### Corregido

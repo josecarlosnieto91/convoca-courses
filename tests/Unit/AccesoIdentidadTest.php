@@ -14,6 +14,7 @@ use Convoca\Courses\CPT_Leccion;
 use Convoca\Courses\CPT_Matricula;
 use Convoca\Courses\CPT_Modulo;
 use Convoca\Courses\Identidad;
+use Convoca\Courses\Identidad_Acceso;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -119,5 +120,40 @@ final class AccesoIdentidadTest extends TestCase {
 
 		$this->assertSame( 0, Access::identidad_actual() );
 		$this->assertFalse( Access::can_view_lesson( 0, 500 ) );
+	}
+
+	/**
+	 * La página autenticada ofrece cerrar sesión.
+	 */
+	public function test_la_pagina_ofrece_cerrar_sesion(): void {
+		$this->cookie();
+
+		$html = Identidad_Acceso::render();
+
+		$this->assertStringContainsString( 'Cerrar sesión', $html );
+		$this->assertStringContainsString( Identidad_Acceso::ACCION_SALIR, $html );
+		$this->assertStringContainsString( '_convoca_nonce', $html );
+	}
+
+	/**
+	 * Cerrar sesión invalida la cookie en servidor: la misma cookie deja de valer.
+	 */
+	public function test_cerrar_sesion_invalida_la_cookie(): void {
+		$expira                       = time() + 3600;
+		$vieja                        = '7|' . $expira . '|' . Identidad::firma_cookie( 7, $expira );
+		$_COOKIE[ Identidad::COOKIE ] = $vieja;
+		$this->assertSame( 7, Identidad::actual() );
+
+		Identidad::cerrar_sesion( 7 );
+
+		$_COOKIE[ Identidad::COOKIE ] = $vieja;
+		$this->assertSame( 0, Identidad::actual(), 'la cookie anterior ya no vale' );
+	}
+
+	/**
+	 * Limpia la cookie entre casos.
+	 */
+	protected function tearDown(): void {
+		unset( $_COOKIE[ Identidad::COOKIE ] );
 	}
 }

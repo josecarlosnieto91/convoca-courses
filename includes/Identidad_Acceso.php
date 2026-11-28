@@ -29,6 +29,11 @@ class Identidad_Acceso {
 	public const ACCION = 'convoca_acceso';
 
 	/**
+	 * Acción de salida.
+	 */
+	public const ACCION_SALIR = 'convoca_acceso_salir';
+
+	/**
 	 * Parámetro del enlace.
 	 */
 	public const PARAM_TOKEN = 'convoca_acceso';
@@ -45,7 +50,7 @@ class Identidad_Acceso {
 	/**
 	 * Valores que son aviso y nunca un token.
 	 */
-	public const AVISOS = array( 'caducado', 'bloqueada', 'sin_matricula' );
+	public const AVISOS = array( 'caducado', 'bloqueada', 'sin_matricula', 'salido' );
 
 	/**
 	 * Opción con la página pública de acceso.
@@ -73,6 +78,9 @@ class Identidad_Acceso {
 		// La página de acceso se crea al activar el plugin (ver `Installer::activate`), no en cada
 		// petición: escribir en la base de datos en cada carga sería peor que el problema que resuelve.
 
+		add_action( 'admin_post_nopriv_' . self::ACCION_SALIR, array( __CLASS__, 'salir' ) );
+		add_action( 'admin_post_' . self::ACCION_SALIR, array( __CLASS__, 'salir' ) );
+
 		foreach ( array( self::ACCION, self::ACCION . '_codigo' ) as $convoca_accion ) {
 			add_action( 'admin_post_nopriv_' . $convoca_accion, array( __CLASS__, 'procesar' ) );
 			add_action( 'admin_post_' . $convoca_accion, array( __CLASS__, 'procesar' ) );
@@ -99,6 +107,36 @@ class Identidad_Acceso {
 				'samesite' => 'Lax',
 			)
 		);
+	}
+
+	/**
+	 * Cierra la sesión de identidad: invalida la cookie en servidor y en cliente.
+	 *
+	 * @return void
+	 */
+	public static function salir(): void {
+		$nonce = isset( $_POST['_convoca_nonce'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['_convoca_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, self::ACCION_SALIR ) ) {
+			wp_die( esc_html__( 'La petición ha caducado. Vuelve a intentarlo.', 'convoca-courses' ), '', array( 'response' => 403 ) );
+		}
+
+		$id = Identidad::actual();
+		Identidad::cerrar_sesion( $id );
+		setcookie(
+			Identidad::COOKIE,
+			'',
+			array(
+				'expires'  => time() - 3600,
+				'path'     => '/',
+				'secure'   => is_ssl(),
+				'httponly' => true,
+				'samesite' => 'Lax',
+			)
+		);
+		unset( $_COOKIE[ Identidad::COOKIE ] );
+
+		wp_safe_redirect( add_query_arg( self::PARAM_AVISO, 'salido', self::url_acceso() ) );
+		exit;
 	}
 
 	/**
@@ -354,7 +392,10 @@ class Identidad_Acceso {
 
 			return '<div class="convoca-acceso"><p>'
 				. esc_html( sprintf( /* translators: %s: correo. */ __( 'Has entrado como %s.', 'convoca-courses' ), $mail ) )
-				. '</p></div>';
+				. '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
+				. '<input type="hidden" name="action" value="' . esc_attr( self::ACCION_SALIR ) . '">'
+				. wp_nonce_field( self::ACCION_SALIR, '_convoca_nonce', true, false )
+				. '<button type="submit" class="button">' . esc_html__( 'Cerrar sesión', 'convoca-courses' ) . '</button></form></div>';
 		}
 
 		$aviso = '';
@@ -379,6 +420,12 @@ class Identidad_Acceso {
 		if ( 'caducado' === $aviso_param ) {
 			$aviso = '<div class="convoca-alert convoca-alert--warning">'
 				. esc_html__( 'Ese enlace ha caducado. Pide uno nuevo con tu correo aquí abajo, o entra con el código de 6 cifras.', 'convoca-courses' )
+				. '</div>';
+		}
+
+		if ( 'salido' === $aviso_param ) {
+			$aviso = '<div class="convoca-alert convoca-alert--info">'
+				. esc_html__( 'Has cerrado la sesión. Puedes entrar de nuevo con tu correo.', 'convoca-courses' )
 				. '</div>';
 		}
 
