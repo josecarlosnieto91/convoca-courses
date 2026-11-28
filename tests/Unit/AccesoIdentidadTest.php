@@ -87,6 +87,7 @@ final class AccesoIdentidadTest extends TestCase {
 
 		// Sin usuario, el resumen tiene que pasar por la identidad; el doble de wpdb no modela
 		// la tabla de progreso, así que se comprueba la rama en el código.
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichero local del repo.
 		$fuente = (string) file_get_contents( dirname( __DIR__, 2 ) . '/includes/Access.php' );
 		$this->assertStringContainsString( 'Progress::for_course_identidad( $identidad, $course_id )', $fuente );
 	}
