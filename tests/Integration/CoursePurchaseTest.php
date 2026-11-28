@@ -281,4 +281,25 @@ class CoursePurchaseTest extends TestCase {
 		$this->assertTrue( Access::is_enrolled( $this->user_id, $this->course_id ) );
 		$this->assertCount( 0, $GLOBALS['cc_gateway']['calls'] );
 	}
+
+	/**
+	 * Cancelar y volver a matricular reactiva la misma matrícula y devuelve acceso (#59).
+	 */
+	public function test_cancelar_y_volver_a_matricular_reactiva(): void {
+		$primera = Enrollment::enroll( $this->user_id, $this->course_id, array( 'estado' => 'activa' ) );
+		$this->assertIsInt( $primera );
+
+		Enrollment::cancel( (int) $primera );
+		$this->assertSame( 'cancelada', CPT_Matricula::status( (int) $primera ) );
+		$this->assertFalse( Access::is_enrolled( $this->user_id, $this->course_id ) );
+
+		$segunda = Enrollment::enroll( $this->user_id, $this->course_id, array( 'estado' => 'activa' ) );
+
+		$this->assertSame( (int) $primera, (int) $segunda, 'se reutiliza la matrícula, no se duplica' );
+		$this->assertSame( 'activa', CPT_Matricula::status( (int) $segunda ) );
+		$this->assertTrue( Access::is_enrolled( $this->user_id, $this->course_id ) );
+
+		$tercera = Enrollment::enroll( $this->user_id, $this->course_id, array( 'estado' => 'activa' ) );
+		$this->assertInstanceOf( \WP_Error::class, $tercera, 'no hay duplicado' );
+	}
 }

@@ -229,39 +229,44 @@ class Enrollment {
 			return new \WP_Error( 'convoca_courses_no_course', __( 'El curso no existe o no está publicado.', 'convoca-courses' ) );
 		}
 
+		// Convocatorias (PRO): si el curso las tiene, la matrícula exige una abierta con plazas. La
+		// comprobación va aquí, en el servidor: el formulario solo enseña lo que esta función permite.
+		$con_cohortes = Cohorts::enabled() && ! empty( Cohorts::of_course( $course_id ) );
+				// Un cerrojo por curso: serializa la comprobación de duplicado, la convocatoria y las plazas.
+		// Antes se miraba el duplicado fuera del cerrojo y dos envíos simultáneos creaban dos matrículas.
+		$lock_key = 'convoca_courses_seats_' . $course_id;
+		$locked   = class_exists( '\\Convoca\\Core\\Utils' ) && \Convoca\Core\Utils::acquire_lock( $lock_key, 10 );
+
+		if ( ! $locked ) {
+			return new \WP_Error( 'convoca_courses_busy', __( 'No se ha podido reservar la plaza. Inténtalo de nuevo en unos segundos.', 'convoca-courses' ) );
+		}
+
 		$existing = self::find( $user_id, $course_id );
 		if ( $existing > 0 ) {
 			$status = CPT_Matricula::status( $existing );
 			if ( 'cancelada' === $status ) {
 				self::set_status( $existing, 'activa' );
+				\Convoca\Core\Utils::release_lock( $lock_key );
 				return $existing;
 			}
+			\Convoca\Core\Utils::release_lock( $lock_key );
 			return new \WP_Error( 'convoca_courses_already', __( 'Ya estás matriculado en este curso.', 'convoca-courses' ) );
 		}
 
-		// Convocatorias (PRO): si el curso las tiene, la matrícula exige una abierta con plazas. La
-		// comprobación va aquí, en el servidor: el formulario solo enseña lo que esta función permite.
 		$cohort_id = 0;
-		if ( Cohorts::enabled() && ! empty( Cohorts::of_course( $course_id ) ) ) {
+		if ( $con_cohortes ) {
+			// La plaza de la convocatoria se calcula con el cerrojo tomado: dos peticiones no pueden
+			// leer «queda una» a la vez.
 			$cohort_id = Cohorts::open_for( $course_id );
 			if ( 0 === $cohort_id ) {
+				\Convoca\Core\Utils::release_lock( $lock_key );
 				return new \WP_Error( 'convoca_courses_no_cohort', __( 'No hay ninguna convocatoria abierta con plazas para este curso.', 'convoca-courses' ) );
 			}
 		}
 
-		$is_limited = CPT_Curso::seats( $course_id ) > 0;
-		$lock_key   = 'convoca_courses_seats_' . $course_id;
-		$locked     = false;
-
-		if ( $is_limited ) {
-			$locked = class_exists( '\Convoca\Core\Utils' ) && \Convoca\Core\Utils::acquire_lock( $lock_key, 10 );
-			if ( ! $locked ) {
-				return new \WP_Error( 'convoca_courses_busy', __( 'No se ha podido reservar la plaza. Inténtalo de nuevo en unos segundos.', 'convoca-courses' ) );
-			}
-			if ( self::free_seats( $course_id ) <= 0 ) {
-				\Convoca\Core\Utils::release_lock( $lock_key );
-				return new \WP_Error( 'convoca_courses_full', __( 'No quedan plazas en este curso.', 'convoca-courses' ) );
-			}
+		if ( CPT_Curso::seats( $course_id ) > 0 && self::free_seats( $course_id ) <= 0 ) {
+			\Convoca\Core\Utils::release_lock( $lock_key );
+			return new \WP_Error( 'convoca_courses_full', __( 'No quedan plazas en este curso.', 'convoca-courses' ) );
 		}
 
 		$user  = $user_id > 0 ? get_userdata( $user_id ) : null;
@@ -292,9 +297,7 @@ class Enrollment {
 		);
 
 		if ( is_wp_error( $enrollment_id ) ) {
-			if ( $locked ) {
-				\Convoca\Core\Utils::release_lock( $lock_key );
-			}
+			\Convoca\Core\Utils::release_lock( $lock_key );
 			return $enrollment_id;
 		}
 
@@ -319,9 +322,7 @@ class Enrollment {
 			Socio::vincular_matricula( (int) $enrollment_id, $user_id );
 		}
 
-		if ( $locked ) {
-			\Convoca\Core\Utils::release_lock( $lock_key );
-		}
+		\Convoca\Core\Utils::release_lock( $lock_key );
 
 		/**
 		 * Matrícula creada.

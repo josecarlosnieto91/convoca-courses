@@ -1,3 +1,10 @@
+## [0.26.7] — 2026-11-28
+
+### Corregido
+
+- **matrícula por identidad idempotente (#59)**: duplicado, convocatoria y plazas se comprueban dentro del mismo cerrojo por curso; dos envíos simultáneos dejan una sola matrícula. Cancelar y volver a matricular reactiva la misma matrícula y devuelve el acceso.
+- **aforo de la convocatoria bajo cerrojo (#61)**: `Cohorts::open_for()` se evalúa con el cerrojo tomado, así que dos peticiones no leen «queda una plaza» a la vez. Prueba de cancelación/reactivación en integración.
+
 ## [0.26.6] — 2026-11-28
 
 ### Corregido
