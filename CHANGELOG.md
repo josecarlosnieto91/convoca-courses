@@ -1,3 +1,9 @@
+## [0.26.3] — 2026-11-28
+
+### Corregido
+
+- **el resumen de progreso usa la identidad (#58)**: con matrícula por correo y sin usuario WordPress, `Access::summary()` toma el progreso de `Progress::for_course_identidad()`; la portada y el listado dejan de mostrar 0 %.
+
 ## [0.26.2] — 2026-11-28
 
 ### Seguridad
