@@ -170,6 +170,12 @@ class Enrollment {
 						'key'   => Identidad::META_MATRICULA,
 						'value' => $identidad_id,
 					),
+					// El curso va en la consulta: pedir «la primera matrícula de la persona» y
+					// descartarla después dejaba fuera el segundo curso.
+					array(
+						'key'   => CPT_Base::META_PREFIX . 'curso_id',
+						'value' => $course_id,
+					),
 				),
 			)
 		);
