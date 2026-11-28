@@ -89,6 +89,12 @@ class Matricula_Identidad {
 				. '</div>';
 		}
 
+		if ( 'pendiente' === $resultado ) {
+			return '<div class="convoca-matricula convoca-alert convoca-alert--info">'
+				. esc_html__( 'Matrícula reservada. Es un curso de pago: secretaría te enviará el cobro antes de darte acceso.', 'convoca-courses' )
+				. '</div>';
+		}
+
 		if ( 'error' === $resultado ) {
 			$clave    = isset( $_GET['convoca_error'] ) ? sanitize_key( wp_unslash( (string) $_GET['convoca_error'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$mensajes = array(
@@ -312,12 +318,15 @@ class Matricula_Identidad {
 			// 103.m. Sin correo de confirmación, la renuncia no opera aunque la casilla esté marcada.
 			Condiciones::confirmar( $matricula_id, $course, $email, $nombre, $renuncia_efectiva, $prueba_id );
 
-			// Matriculado, se le manda el acceso: sin esto tendría que descubrir por su cuenta que
-			// existe un formulario para pedirlo.
-			$identidad = Identidad::por_email( $email );
+			// Solo con acceso real se manda el enlace: una matrícula pendiente de cobro no lo da.
+			if ( 'activa' === CPT_Matricula::status( $matricula_id ) ) {
+				$identidad = Identidad::por_email( $email );
 
-			if ( null !== $identidad ) {
-				Identidad_Acceso::enviar( (int) $identidad['id'] );
+				if ( null !== $identidad ) {
+					Identidad_Acceso::enviar( (int) $identidad['id'] );
+				}
+			} else {
+				$estado = 'pendiente';
 			}
 		}
 

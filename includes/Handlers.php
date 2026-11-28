@@ -166,7 +166,7 @@ class Handlers {
 		// Precio que le toca a esta persona: general, de socio o gratis por ser socio. Se decide en el
 		// servidor y se guarda con la matrícula, para que después se pueda explicar qué se cobró.
 		$precio        = Pricing::for_user( $course_id, get_current_user_id() );
-		$needs_payment = Course_Payment::needs_payment( $precio['precio'], Course_Payment::gateway_available() );
+		$needs_payment = Course_Payment::needs_payment( $precio['precio'] );
 
 		$result = Enrollment::enroll(
 			get_current_user_id(),
@@ -185,6 +185,12 @@ class Handlers {
 
 		if ( ! $needs_payment ) {
 			self::redirect_back( $course_id, 'enrolled' );
+			return;
+		}
+
+		if ( ! Course_Payment::gateway_available() ) {
+			// Sin pasarela no se cobra ni se da acceso: la matrícula queda pendiente para secretaría.
+			self::redirect_back( $course_id, 'payment_error' );
 			return;
 		}
 

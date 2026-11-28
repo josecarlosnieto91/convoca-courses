@@ -48,14 +48,17 @@ class Course_Payment {
 	/**
 	 * ¿Este curso necesita cobro?
 	 *
-	 * Función pura (precio y disponibilidad del gateway) para poder probarla sin WordPress.
+	 * Función pura para poder probarla sin WordPress. El precio manda: si es mayor que cero
+	 * hay que cobrar aunque la pasarela esté caída; entonces la matrícula queda pendiente, nunca gratis.
 	 *
 	 * @param float $price             Precio del curso.
-	 * @param bool  $gateway_available Si el gateway está operativo.
+	 * @param bool  $gateway_available Compatibilidad; no altera la decisión.
 	 * @return bool
 	 */
-	public static function needs_payment( float $price, bool $gateway_available ): bool {
-		return $price > 0 && $gateway_available;
+	public static function needs_payment( float $price, bool $gateway_available = true ): bool {
+		unset( $gateway_available );
+
+		return $price > 0;
 	}
 
 	/**

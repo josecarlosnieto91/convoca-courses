@@ -1,3 +1,10 @@
+## [0.26.6] — 2026-11-28
+
+### Corregido
+
+- **un curso de pago no se regala si falla la pasarela (#56)**: `needs_payment()` depende del precio, no de que el gateway esté activo; sin pasarela la matrícula queda pendiente y el formulario avisa, sin crear pago ni dar acceso. Precio 0 sigue entrando directo.
+- **matrícula por identidad de un curso de pago (#55)**: `enroll_por_identidad()` aplica el precio general, guarda importe y motivo y deja la matrícula pendiente; no se envía el acceso hasta que esté activa. Pruebas de precio 0 (activa) y precio 25 (pendiente, importe guardado).
+
 ## [0.26.5] — 2026-11-28
 
 ### Corregido
