@@ -168,7 +168,10 @@ class Access {
 	 * @return array{enrolled: bool, done: int, total: int, percent: float}
 	 */
 	public static function summary( int $user_id, int $course_id ): array {
-		$progress = Progress::for_course( $user_id, $course_id );
+		$identidad = $user_id > 0 ? 0 : self::identidad_actual();
+		$progress  = $identidad > 0
+			? Progress::for_course_identidad( $identidad, $course_id )
+			: Progress::for_course( $user_id, $course_id );
 
 		return array(
 			'enrolled' => self::is_enrolled( $user_id, $course_id ),
