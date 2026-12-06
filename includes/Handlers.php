@@ -474,7 +474,17 @@ class Handlers {
 			return;
 		}
 
-		$adjunto = 0;
+		// El permiso se comprueba ANTES de subir nada: cualquier suscriptor podía escribir en la
+		// biblioteca pública y el rechazo llegaba después, con el fichero ya creado y huérfano
+		// (auditoría 2026-12, courses#80).
+		if ( ! Access::can_submit_task( $user_id, $course_id ) ) {
+			self::redirect_back( $course_id, 'task_error', 'convoca_courses_task_locked' );
+			return;
+		}
+
+		$previa   = Task::submission( $task_id, $user_id, $identidad );
+		$anterior = null !== $previa ? (int) $previa['adjunto_id'] : 0;
+		$adjunto  = 0;
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- el nonce se verificó arriba y el fichero lo valida media_handle_upload().
 		if ( isset( $_FILES['convoca_adjunto'] ) && ! empty( $_FILES['convoca_adjunto']['name'] ) ) {
@@ -495,8 +505,19 @@ class Handlers {
 		$result = Task::deliver( $task_id, $user_id, $texto, $adjunto, $identidad );
 
 		if ( is_wp_error( $result ) ) {
+			// Sin entrega no queda fichero suelto en la biblioteca.
+			if ( $adjunto > 0 ) {
+				require_once ABSPATH . 'wp-admin/includes/post.php';
+				wp_delete_attachment( $adjunto, true );
+			}
 			self::redirect_back( $course_id, 'task_error', $result->get_error_code() );
 			return;
+		}
+
+		// Reentrega con fichero nuevo: el anterior no se queda huérfano.
+		if ( $anterior > 0 && $anterior !== $adjunto ) {
+			require_once ABSPATH . 'wp-admin/includes/post.php';
+			wp_delete_attachment( $anterior, true );
 		}
 
 		self::back_with( array( 'convoca_msg' => 'task_sent' ), $course_id );
