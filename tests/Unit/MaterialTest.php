@@ -136,6 +136,79 @@ final class MaterialTest extends TestCase {
 	}
 
 	/**
+	 * Un adjunto que no es el de la lección no se sirve: IDOR del material.
+	 */
+	public function test_un_adjunto_que_no_es_de_la_leccion_da_404(): void {
+		$GLOBALS['convoca_test_query_vars']                      = array(
+			'convoca_material_adjunto' => 99,
+			'convoca_material_leccion' => 12,
+		);
+		$GLOBALS['convoca_test_meta'][12]['_convoca_adjunto_id'] = 77;
+		$GLOBALS['convoca_test_posts'][12]                       = new \WP_Post(
+			array(
+				'ID'          => 12,
+				'post_type'   => 'convoca_leccion',
+				'post_status' => 'publish',
+			)
+		);
+
+		$GLOBALS['convoca_test_attached'][99] = '/no/existe.pdf';
+
+		try {
+			Material::maybe_serve();
+			$this->fail( 'Se ha servido un adjunto que no es de la lección.' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertSame( 404, $GLOBALS['convoca_test_status'] );
+			$this->assertStringContainsString( 'no corresponde', $e->getMessage(), 'Se corta por vinculación, no por fichero ausente.' );
+		}
+	}
+
+	/**
+	 * Una lección en borrador no sirve material, aunque el adjunto sea suyo.
+	 */
+	public function test_una_leccion_no_publicada_no_sirve_material(): void {
+		$GLOBALS['convoca_test_query_vars']                      = array(
+			'convoca_material_adjunto' => 77,
+			'convoca_material_leccion' => 13,
+		);
+		$GLOBALS['convoca_test_meta'][13]['_convoca_adjunto_id'] = 77;
+		$GLOBALS['convoca_test_posts'][13]                       = new \WP_Post(
+			array(
+				'ID'          => 13,
+				'post_type'   => 'convoca_leccion',
+				'post_status' => 'draft',
+			)
+		);
+
+		$GLOBALS['convoca_test_attached'][77] = '/no/existe.pdf';
+
+		try {
+			Material::maybe_serve();
+			$this->fail( 'Se ha servido el material de una lección sin publicar.' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertSame( 404, $GLOBALS['convoca_test_status'] );
+			$this->assertStringContainsString( 'no corresponde', $e->getMessage() );
+		}
+	}
+
+	/**
+	 * Sin lección no hay adjunto que servir.
+	 */
+	public function test_sin_leccion_no_se_sirve_ningun_adjunto(): void {
+		$GLOBALS['convoca_test_query_vars'] = array( 'convoca_material_adjunto' => 77 );
+
+		$GLOBALS['convoca_test_attached'][77] = '/no/existe.pdf';
+
+		try {
+			Material::maybe_serve();
+			$this->fail( 'Se ha servido un adjunto sin lección.' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertSame( 404, $GLOBALS['convoca_test_status'] );
+			$this->assertStringContainsString( 'no corresponde', $e->getMessage() );
+		}
+	}
+
+	/**
 	 * La plantilla no puede volver a enlazar el fichero directamente.
 	 */
 	public function test_la_leccion_no_usa_la_url_del_fichero(): void {

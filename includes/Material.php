@@ -139,7 +139,22 @@ class Material {
 		}
 
 		$leccion = (int) get_query_var( 'convoca_material_leccion' );
-		$curso   = $leccion > 0 ? Hierarchy::course_of_lesson( $leccion ) : 0;
+
+		// El adjunto tiene que ser EL de la lección, y la lección estar publicada.
+		// Sin esta comprobación cualquier ID de la biblioteca se servía usando una
+		// lección de un curso gratuito como llave (IDOR de material).
+		$adjunto_de_la_leccion = $leccion > 0 ? CPT_Leccion::get_int( $leccion, 'adjunto_id' ) : 0;
+
+		if ( $leccion <= 0 || $adjunto !== $adjunto_de_la_leccion || 'publish' !== get_post_status( $leccion ) ) {
+			status_header( 404 );
+			wp_die(
+				esc_html__( 'El material no corresponde a esa lección.', 'convoca-courses' ),
+				esc_html__( 'No encontrado', 'convoca-courses' ),
+				array( 'response' => 404 )
+			);
+		}
+
+		$curso = Hierarchy::course_of_lesson( $leccion );
 
 		if ( self::privado( $curso ) && ! Access::can_view_lesson( get_current_user_id(), $leccion ) ) {
 			status_header( 403 );
