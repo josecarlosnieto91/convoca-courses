@@ -117,6 +117,29 @@ final class IdentidadTest extends TestCase {
 	}
 
 	/**
+	 * Si el INSERT pierde la carrera contra el índice único, se devuelve la identidad que ya existe
+	 * en vez de 0 (courses#86).
+	 */
+	public function test_si_pierde_la_carrera_devuelve_la_identidad_existente(): void {
+		$tabla                            = 'wp_' . \Convoca\Courses\Installer::IDENTIDADES_TABLE;
+		$GLOBALS['wpdb']->filas[ $tabla ] = array(
+			7 => array(
+				'id'     => 7,
+				'email'  => 'carrera@ejemplo.test',
+				'nombre' => 'Quien llegó antes',
+			),
+		);
+		$GLOBALS['wpdb']->insert_falla    = true;
+
+		try {
+			$this->assertSame( 7, Identidad::alta( 'carrera@ejemplo.test' ) );
+		} finally {
+			$GLOBALS['wpdb']->insert_falla = false;
+			unset( $GLOBALS['wpdb']->filas[ $tabla ] );
+		}
+	}
+
+	/**
 	 * Un correo inválido no crea identidad.
 	 */
 	public function test_alta_rechaza_correo_invalido(): void {

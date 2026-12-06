@@ -96,7 +96,9 @@ class Attempts {
 			return new \WP_Error( 'convoca_courses_exam_locked', __( 'Todavía no puedes abrir este examen.', 'convoca-courses' ) );
 		}
 
-		$abierto = self::current( $user_id, $exam_id );
+		// Con identidad, `current()` necesita el id o devuelve null y cada «abrir» gasta un intento
+		// nuevo dejando abiertos colgados (courses#81).
+		$abierto = self::current( $user_id, $exam_id, $identidad_id );
 		if ( null !== $abierto ) {
 			return (int) $abierto['id'];
 		}
@@ -205,7 +207,7 @@ class Attempts {
 
 		if ( self::expired( $inicio, CPT_Examen::time_limit( $exam_id ), $ahora ) ) {
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery -- tabla propia del plugin.
-			$wpdb->update(
+			$expirado = $wpdb->update(
 				$table,
 				array(
 					'estado'       => 'expirado',
@@ -213,11 +215,19 @@ class Attempts {
 					'puntuacion'   => 0.0,
 					'aprobado'     => 0,
 				),
-				array( 'id' => $attempt_id ),
+				array(
+					'id'     => $attempt_id,
+					'estado' => 'abierto',
+				),
 				array( '%s', '%s', '%f', '%d' ),
-				array( '%d' )
+				array( '%d', '%s' )
 			);
 			// phpcs:enable WordPress.DB.DirectDatabaseQuery
+
+			// Otra petición ya lo cerró: no se pisa su resultado (courses#82).
+			if ( 1 !== (int) $expirado ) {
+				return new \WP_Error( 'convoca_courses_attempt_closed', __( 'Este intento ya está cerrado.', 'convoca-courses' ) );
+			}
 
 			return array(
 				'estado'     => 'expirado',
@@ -226,6 +236,29 @@ class Attempts {
 				'detalle'    => array(),
 				'recibido'   => false,
 			);
+		}
+
+		// El cierre es la puerta: solo la petición que consigue pasarlo de `abierto` a `enviado`
+		// corrige e inserta respuestas. Dos POST simultáneos ya no duplican nota ni evento
+		// (courses#82).
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- tabla propia del plugin.
+		$reclamado = $wpdb->update(
+			$table,
+			array(
+				'estado'       => 'enviado',
+				'terminado_en' => (string) current_time( 'mysql' ),
+			),
+			array(
+				'id'     => $attempt_id,
+				'estado' => 'abierto',
+			),
+			array( '%s', '%s' ),
+			array( '%d', '%s' )
+		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery
+
+		if ( 1 !== (int) $reclamado ) {
+			return new \WP_Error( 'convoca_courses_attempt_closed', __( 'Este intento ya está cerrado.', 'convoca-courses' ) );
 		}
 
 		$preguntas = array();
@@ -254,16 +287,15 @@ class Attempts {
 			);
 		}
 
+		// La nota entra en el intento ya reclamado: estado y fecha se fijaron al reclamarlo.
 		$wpdb->update(
 			$table,
 			array(
-				'estado'       => 'enviado',
-				'terminado_en' => (string) current_time( 'mysql' ),
-				'puntuacion'   => (float) $resultado['puntuacion'],
-				'aprobado'     => $resultado['aprobado'] ? 1 : 0,
+				'puntuacion' => (float) $resultado['puntuacion'],
+				'aprobado'   => $resultado['aprobado'] ? 1 : 0,
 			),
 			array( 'id' => $attempt_id ),
-			array( '%s', '%s', '%f', '%d' ),
+			array( '%f', '%d' ),
 			array( '%d' )
 		);
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery

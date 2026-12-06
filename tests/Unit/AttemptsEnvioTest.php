@@ -302,10 +302,30 @@ class AttemptsEnvioTest extends TestCase {
 		$this->assertSame( 1, $insertada['acertada'] );
 		$this->assertSame( 2.0, $insertada['puntos_obtenidos'] );
 
-		$ultimo = end( $GLOBALS['wpdb']->actualizados );
-		$this->assertSame( 'enviado', $ultimo[1]['estado'] );
-		$this->assertSame( 100.0, $ultimo[1]['puntuacion'] );
-		$this->assertSame( 1, $ultimo[1]['aprobado'] );
+		// El cierre es una sola escritura condicional (courses#82): estado y nota.
+		$cierres = array_values(
+			array_filter(
+				$GLOBALS['wpdb']->actualizados,
+				static function ( $u ) {
+					return 'enviado' === ( $u[1]['estado'] ?? '' );
+				}
+			)
+		);
+
+		$this->assertCount( 1, $cierres, 'el intento se cierra una sola vez' );
+
+		$notas = array_values(
+			array_filter(
+				$GLOBALS['wpdb']->actualizados,
+				static function ( $u ) {
+					return array_key_exists( 'puntuacion', (array) $u[1] );
+				}
+			)
+		);
+
+		$this->assertCount( 1, $notas, 'la nota se escribe una sola vez' );
+		$this->assertSame( 100.0, $notas[0][1]['puntuacion'] );
+		$this->assertSame( 1, $notas[0][1]['aprobado'] );
 	}
 
 	/**

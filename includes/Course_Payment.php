@@ -109,6 +109,12 @@ class Course_Payment {
 			return new \WP_Error( 'convoca_courses_no_amount', __( 'El curso no tiene importe que cobrar.', 'convoca-courses' ) );
 		}
 
+		// El gateway cobra en euros y rechaza otra divisa en la notificación: mejor no crear el pago
+		// que cobrar el mismo número en otra moneda (courses#84).
+		if ( 'EUR' !== strtoupper( CPT_Curso::currency( $course_id ) ) ) {
+			return new \WP_Error( 'convoca_courses_currency', __( 'Este curso está en una moneda que la pasarela no cobra.', 'convoca-courses' ) );
+		}
+
 		$user         = get_userdata( CPT_Matricula::user_id( $enrollment_id ) );
 		$identidad_id = (int) get_post_meta( $enrollment_id, Identidad::META_MATRICULA, true );
 		$identidad    = $identidad_id > 0 ? Identidad::por_id( $identidad_id ) : null;
@@ -252,13 +258,56 @@ class Course_Payment {
 
 		$reference = isset( $meta['order_id'] ) ? (string) $meta['order_id'] : '';
 
+		$status = CPT_Matricula::status( $enrollment_id );
+
+		// Solo se activa desde `pendiente`. Un webhook tardío o repetido no reabre una matrícula
+		// ya desistida y reembolsada, ni vuelve a registrar el pago (courses#84).
+		if ( 'pendiente' !== $status ) {
+			if ( class_exists( '\Convoca\Core\Logger' ) && ! in_array( $status, array( 'activa', 'completada' ), true ) ) {
+				\Convoca\Core\Logger::warning(
+					sprintf( 'Pago completado sobre una matrícula en estado «%s»: #%d. No se reactiva.', $status, $enrollment_id ),
+					'Convoca Courses',
+					(int) $pago_id
+				);
+			}
+
+			return;
+		}
+
+		// El importe y la moneda tienen que cuadrar con lo que se pidió: un pago de otra cantidad
+		// o en otra divisa no activa la matrícula.
+		$course_id = CPT_Matricula::course_id( $enrollment_id );
+		$esperado  = self::amount_cents( CPT_Matricula::get_float( $enrollment_id, 'importe', CPT_Curso::price( $course_id ) ) );
+		$pagado    = isset( $meta['amount_cents'] ) ? (int) $meta['amount_cents'] : 0;
+
+		if ( $pagado > 0 && $pagado !== $esperado ) {
+			if ( class_exists( '\Convoca\Core\Logger' ) ) {
+				\Convoca\Core\Logger::error(
+					sprintf( 'Pago de %d céntimos sobre una matrícula de %d: #%d. No se activa.', $pagado, $esperado, $enrollment_id ),
+					'Convoca Courses',
+					(int) $pago_id
+				);
+			}
+
+			return;
+		}
+
+		if ( isset( $meta['currency'] ) && 'EUR' !== strtoupper( (string) $meta['currency'] ) ) {
+			if ( class_exists( '\Convoca\Core\Logger' ) ) {
+				\Convoca\Core\Logger::error(
+					sprintf( 'Pago en moneda «%s» sobre una matrícula en euros: #%d. No se activa.', (string) $meta['currency'], $enrollment_id ),
+					'Convoca Courses',
+					(int) $pago_id
+				);
+			}
+
+			return;
+		}
+
 		update_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'referencia_pago', '' !== $reference ? $reference : (string) $pago_id );
 
-		$status = CPT_Matricula::status( $enrollment_id );
-		if ( in_array( $status, array( 'pendiente', 'cancelada' ), true ) ) {
-			Enrollment::set_status( $enrollment_id, 'activa' );
-			Embudo::registrar( CPT_Matricula::course_id( $enrollment_id ), 'pago' );
-		}
+		Enrollment::set_status( $enrollment_id, 'activa' );
+		Embudo::registrar( $course_id, 'pago' );
 
 		// Pagar confirma el correo: la identidad queda verificada (no hay que pedir nada más).
 		$identidad_id = (int) get_post_meta( $enrollment_id, Identidad::META_MATRICULA, true );

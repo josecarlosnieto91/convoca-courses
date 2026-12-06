@@ -1,3 +1,23 @@
+## [0.26.8] — 2026-12-06
+
+### Corregido
+
+- **Abrir examen con identidad ya no gasta un intento por recarga (#81).** `Attempts::open()` pasa
+  el `identidad_id` a `current()`; antes devolvía `null` y cada «Empezar» creaba un intento abierto.
+- **Doble envío del examen corregido una sola vez (#82).** El cierre es un `UPDATE` condicional
+  (`WHERE id = %d AND estado = 'abierto'`); solo la petición que lo gana corrige, inserta respuestas
+  y dispara `convoca_courses_exam_submitted`.
+- **La matrícula por identidad se deduplica dentro del cerrojo (#83).** Dos envíos simultáneos del
+  mismo correo ya no crean dos matrículas con dos plazas y dos cobros.
+- **El pago confirmado solo activa desde `pendiente`, y cuadra importe y moneda (#84).** Un webhook
+  tardío no reabre una matrícula desistida; un importe o una divisa distintos no activan; el pago no
+  se crea si el curso no está en euros, que es la única moneda que cobra la pasarela.
+- **El certificado no se emite a matrículas sin acceso y la emisión va bajo cerrojo (#85).**
+  `maybe_issue()` exige `activa` o `completada` y relee el código ya emitido dentro del cerrojo: dos
+  pestañas ya no generan dos códigos válidos.
+- **`Identidad::alta` devuelve la identidad existente si pierde la carrera del índice único (#86).**
+  Antes devolvía 0 y el alumno veía «Ese correo no vale» con un correo válido.
+
 ## [0.26.7] — 2026-11-28
 
 ### Corregido

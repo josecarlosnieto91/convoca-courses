@@ -119,7 +119,7 @@ class Identidad {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- tabla propia del plugin.
-		$wpdb->insert(
+		$ok = $wpdb->insert(
 			self::tabla(),
 			array(
 				'email'  => $email,
@@ -128,6 +128,14 @@ class Identidad {
 			),
 			array( '%s', '%s', '%s' )
 		);
+
+		if ( ! $ok ) {
+			// El índice único es la carrera: si otro insert ganó, la identidad existe y es esa.
+			// Antes se devolvía 0 y el alumno veía «Ese correo no vale» (courses#86).
+			$existente = self::por_email( $email );
+
+			return null !== $existente ? (int) $existente['id'] : 0;
+		}
 
 		return (int) $wpdb->insert_id;
 	}

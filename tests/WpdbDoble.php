@@ -30,6 +30,13 @@ class WpdbDoble {
 	public $insert_id = 0;
 
 	/**
+	 * Fuerza que `insert` falle, como un choque con el índice único.
+	 *
+	 * @var bool
+	 */
+	public $insert_falla = false;
+
+	/**
 	 * Filas por tabla.
 	 *
 	 * @var array<string, array<int, array<string, mixed>>>
@@ -71,6 +78,11 @@ class WpdbDoble {
 	 */
 	public function insert( $tabla, $datos, $formato = null ) {
 		unset( $formato );
+
+		// Simula perder la carrera contra el índice único (courses#86).
+		if ( ! empty( $this->insert_falla ) ) {
+			return false;
+		}
 
 		$this->filas[ $tabla ] = $this->filas[ $tabla ] ?? array();
 		$id                    = count( $this->filas[ $tabla ] ) + 1;
@@ -160,6 +172,37 @@ class WpdbDoble {
 	 */
 	public function query( $query ) {
 		$query = (string) $query;
+
+		// UPDATE ... SET ... WHERE id = N [AND estado = 'x']: aplica el cambio y respeta la guarda
+		// condicional (courses#82: el cierre del intento solo lo gana una petición).
+		if ( preg_match( "/UPDATE\\s+(\\S+)\\s+SET\\s+(.+?)\\s+WHERE\\s+id\\s*=\\s*(\\d+)(?:\\s+AND\\s+estado\\s*=\\s*'([^']*)')?/i", $query, $m ) ) {
+			$tabla = $m[1];
+			$fila  = $this->filas[ $tabla ][ (int) $m[3] ] ?? null;
+
+			if ( null === $fila ) {
+				return 0;
+			}
+
+			if ( isset( $m[4] ) && '' !== $m[4] && (string) ( $fila['estado'] ?? '' ) !== $m[4] ) {
+				return 0;
+			}
+
+			foreach ( explode( ',', $m[2] ) as $par ) {
+				$trozo = explode( '=', $par, 2 );
+				if ( 2 !== count( $trozo ) ) {
+					continue;
+				}
+
+				$columna = trim( $trozo[0] );
+				$valor   = trim( trim( $trozo[1] ), "'" );
+
+				$fila[ $columna ] = is_numeric( $valor ) ? $valor + 0 : $valor;
+			}
+
+			$this->filas[ $tabla ][ (int) $m[3] ] = $fila;
+
+			return 1;
+		}
 
 		// Purga de pruebas vencidas.
 		if ( preg_match( "/DELETE FROM\\s+(\\S+)\\s+WHERE\\s+conservar_hasta\\s*<\\s*'([^']*)'/i", $query, $m ) ) {

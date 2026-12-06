@@ -104,6 +104,47 @@ class Certificate {
 			return $existing;
 		}
 
+		// Un certificado solo se emite a quien tiene la matrícula viva. `maybe_issue` se llama
+		// también desde `set_status`: sin esta puerta, una matrícula pendiente o cancelada salía
+		// con certificado y con acceso (courses#85).
+		$estado = CPT_Matricula::status( $enrollment_id );
+		if ( ! in_array( $estado, array( 'activa', 'completada' ), true ) ) {
+			return '';
+		}
+
+		// Dos pestañas a la vez emitían dos códigos válidos. La emisión va bajo el cerrojo de la
+		// matrícula y se relee el código ya emitido (courses#85).
+		$lock_key = 'convoca_courses_cert_' . $enrollment_id;
+		$locked   = class_exists( '\Convoca\Core\Utils' ) && \Convoca\Core\Utils::acquire_lock( $lock_key, 10 );
+
+		if ( ! $locked ) {
+			return '';
+		}
+
+		$existing = CPT_Matricula::get_string( $enrollment_id, 'cert_codigo' );
+		if ( '' !== $existing ) {
+			\Convoca\Core\Utils::release_lock( $lock_key );
+
+			return $existing;
+		}
+
+		try {
+			return self::emitir( $enrollment_id, $course_id, $user_id, $identidad_id );
+		} finally {
+			\Convoca\Core\Utils::release_lock( $lock_key );
+		}
+	}
+
+	/**
+	 * Emite el certificado con el cerrojo ya tomado.
+	 *
+	 * @param int $enrollment_id Matrícula.
+	 * @param int $course_id     Curso.
+	 * @param int $user_id       Usuario de WordPress (0 si no hay).
+	 * @param int $identidad_id  Identidad (0 si no hay).
+	 * @return string Código, o '' si aún no toca.
+	 */
+	private static function emitir( int $enrollment_id, int $course_id, int $user_id, int $identidad_id ): string {
 		$progress = $identidad_id > 0 ? Progress::for_course_identidad( $identidad_id, $course_id ) : array(
 			'done'  => 0,
 			'total' => 0,

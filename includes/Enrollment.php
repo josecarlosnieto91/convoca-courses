@@ -295,6 +295,17 @@ class Enrollment {
 			return new \WP_Error( 'convoca_courses_already', __( 'Ya estás matriculado en este curso.', 'convoca-courses' ) );
 		}
 
+		// La identidad se comprueba DENTRO del cerrojo: el chequeo de `enroll_por_identidad` va
+		// antes de tomarlo y dos envíos simultáneos del mismo correo creaban dos matrículas, dos
+		// plazas y dos cobros (courses#83).
+		if ( $identidad_id > 0 ) {
+			$previa = self::find_por_identidad( $identidad_id, $course_id );
+			if ( $previa > 0 ) {
+				\Convoca\Core\Utils::release_lock( $lock_key );
+				return $previa;
+			}
+		}
+
 		$cohort_id = 0;
 		if ( $con_cohortes ) {
 			// La plaza de la convocatoria se calcula con el cerrojo tomado: dos peticiones no pueden
