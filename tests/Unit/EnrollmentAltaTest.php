@@ -38,6 +38,7 @@ class EnrollmentAltaTest extends TestCase {
 		require_once dirname( __DIR__, 2 ) . '/includes/Cohorts.php';
 		require_once dirname( __DIR__, 2 ) . '/includes/Certificate_QR.php';
 		require_once dirname( __DIR__, 2 ) . '/includes/Certificate.php';
+		require_once dirname( __DIR__, 2 ) . '/includes/Desistimiento.php';
 		require_once dirname( __DIR__, 2 ) . '/includes/Enrollment.php';
 	}
 
@@ -120,6 +121,57 @@ class EnrollmentAltaTest extends TestCase {
 		$this->assertSame( 44, $r, 'se devuelve la matrícula que ya había' );
 		$this->assertSame( 'activa', $this->meta( 44, 'estado' ) );
 		$this->assertSame( array(), $GLOBALS['convoca_test_insertados'], 'no se crea otra' );
+	}
+
+	/**
+	 * Una matrícula cancelada de un curso de pago vuelve pendiente, no activa.
+	 */
+	public function test_una_cancelada_de_curso_de_pago_vuelve_pendiente(): void {
+		$this->curso( 3, 'publish', 25.0, 'EUR' );
+		$this->matricula( 44, 3, 9, 'cancelada' );
+
+		$r = Enrollment::enroll(
+			9,
+			3,
+			array(
+				'estado'  => 'pendiente',
+				'importe' => 25.0,
+			)
+		);
+
+		$this->assertSame( 44, $r );
+		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ), 'no se da acceso antes de cobrar' );
+	}
+
+	/**
+	 * Una baja por desistimiento no se reabre desde el formulario.
+	 */
+	public function test_una_cancelada_por_desistimiento_no_se_reactiva(): void {
+		$this->curso( 3, 'publish', 25.0, 'EUR' );
+		$this->matricula( 44, 3, 9, 'cancelada' );
+		$GLOBALS['convoca_test_meta'][44]['_convoca_desistimiento'] = 'devuelto';
+
+		$r = Enrollment::enroll( 9, 3, array( 'estado' => 'pendiente' ) );
+
+		$this->assertInstanceOf( \WP_Error::class, $r );
+		$this->assertSame( 'convoca_courses_withdrawn', $r->get_error_code() );
+		$this->assertSame( 'cancelada', $this->meta( 44, 'estado' ) );
+	}
+
+	/**
+	 * Reactivar no puede saltarse el aforo.
+	 */
+	public function test_reactivar_una_cancelada_no_se_salta_el_aforo(): void {
+		$this->curso( 3, 'publish', 0.0, 'EUR', 1 );
+		$this->matricula( 44, 3, 9, 'cancelada' );
+		$this->matricula( 45, 3, 8, 'activa' );
+
+		$r = Enrollment::enroll( 9, 3 );
+
+		$this->assertInstanceOf( \WP_Error::class, $r );
+		$this->assertSame( 'convoca_courses_full', $r->get_error_code() );
+		$this->assertSame( 'cancelada', $this->meta( 44, 'estado' ) );
+		$this->assertCount( 1, Utils::$soltados, 'el cerrojo se suelta también al rechazar' );
 	}
 
 	/**

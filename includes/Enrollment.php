@@ -245,7 +245,40 @@ class Enrollment {
 		if ( $existing > 0 ) {
 			$status = CPT_Matricula::status( $existing );
 			if ( 'cancelada' === $status ) {
-				self::set_status( $existing, 'activa' );
+				// Una baja por desistimiento no se reabre desde el formulario: la decide la entidad.
+				if ( '' !== (string) get_post_meta( $existing, Desistimiento::META_ESTADO, true ) ) {
+					\Convoca\Core\Utils::release_lock( $lock_key );
+					return new \WP_Error( 'convoca_courses_withdrawn', __( 'Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte.', 'convoca-courses' ) );
+				}
+
+				// Volver a matricularse es matricularse otra vez: plazas y convocatoria se
+				// comprueban igual que en un alta, dentro del mismo cerrojo.
+				$nueva_convocatoria = 0;
+				if ( $con_cohortes ) {
+					$nueva_convocatoria = Cohorts::open_for( $course_id );
+					if ( 0 === $nueva_convocatoria ) {
+						\Convoca\Core\Utils::release_lock( $lock_key );
+						return new \WP_Error( 'convoca_courses_no_cohort', __( 'No hay ninguna convocatoria abierta con plazas para este curso.', 'convoca-courses' ) );
+					}
+				}
+
+				if ( CPT_Curso::seats( $course_id ) > 0 && self::free_seats( $course_id ) <= 0 ) {
+					\Convoca\Core\Utils::release_lock( $lock_key );
+					return new \WP_Error( 'convoca_courses_full', __( 'No quedan plazas en este curso.', 'convoca-courses' ) );
+				}
+
+				// El estado lo decide quien llama: `pendiente` cuando hay que pagar, no un
+				// `activa` fijo que daba acceso antes de cobrar.
+				$nuevo_estado = isset( $args['estado'] ) ? (string) $args['estado'] : 'activa';
+				self::set_status( $existing, $nuevo_estado );
+				update_post_meta( $existing, CPT_Base::META_PREFIX . 'convocatoria_id', $nueva_convocatoria );
+				if ( isset( $args['importe'] ) ) {
+					update_post_meta( $existing, CPT_Base::META_PREFIX . 'importe', (float) $args['importe'] );
+				}
+				if ( isset( $args['motivo_precio'] ) ) {
+					update_post_meta( $existing, CPT_Base::META_PREFIX . 'motivo_precio', (string) $args['motivo_precio'] );
+				}
+
 				\Convoca\Core\Utils::release_lock( $lock_key );
 				return $existing;
 			}
