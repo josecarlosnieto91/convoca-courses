@@ -289,6 +289,26 @@ class Matricula_Identidad {
 			self::volver_con_error( $course, 'nif' );
 		}
 
+		// Si ya hay matrícula para ese correo y curso, este POST no puede reescribir su
+		// consentimiento, su renuncia ni sus datos de factura: el correo no se ha verificado en
+		// esta petición y basta con conocerlo para enviar el formulario (auditoría 2026-12,
+		// courses#78). Se reenvía el acceso y se vuelve con el aviso de siempre.
+		$identidad_previa = Identidad::por_email( $email );
+		$matricula_previa = null !== $identidad_previa
+			? Enrollment::find_por_identidad( (int) $identidad_previa['id'], $course )
+			: 0;
+
+		if ( $matricula_previa > 0 ) {
+			Identidad_Acceso::enviar( (int) $identidad_previa['id'] );
+
+			$destino = wp_get_referer();
+			if ( ! $destino ) {
+				$destino = $course > 0 ? (string) get_permalink( $course ) : home_url( '/' );
+			}
+			wp_safe_redirect( add_query_arg( 'convoca_matricula', 'ok', remove_query_arg( 'convoca_matricula', $destino ) ) );
+			exit;
+		}
+
 		$resultado = Enrollment::enroll_por_identidad( $email, $nombre, $course );
 
 		if ( ! is_wp_error( $resultado ) && $resultado > 0 ) {
