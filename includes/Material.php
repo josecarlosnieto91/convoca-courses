@@ -40,6 +40,70 @@ class Material {
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_serve' ) );
 		add_action( 'init', array( __CLASS__, 'maybe_flush' ), 99 );
+		// Al guardar una lección, su adjunto pasa a la carpeta privada si el curso se cobra
+		// (auditoría 2026-12, courses#74).
+		add_action( 'save_post_' . CPT_Leccion::TYPE, array( __CLASS__, 'quizas_mover_a_privado' ), 20, 1 );
+	}
+
+	/**
+	 * Mueve el adjunto de una lección a la carpeta privada cuando el curso es de pago.
+	 *
+	 * @param int $leccion_id Lección guardada.
+	 * @return void
+	 */
+	public static function quizas_mover_a_privado( int $leccion_id ): void {
+		if ( wp_is_post_revision( $leccion_id ) || wp_is_post_autosave( $leccion_id ) ) {
+			return;
+		}
+
+		$adjunto = CPT_Leccion::get_int( $leccion_id, 'adjunto_id' );
+		if ( $adjunto <= 0 ) {
+			return;
+		}
+
+		$curso = Hierarchy::course_of_lesson( $leccion_id );
+		if ( $curso <= 0 || ! self::privado( $curso ) ) {
+			return;
+		}
+
+		self::mover_a_privado( $adjunto );
+	}
+
+	/**
+	 * Migración única: mueve a la carpeta privada los adjuntos de lecciones de cursos de pago.
+	 *
+	 * Se lanza a mano (`wp eval 'Convoca\\Courses\\Material::migrar_privados();'`) y devuelve
+	 * cuántos ficheros movió.
+	 *
+	 * @param int $limit Máximo de lecciones por pasada.
+	 * @return int
+	 */
+	public static function migrar_privados( int $limit = 500 ): int {
+		$lecciones = get_posts(
+			array(
+				'post_type'      => CPT_Leccion::TYPE,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'posts_per_page' => $limit,
+				'fields'         => 'ids',
+			)
+		);
+
+		$movidos = 0;
+		foreach ( $lecciones as $leccion_id ) {
+			$adjunto = CPT_Leccion::get_int( (int) $leccion_id, 'adjunto_id' );
+			if ( $adjunto <= 0 ) {
+				continue;
+			}
+			$curso = Hierarchy::course_of_lesson( (int) $leccion_id );
+			if ( $curso <= 0 || ! self::privado( $curso ) ) {
+				continue;
+			}
+			if ( self::mover_a_privado( $adjunto ) ) {
+				++$movidos;
+			}
+		}
+
+		return $movidos;
 	}
 
 	/**

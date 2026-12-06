@@ -136,6 +136,40 @@ final class MaterialTest extends TestCase {
 	}
 
 	/**
+	 * Al guardar una lección de un curso de pago, el adjunto se va a la carpeta privada.
+	 */
+	public function test_guardar_una_leccion_de_pago_mueve_su_adjunto(): void {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- la prueba necesita un fichero de verdad.
+		$base = sys_get_temp_dir() . '/convoca-mat-hook-' . random_int( 1000, 9999 );
+		$mes  = $base . '/2026/10';
+		mkdir( $mes, 0777, true );
+		file_put_contents( $mes . '/tema.pdf', 'PDF' );
+
+		$GLOBALS['convoca_test_uploads'] = array(
+			'basedir' => $base,
+			'baseurl' => 'http://ejemplo.test/uploads',
+		);
+
+		$GLOBALS['convoca_test_meta'][12]['_convoca_adjunto_id']       = 7;
+		$GLOBALS['convoca_test_meta'][12]['_convoca_modulo_id']        = 30;
+		$GLOBALS['convoca_test_meta'][30]['_convoca_curso_id']         = 40;
+		$GLOBALS['convoca_test_meta'][40]['_convoca_material_publico'] = '0';
+		$GLOBALS['convoca_test_attached'][7]                           = $mes . '/tema.pdf';
+
+		Material::quizas_mover_a_privado( 12 );
+
+		$this->assertSame( $base . '/convoca-privado/tema.pdf', $GLOBALS['convoca_test_attached'][7] );
+		$this->assertFileDoesNotExist( $mes . '/tema.pdf' );
+
+		unlink( $base . '/convoca-privado/tema.pdf' );
+		rmdir( $base . '/convoca-privado' );
+		rmdir( $mes );
+		rmdir( $base . '/2026' );
+		rmdir( $base );
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+	}
+
+	/**
 	 * Un adjunto que no es el de la lección no se sirve: IDOR del material.
 	 */
 	public function test_un_adjunto_que_no_es_de_la_leccion_da_404(): void {
