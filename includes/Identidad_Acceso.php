@@ -184,6 +184,15 @@ class Identidad_Acceso {
 			);
 		}
 
+		// Y por correo, no solo por IP: 5 intentos cada 15 minutos para una dirección concreta.
+		if ( class_exists( '\\Convoca\\Core\\Utils' ) && '' !== $email && ! \Convoca\Core\Utils::check_rate_limit( 'convoca_courses_acceso_email_' . md5( strtolower( $email ) ), 5, 900 ) ) {
+			wp_die(
+				esc_html__( 'Demasiados intentos para este correo. Espera unos minutos.', 'convoca-courses' ),
+				'',
+				array( 'response' => 429 )
+			);
+		}
+
 		$id = Identidad::alta( $email );
 
 		if ( $id <= 0 ) {

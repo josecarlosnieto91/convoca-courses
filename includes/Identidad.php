@@ -59,7 +59,18 @@ class Identidad {
 	 */
 	// 24 horas: 30 minutos dejaba fuera a quien abría el correo por la noche o lo retomaba al día
 	// siguiente, y no había forma de pedir otro enlace desde ninguna página (courses#31).
-	public const VIDA = 86400;
+	/**
+	 * Vida del enlace y del código: 15 minutos.
+	 *
+	 * Antes eran 24 h; con 6 cifras y 24 h, unas cientos de IP cubren el espacio de 10^6 códigos
+	 * (auditoría 2026-12, courses#79).
+	 */
+	public const VIDA = 900;
+
+	/**
+	 * Fallos de código por identidad antes de invalidarlo.
+	 */
+	public const MAX_FALLOS = 5;
 
 	/**
 	 * Meta de la matrícula con la identidad vinculada.
@@ -250,11 +261,57 @@ class Identidad {
 			return false;
 		}
 
-		if ( strtotime( (string) ( $fila['codigo_expira'] ?? '' ) . ' UTC' ) < time() ) {
-			return false;
+		if ( hash_equals( (string) $fila['codigo_hash'], hash( 'sha256', trim( $codigo ) ) ) ) {
+			// Acierto: se borra el contador de fallos.
+			set_transient( self::clave_fallos( $id ), 0, HOUR_IN_SECONDS );
+			return true;
 		}
 
-		return hash_equals( (string) $fila['codigo_hash'], hash( 'sha256', trim( $codigo ) ) );
+		// Fallo: a los cinco, el código se invalida y hay que pedir otro.
+		self::anotar_fallo( $id );
+
+		return false;
+	}
+
+	/**
+	 * Clave del contador de fallos de código.
+	 *
+	 * @param int $id Identidad.
+	 * @return string
+	 */
+	private static function clave_fallos( int $id ): string {
+		return 'convoca_courses_codigo_fallos_' . $id;
+	}
+
+	/**
+	 * Suma un fallo de código y, al llegar al máximo, invalida el código.
+	 *
+	 * @param int $id Identidad.
+	 * @return void
+	 */
+	private static function anotar_fallo( int $id ): void {
+		$fallos = (int) get_transient( self::clave_fallos( $id ) ) + 1;
+
+		if ( $fallos < self::MAX_FALLOS ) {
+			set_transient( self::clave_fallos( $id ), $fallos, HOUR_IN_SECONDS );
+			return;
+		}
+
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- tabla propia del plugin.
+		$wpdb->update(
+			self::tabla(),
+			array(
+				'codigo_hash'   => '',
+				'codigo_expira' => '0000-00-00 00:00:00',
+			),
+			array( 'id' => $id ),
+			array( '%s', '%s' ),
+			array( '%d' )
+		);
+
+		set_transient( self::clave_fallos( $id ), 0, HOUR_IN_SECONDS );
 	}
 
 	/**

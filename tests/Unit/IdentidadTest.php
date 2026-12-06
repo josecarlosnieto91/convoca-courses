@@ -142,6 +142,29 @@ final class IdentidadTest extends TestCase {
 	}
 
 	/**
+	 * El código vive 15 minutos, no 24 horas.
+	 */
+	public function test_el_codigo_vive_quince_minutos(): void {
+		$this->assertSame( 900, \Convoca\Courses\Identidad::VIDA );
+	}
+
+	/**
+	 * Cinco fallos invalidan el código, aunque después llegue el bueno.
+	 */
+	public function test_cinco_fallos_invalidan_el_codigo(): void {
+		$tabla = 'wp_' . \Convoca\Courses\Installer::IDENTIDADES_TABLE;
+		unset( $GLOBALS['wpdb']->filas[ $tabla ] );
+		$id  = \Convoca\Courses\Identidad::alta( 'fallos@ejemplo.test' );
+		$par = \Convoca\Courses\Identidad::emitir( $id );
+
+		for ( $i = 1; $i <= \Convoca\Courses\Identidad::MAX_FALLOS; $i++ ) {
+			$this->assertFalse( \Convoca\Courses\Identidad::codigo_valido( $id, '00000' . $i ) );
+		}
+
+		$this->assertFalse( \Convoca\Courses\Identidad::codigo_valido( $id, $par['codigo'] ), 'el código bueno ya no vale' );
+	}
+
+	/**
 	 * Un acceso solo sirve una vez.
 	 */
 	public function test_el_acceso_se_gasta(): void {

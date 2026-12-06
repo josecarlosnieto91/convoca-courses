@@ -25,10 +25,13 @@ final class AccesoCaducadoTest extends TestCase {
 	}
 
 	/**
-	 * La ventana del enlace es de un día, no de media hora.
+	 * La ventana del enlace y del código es de 15 minutos.
+	 *
+	 * Antes era de un día, con un código de 6 cifras: demasiado tiempo para intentos por
+	 * identidad (auditoría 2026-12, courses#79).
 	 */
-	public function test_la_ventana_es_de_un_dia(): void {
-		$this->assertSame( 86400, Identidad::VIDA );
+	public function test_la_ventana_es_de_quince_minutos(): void {
+		$this->assertSame( 900, Identidad::VIDA );
 	}
 
 	/**
