@@ -143,6 +143,7 @@ final class Plugin {
 		CPT_Examen::register();
 		CPT_Tarea::register();
 		Cohorts::register();
+		REST_Proteccion::register();
 	}
 
 	/**
