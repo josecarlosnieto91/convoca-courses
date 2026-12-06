@@ -63,6 +63,23 @@ final class ExamenIdentidadTest extends TestCase {
 	}
 
 	/**
+	 * El alumnado por identidad pasa por la misma puerta que el de cuenta (caducidad y progreso).
+	 *
+	 * Prueba de contrato del código fuente: montar el caso completo exige una cookie de identidad
+	 * firmada y la jerarquía módulo→curso del examen; lo que se vigila aquí es que la rama de
+	 * identidad llame a `Access::can_take_exam()` y no se quede en «tiene matrícula».
+	 */
+	public function test_la_identidad_pasa_por_can_take_exam(): void {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichero local, no una URL.
+		$fuente = (string) file_get_contents( dirname( __DIR__, 2 ) . '/includes/Attempts.php' );
+
+		$rama = substr( $fuente, (int) strpos( $fuente, '$identidad_id > 0' ), 900 );
+
+		$this->assertStringContainsString( 'Access::can_take_exam(', $rama, 'courses#76' );
+		$this->assertStringContainsString( 'find_por_identidad(', $rama );
+	}
+
+	/**
 	 * El intento ajeno no se puede enviar.
 	 */
 	public function test_intento_ajeno_no_se_envia(): void {

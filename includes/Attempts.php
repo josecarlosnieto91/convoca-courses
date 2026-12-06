@@ -84,8 +84,12 @@ class Attempts {
 		}
 
 		if ( $identidad_id > 0 ) {
-			// Alumnado sin cuenta: la puerta es tener matrícula en el curso.
-			if ( Enrollment::find_por_identidad( $identidad_id, $course_id, true ) <= 0 ) {
+			// Alumnado sin cuenta: además de tener matrícula manda la misma puerta que con cuenta
+			// (curso caducado y progreso mínimo), que resuelve la identidad por cookie. Antes solo
+			// se miraba la matrícula y el POST a `exam_open` abría el examen sin progreso y con el
+			// curso caducado (auditoría 2026-12, courses#76).
+			if ( Enrollment::find_por_identidad( $identidad_id, $course_id, true ) <= 0
+				|| ! Access::can_take_exam( 0, $course_id, CPT_Examen::module_id( $exam_id ) ) ) {
 				return new \WP_Error( 'convoca_courses_exam_locked', __( 'Todavía no puedes abrir este examen.', 'convoca-courses' ) );
 			}
 		} elseif ( ! Access::can_take_exam( $user_id, $course_id, CPT_Examen::module_id( $exam_id ) ) ) {
