@@ -40,6 +40,19 @@ if ( ! class_exists( 'Convoca\\Core\\Utils' ) ) {
 		}
 
 		/**
+		 * Limitador de peticiones (doble controlable).
+		 *
+		 * @param string $accion  Acción.
+		 * @param int    $max     Máximo.
+		 * @param int    $ventana Ventana en segundos.
+		 * @return bool
+		 */
+		public static function check_rate_limit( $accion, $max = 10, $ventana = 300 ) {
+			$GLOBALS['convoca_courses_rate_calls'][] = array( $accion, $max, $ventana );
+			return $GLOBALS['convoca_courses_rate_ok'] ?? true;
+		}
+
+		/**
 		 * Toma un cerrojo.
 		 *
 		 * @param string $clave    Clave.

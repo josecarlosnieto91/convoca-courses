@@ -156,6 +156,10 @@ class Matricula_Identidad {
 		$html .= '<input type="hidden" name="action" value="' . esc_attr( self::ACCION ) . '" />';
 		$html .= '<input type="hidden" name="course" value="' . esc_attr( (string) $course_id ) . '" />';
 		$html .= wp_nonce_field( self::ACCION, '_convoca_nonce', true, false );
+
+		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
+			$html .= \Convoca\Core\Anti_Bot::campos();
+		}
 		// Si hay sesión de socio, la identidad ya se sabe: no se piden otra vez los datos ni se
 		// dejan campos editables que podrían matricular a otra persona (members).
 		$socio = Members_Bridge::datos_socio( get_current_user_id() );
@@ -266,6 +270,29 @@ class Matricula_Identidad {
 				esc_html__( 'La petición ha caducado. Vuelve a intentarlo.', 'convoca-courses' ),
 				'',
 				array( 'response' => 403 )
+			);
+		}
+
+		// Honeypot y trampa de tiempo, como en el acceso por correo: sin esto, un script con correos
+		// inventados llena las plazas y dispara correos a terceros (auditoría 2026-12, courses#77).
+		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
+			$motivo_bot = \Convoca\Core\Anti_Bot::motivo( $_POST );
+
+			if ( null !== $motivo_bot ) {
+				wp_die(
+					esc_html__( 'No hemos podido validar el formulario. Vuelve a intentarlo.', 'convoca-courses' ),
+					'',
+					array( 'response' => 400 )
+				);
+			}
+		}
+
+		// La matrícula es pública: 10 altas por hora y conexión.
+		if ( class_exists( '\\Convoca\\Core\\Utils' ) && ! \Convoca\Core\Utils::check_rate_limit( 'convoca_courses_matricula', 10, 3600 ) ) {
+			wp_die(
+				esc_html__( 'Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar.', 'convoca-courses' ),
+				'',
+				array( 'response' => 429 )
 			);
 		}
 

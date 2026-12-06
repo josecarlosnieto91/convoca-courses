@@ -102,6 +102,25 @@ class MatriculaAjenaTest extends TestCase {
 	}
 
 	/**
+	 * La matrícula pública tiene limitador: sin él, un script llena las plazas.
+	 */
+	public function test_el_limitador_corta_la_matricula_masiva(): void {
+		$GLOBALS['convoca_courses_rate_ok']    = false;
+		$GLOBALS['convoca_courses_rate_calls'] = array();
+		$_POST['email']                        = 'nueva@example.com';
+
+		try {
+			Matricula_Identidad::procesar();
+			$this->fail( 'Tenía que cortar por el limitador.' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertStringContainsString( 'Demasiadas solicitudes', $e->getMessage() );
+		}
+
+		$this->assertSame( 'convoca_courses_matricula', $GLOBALS['convoca_courses_rate_calls'][0][0] ?? '' );
+		unset( $GLOBALS['convoca_courses_rate_ok'], $GLOBALS['convoca_courses_rate_calls'] );
+	}
+
+	/**
 	 * La matrícula existente no recibe consentimiento, renuncia ni factura de un tercero.
 	 */
 	public function test_un_post_con_el_correo_ajeno_no_toca_la_matricula(): void {
