@@ -241,6 +241,15 @@ class Enrollment {
 			return new \WP_Error( 'convoca_courses_busy', __( 'No se ha podido reservar la plaza. Inténtalo de nuevo en unos segundos.', 'convoca-courses' ) );
 		}
 
+		// Ventana de matrícula: con convocatorias, manda la convocatoria abierta; sin ellas, las
+		// fechas «Abre/Cierra» del curso. Antes solo las miraba el formulario, así que un POST
+		// directo a admin-post.php matriculaba fuera de plazo (auditoría 2026-12, courses#75).
+		// Quien gestiona cursos (secretaría) puede matricular igualmente.
+		if ( ! $con_cohortes && ! Access::is_enrollment_open( $course_id ) && ! Access::can_manage() ) {
+			\Convoca\Core\Utils::release_lock( $lock_key );
+			return new \WP_Error( 'convoca_courses_closed', __( 'El plazo de matrícula de este curso no está abierto.', 'convoca-courses' ) );
+		}
+
 		$existing = self::find( $user_id, $course_id );
 		if ( $existing > 0 ) {
 			$status = CPT_Matricula::status( $existing );

@@ -124,6 +124,31 @@ class EnrollmentAltaTest extends TestCase {
 	}
 
 	/**
+	 * Fuera de la ventana de matrícula no se matricula, aunque el POST llegue directo.
+	 */
+	public function test_no_se_matricula_fuera_del_plazo(): void {
+		$this->curso( 3, 'publish', 0.0, 'EUR', 10 );
+		$GLOBALS['convoca_test_meta'][3]['_convoca_fecha_cierre_matricula'] = '2020-01-01';
+
+		$r = Enrollment::enroll( 9, 3 );
+
+		$this->assertInstanceOf( \WP_Error::class, $r );
+		$this->assertSame( 'convoca_courses_closed', $r->get_error_code() );
+		$this->assertSame( array(), $GLOBALS['convoca_test_insertados'], 'no se crea la matrícula' );
+	}
+
+	/**
+	 * Con la ventana abierta (o sin fechas) sí se matricula.
+	 */
+	public function test_la_ventana_abierta_no_estorba(): void {
+		$this->curso( 3, 'publish', 0.0, 'EUR', 10 );
+		$GLOBALS['convoca_test_meta'][3]['_convoca_fecha_apertura_matricula'] = '2020-01-01';
+		$GLOBALS['convoca_test_meta'][3]['_convoca_fecha_cierre_matricula']   = '2099-12-31';
+
+		$this->assertSame( 100, Enrollment::enroll( 9, 3 ) );
+	}
+
+	/**
 	 * Una matrícula cancelada de un curso de pago vuelve pendiente, no activa.
 	 */
 	public function test_una_cancelada_de_curso_de_pago_vuelve_pendiente(): void {
