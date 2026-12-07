@@ -217,10 +217,15 @@ class Settings {
 		$current = Video::config();
 		$input   = is_array( $input ) ? $input : array();
 
-		$secret = isset( $input['secret'] ) ? trim( (string) $input['secret'] ) : '';
-		if ( '' === $secret ) {
-			// El campo se deja vacío para no reenviar la clave: se conserva la guardada.
-			$secret = (string) $current['secret'];
+		$secret     = isset( $input['secret'] ) ? trim( (string) $input['secret'] ) : '';
+		$sin_cambio = '' === $secret;
+
+		if ( $sin_cambio ) {
+			// El campo se deja vacío para no reenviar la clave: se conserva la guardada **tal cual**, y se
+			// lee de la opción cruda, no de `Video::config()` — que ya la ha descifrado. Con la guardada en
+			// claro, conservarla así la dejaba en claro en la base.
+			$guardada = get_option( Video::OPTION, array() );
+			$secret   = is_array( $guardada ) ? (string) ( $guardada['secret'] ?? '' ) : '';
 		}
 
 		return array(
@@ -228,7 +233,7 @@ class Settings {
 			'bucket'      => isset( $input['bucket'] ) ? sanitize_text_field( (string) $input['bucket'] ) : '',
 			'region'      => isset( $input['region'] ) && '' !== (string) $input['region'] ? sanitize_text_field( (string) $input['region'] ) : 'auto',
 			'key'         => isset( $input['key'] ) ? sanitize_text_field( (string) $input['key'] ) : '',
-			'secret'      => Video::encrypt( $secret ),
+			'secret'      => $sin_cambio ? $secret : Video::encrypt( $secret ),
 			'path_prefix' => isset( $input['path_prefix'] ) ? sanitize_text_field( (string) $input['path_prefix'] ) : '',
 			'path_style'  => ! empty( $input['path_style'] ),
 		);

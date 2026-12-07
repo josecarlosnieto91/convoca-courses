@@ -390,9 +390,13 @@ namespace {
 		 * @param array<string, mixed> $args Argumentos.
 		 */
 		public function __construct( $args = array() ) {
-			$found             = get_posts( $args );
-			$this->posts       = $found;
-			$this->found_posts = count( $found );
+			$found       = get_posts( $args );
+			$this->posts = $found;
+
+			// `found_posts` es el total **antes** de paginar, como en WordPress: si se cuenta lo devuelto,
+			// pedir una fila para leer el total devuelve siempre 1.
+			$todos             = get_posts( array_merge( (array) $args, array( 'posts_per_page' => -1 ) ) );
+			$this->found_posts = count( $todos );
 		}
 	}
 

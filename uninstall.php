@@ -15,15 +15,22 @@ if ( ! $convoca_courses_keep ) {
 	global $wpdb;
 
 	// Entradas del módulo y su meta.
-	$convoca_courses_types = array( 'convoca_curso', 'convoca_modulo', 'convoca_leccion', 'convoca_matricula' );
+	// Todos los tipos que registra el plugin, no cuatro (courses#89): faltaban los exámenes, las tareas y
+	// las convocatorias, y con ellos se quedaban sus metas en la base.
+	$convoca_courses_types = array(
+		'convoca_curso',
+		'convoca_modulo',
+		'convoca_leccion',
+		'convoca_matricula',
+		'convoca_examen',
+		'convoca_tarea',
+		'convoca_convocatoria',
+	);
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- desinstalación: hay que localizar las entradas del módulo antes de borrarlas.
 	$convoca_courses_posts = $wpdb->get_col(
 		$wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( %s, %s, %s, %s )",
-			$convoca_courses_types[0],
-			$convoca_courses_types[1],
-			$convoca_courses_types[2],
-			$convoca_courses_types[3]
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( " . implode( ', ', array_fill( 0, count( $convoca_courses_types ), '%s' ) ) . ' )',
+			$convoca_courses_types
 		)
 	);
 
@@ -33,12 +40,22 @@ if ( ! $convoca_courses_keep ) {
 		wp_delete_post( (int) $convoca_courses_post_id, true );
 	}
 
-	// Tabla de progreso y tablas PRO.
+	// Tablas del módulo, todas menos el registro de accesos (courses#89).
+	//
+	// `convoca_course_access_log` NO se borra: el producto lo presenta como **prueba** —quién entró, cuándo y
+	// a qué lección— y una desinstalación que la tira destruye la evidencia que la asociación puede necesitar
+	// para justificar una formación ante un tercero. Se deja, y se documenta en el README.
 	$convoca_courses_tables = array(
 		'convoca_course_progress',
-		'convoca_course_access_log',
 		'convoca_course_scorm_state',
 		'convoca_course_surveys',
+		'convoca_course_questions',
+		'convoca_course_attempts',
+		'convoca_course_answers',
+		'convoca_course_submissions',
+		'convoca_identidades',
+		'convoca_consent_pruebas',
+		'convoca_certificados',
 	);
 
 	foreach ( $convoca_courses_tables as $convoca_courses_table ) {
@@ -53,13 +70,18 @@ if ( ! $convoca_courses_keep ) {
 	delete_option( 'convoca_courses_access_log_retention' );
 	delete_option( 'convoca_courses_access_log_anchor' );
 
-	// Capabilities.
-	foreach ( array( 'administrator', 'editor' ) as $convoca_courses_role_name ) {
+	// Semillas de sesión de identidad: una opción por sesión abierta. Sin esto quedaban en la base
+	// identificando a personas por su correo (courses#89).
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- desinstalación explícita.
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'convoca_identidad_sesion_%'" );
+
+	// Capabilities. `convoca_grade_courses` faltaba: el rol la conservaba tras desinstalar.
+	foreach ( array( 'administrator', 'editor', 'author', 'contributor' ) as $convoca_courses_role_name ) {
 		$convoca_courses_role = get_role( $convoca_courses_role_name );
 		if ( ! $convoca_courses_role ) {
 			continue;
 		}
-		foreach ( array( 'convoca_manage_courses', 'convoca_enroll_courses', 'convoca_view_certificates' ) as $convoca_courses_cap ) {
+		foreach ( array( 'convoca_manage_courses', 'convoca_enroll_courses', 'convoca_view_certificates', 'convoca_grade_courses' ) as $convoca_courses_cap ) {
 			$convoca_courses_role->remove_cap( $convoca_courses_cap );
 		}
 	}

@@ -23,7 +23,7 @@ class Profesorado {
 	/**
 	 * Vida del enlace, en segundos.
 	 */
-	public const VIDA = 172800; // 48 horas.
+	// se retiró con el token docente: sin enlaces que caducar, no hay plazo que declarar.
 
 	/**
 	 * Secreto del token.
@@ -59,69 +59,15 @@ class Profesorado {
 	}
 
 	/**
-	 * Firma un acceso para un curso y una caducidad.
+	 * Registro de que esta pieza **no** genera enlaces de docente.
 	 *
-	 * @param int $course_id Curso.
-	 * @param int $expira    Marca de tiempo de caducidad.
-	 * @return string
-	 */
-	public static function firma( int $course_id, int $expira ): string {
-		return hash_hmac( 'sha256', $course_id . '|' . $expira, self::secreto() );
-	}
-
-	/**
-	 * Genera el token completo.
+	 * Aquí vivía `token()`, `verificar()`, `firma()` y `url()`: un enlace firmado por curso, con caducidad,
+	 * para que una persona corrigiera sin cuenta de WordPress. Nunca se usó —ningún correo lo generaba, ninguna
+	 * ruta lo leía, solo lo llamaban sus propias pruebas— y el propio comentario de la clase decía que el
+	 * curso corrige solo, con examen tipo test. Se retira (courses#95): un token que nadie emite no aporta,
+	 * y crece la superficie de lo que hay que revisar.
 	 *
-	 * @param int $course_id Curso.
-	 * @param int $ahora     Marca de tiempo actual (para las pruebas).
-	 * @return string
+	 * Si algún día hace falta corrección humana, esto se vuelve a escribir **con** su caso de uso delante:
+	 * un solo uso, sujeto al curso y atado a quien corrige.
 	 */
-	public static function token( int $course_id, int $ahora = 0 ): string {
-		$ahora  = $ahora > 0 ? $ahora : time();
-		$expira = $ahora + self::VIDA;
-
-		return $course_id . '.' . $expira . '.' . self::firma( $course_id, $expira );
-	}
-
-	/**
-	 * Comprueba un token y devuelve el curso, o 0.
-	 *
-	 * @param string $token Token.
-	 * @param int    $ahora Marca de tiempo actual.
-	 * @return int
-	 */
-	public static function verificar( string $token, int $ahora = 0 ): int {
-		$partes = explode( '.', $token );
-
-		if ( 3 !== count( $partes ) ) {
-			return 0;
-		}
-
-		$course_id = (int) $partes[0];
-		$expira    = (int) $partes[1];
-		$ahora     = $ahora > 0 ? $ahora : time();
-
-		if ( $course_id <= 0 || $expira < $ahora ) {
-			return 0;
-		}
-
-		if ( ! hash_equals( self::firma( $course_id, $expira ), (string) $partes[2] ) ) {
-			return 0;
-		}
-
-		return $course_id;
-	}
-
-	/**
-	 * URL de acceso para el curso.
-	 *
-	 * @param int $course_id Curso.
-	 * @return string
-	 */
-	public static function url( int $course_id ): string {
-		return add_query_arg(
-			array( 'convoca_docente' => rawurlencode( self::token( $course_id ) ) ),
-			home_url( '/' )
-		);
-	}
 }

@@ -89,12 +89,16 @@ class Embudo {
 			return 0;
 		}
 
-		$ids = get_posts(
+		// Solo se quiere el número: se pide **una** fila y se lee `found_posts` (courses#94). Con
+		// `posts_per_page => -1` y `fields => ids` se traían todos los identificadores de las matrículas del
+		// curso a memoria para contarlos, y este recuento se hace por cada estado del embudo.
+		$consulta = new \WP_Query(
 			array(
 				'post_type'      => CPT_Matricula::TYPE,
 				'post_status'    => array( 'publish', 'pending', 'private' ),
-				'posts_per_page' => -1,
+				'posts_per_page' => 1,
 				'fields'         => 'ids',
+				'no_found_rows'  => false, // Hace falta el total.
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- el informe es de administración.
 				'meta_query'     => array(
 					array(
@@ -109,7 +113,7 @@ class Embudo {
 			)
 		);
 
-		return count( $ids );
+		return (int) $consulta->found_posts;
 	}
 
 	/**

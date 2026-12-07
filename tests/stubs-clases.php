@@ -37,6 +37,20 @@ if ( ! class_exists( 'WP_Query' ) ) {
 		public function __construct( $args = array() ) {
 			$tipo = isset( $args['post_type'] ) ? (string) $args['post_type'] : 'post';
 			$todo = isset( $GLOBALS['_cc_posts'][ $tipo ] ) ? $GLOBALS['_cc_posts'][ $tipo ] : array();
+
+			// Dos arneses conviven en este repositorio: uno siembra `_cc_posts` y otro `convoca_test_*`.
+			// Si aquí no hay nada sembrado, se delega en `get_posts()`, que es quien conoce el segundo —
+			// antes este doble devolvía cero sobre los datos del otro y parecía que la consulta fallaba.
+			if ( array() === $todo && function_exists( 'get_posts' ) ) {
+				$todos_args = (array) $args;
+				$ids        = get_posts( array_merge( $todos_args, array( 'posts_per_page' => -1 ) ) );
+
+				$this->found_posts = count( (array) $ids );
+				$pedido            = (int) ( $todos_args['posts_per_page'] ?? -1 );
+				$this->posts       = $pedido > 0 ? array_slice( (array) $ids, 0, $pedido ) : (array) $ids;
+
+				return;
+			}
 			$meta = isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ? $args['meta_query'] : array();
 
 			// Consulta por un solo metadato (meta_key / meta_value), como hace CPT_Modulo::of_course().
@@ -46,11 +60,15 @@ if ( ! class_exists( 'WP_Query' ) ) {
 					'value' => isset( $args['meta_value'] ) ? $args['meta_value'] : '',
 				);
 			}
-			$state = isset( $args['post_status'] ) && 'any' !== $args['post_status'] ? (string) $args['post_status'] : '';
-			$hit   = array();
+			// `post_status` puede venir como lista; casteado a string se convertía en «Array» y no casaba.
+			$states = array();
+			if ( isset( $args['post_status'] ) && 'any' !== $args['post_status'] ) {
+				$states = array_map( 'strval', (array) $args['post_status'] );
+			}
+			$hit = array();
 
 			foreach ( $todo as $post ) {
-				if ( '' !== $state && isset( $post['status'] ) && $post['status'] !== $state ) {
+				if ( array() !== $states && isset( $post['status'] ) && ! in_array( (string) $post['status'], $states, true ) ) {
 					continue;
 				}
 				$pasa = true;

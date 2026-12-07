@@ -8,6 +8,16 @@
  * Uso: php wp-content/plugins/convoca-courses/dev-tools/verificar.php
  */
 
+// Guarda de CLI (courses#93). El .distignore excluye esta carpeta del paquete, pero un despliegue por
+// copia del repositorio la dejaba accesible por HTTP: cualquier visitante ejecutaba la verificación, que
+// crea cursos, un suscriptor con contraseña conocida y un resultado.json público.
+//
+// Se comprueba antes de cargar WordPress: si llega por web, no hay nada que cargar.
+if ( 'cli' !== PHP_SAPI ) {
+	header( 'HTTP/1.1 403 Forbidden' );
+	exit;
+}
+
 define( 'WP_USE_THEMES', false );
 require_once dirname( __DIR__, 4 ) . '/wp-load.php';
 
@@ -170,18 +180,27 @@ comprobar( is_wp_error( $duplicada ) && 'convoca_courses_already' === $duplicada
 echo "\n== Preparar la prueba web (persona sin matrícula) ==\n";
 // La prueba por HTTP tiene que empezar siempre desde el mismo sitio: persona creada, sin matrícula y
 // sin progreso en este curso. Si no, la segunda pasada comprueba otra cosa y miente.
-$web_user = username_exists( 'alumno2-prueba' );
+$clave_web = wp_generate_password( 24, true, false );
+$web_user  = username_exists( 'alumno2-prueba' );
 if ( ! $web_user ) {
 	$web_user = wp_insert_user(
 		array(
 			'user_login' => 'alumno2-prueba',
-			'user_pass'  => 'Prueba-Segura-2026',
+			// Generada en cada pasada y escrita en el informe: una contraseña fija en el repositorio es una
+			// contraseña pública, y esta cuenta puede llegar a un sitio de producción por descuido (courses#93).
+			'user_pass'  => $clave_web,
 			'user_email' => 'alumno2@example.org',
 			'role'       => 'subscriber',
 		)
 	);
 }
+if ( is_int( $web_user ) && $web_user > 0 && 'alumno2-prueba' === get_userdata( $web_user )->user_login ) {
+	// La cuenta ya estaba: se le pone la clave de esta pasada, para que el informe diga la verdad y no la
+	// de hace tres ejecuciones.
+	wp_set_password( $clave_web, (int) $web_user );
+}
 comprobar( is_int( $web_user ) && $web_user > 0, 'existe la persona de la prueba web' );
+echo '   clave de la cuenta de prueba: ' . $clave_web . "\n";
 
 $previa = Enrollment::find( (int) $web_user, (int) $curso_id );
 if ( $previa > 0 ) {
@@ -293,8 +312,15 @@ foreach ( $fallos as $fallo ) {
 	echo "  - {$fallo}\n";
 }
 
+// El informe va al directorio temporal, no dentro del plugin: con el despliegue por copia del
+// repositorio quedaba en una ruta servible por HTTP (courses#93). La guarda de CLI ya lo impide, pero una
+// ruta fuera del árbol web no depende de que la guarda siga estando.
+$informe = rtrim( sys_get_temp_dir(), '/\\' ) . '/convoca-courses-verificacion.json';
+if ( file_exists( $informe ) ) {
+	wp_delete_file( $informe );
+}
 file_put_contents(
-	dirname( __DIR__ ) . '/dev-tools/resultado.json',
+	$informe,
 	json_encode(
 		array(
 			'ok'             => $ok,

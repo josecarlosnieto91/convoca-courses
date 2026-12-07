@@ -67,13 +67,22 @@ class Access {
 	 * @return int[]
 	 */
 	private static function lecciones_hechas( int $user_id, int $course_id ): array {
+		// Con una persona concreta, se responde por esa persona (courses#87). Antes la cookie de identidad
+		// se miraba primero, así que pedir el progreso de un usuario devolvía el de quien tuviera la cookie
+		// en el navegador — y en el panel de administración eso es el progreso del administrador, no el del
+		// alumno que se está mirando. `matricula_actual()` ya lo hacía bien: usuario primero, identidad
+		// después.
+		if ( $user_id > 0 ) {
+			return Progress::completed_lesson_ids( $user_id, $course_id );
+		}
+
 		$identidad = self::identidad_actual();
 
 		if ( $identidad > 0 ) {
 			return Progress::completed_lesson_ids_identidad( $identidad, $course_id );
 		}
 
-		return Progress::completed_lesson_ids( $user_id, $course_id );
+		return array();
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name:       Convoca Courses
  * Plugin URI:        https://getconvoca.app
  * Description:       Cursos online con módulos, lecciones, matrícula, progreso y certificado. Funciona solo con Convoca Core.
- * Version:           0.26.8
+ * Version:           0.26.9
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Tested up to:      7.1.3
@@ -78,11 +78,14 @@ if ( ! defined( 'CONVOCA_COURSES_VERSION' ) ) {
 	define( 'CONVOCA_COURSES_VERSION', ! empty( $convoca_courses_header['Version'] ) ? $convoca_courses_header['Version'] : '0.0.0' );
 }
 
-/* ── Activación / desactivación ──────────────────────────────────────── */
-register_activation_hook( __FILE__, array( Installer::class, 'activate' ) );
-register_deactivation_hook( __FILE__, array( Installer::class, 'deactivate' ) );
-
-/* ── Convoca Core es la única dependencia obligatoria ────────────────── */
+/*
+ * Convoca Core es la única dependencia obligatoria.
+ *
+ * Va **antes** de los ganchos de activación (courses#88). Registrados primero, WordPress los dejaba
+ * enganchados aunque el plugin no pudiera funcionar: al activar sin Core, se llamaba a
+ * `Installer::activate()`, que crea tablas y toca opciones de Core, y el resultado era una activación a
+ * medias —tablas propias creadas, cap del módulo concedida— sobre un plugin que no arranca.
+ */
 if ( ! class_exists( '\Convoca\Core\Utils' ) ) {
 	add_action(
 		'admin_notices',
@@ -95,6 +98,10 @@ if ( ! class_exists( '\Convoca\Core\Utils' ) ) {
 	);
 	return;
 }
+
+/* ── Activación / desactivación ──────────────────────────────────────── */
+register_activation_hook( __FILE__, array( Installer::class, 'activate' ) );
+register_deactivation_hook( __FILE__, array( Installer::class, 'deactivate' ) );
 
 /* ── Arranque ────────────────────────────────────────────────────────── */
 add_action(

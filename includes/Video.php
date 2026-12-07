@@ -51,17 +51,23 @@ class Video {
 
 		$config = array_merge( $defaults, $stored );
 
-		if ( '' !== (string) $config['secret'] && ! self::is_encrypted( (string) $config['secret'] ) ) {
-			$config['secret'] = (string) $config['secret'];
-		} else {
-			$config['secret'] = self::decrypt( (string) $config['secret'] );
-		}
+		// `decrypt()` ya distingue los tres casos —cifrado nuevo, `enc:` heredado y texto en claro— así que
+		// aquí no hay que decidir nada. Antes se preguntaba por `is_encrypted()`, que solo conoce el formato
+		// viejo: con el cifrador del núcleo el secreto se quedaba cifrado y la firma de S3 fallaba.
+		$config['secret'] = self::decrypt( (string) $config['secret'] );
 
 		return $config;
 	}
 
 	/**
-	 * Cifra un secreto con la sal del sitio antes de guardarlo.
+	 * Cifra un secreto antes de guardarlo.
+	 *
+	 * Con el cifrador del núcleo (courses#92). Antes se hacía XOR con la sal persistente del sitio, y esa
+	 * sal también está en la base de datos: un volcado la traía junto al secreto y el XOR se deshace con
+	 * una línea de código. Es la misma sal que firma las cookies de identidad.
+	 *
+	 * `Cifrado` deriva la clave de `CONVOCA_ENCRYPTION_KEY`, que vive en `wp-config.php` — fuera de la base
+	 * de datos, que es justo lo que hace falta: quien tenga solo el volcado no tiene la clave.
 	 *
 	 * @param string $plain Secreto en claro.
 	 * @return string
@@ -70,24 +76,49 @@ class Video {
 		if ( '' === $plain ) {
 			return '';
 		}
-		return 'enc:' . base64_encode( self::xor_pad( $plain, self::salt() ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- formato del dato, no ofuscación de código.
+
+		if ( class_exists( '\Convoca\Core\Cifrado' ) && \Convoca\Core\Cifrado::disponible() ) {
+			return \Convoca\Core\Cifrado::cifrar( $plain );
+		}
+
+		// Sin clave en `wp-config` no se guarda un secreto en claro: se avisa y no se persiste.
+		\Convoca\Core\Logger::warning( 'Secreto S3 sin guardar: falta CONVOCA_ENCRYPTION_KEY en wp-config.', 'Courses/Video' );
+
+		return '';
 	}
 
 	/**
 	 * Descifra un secreto guardado. Si no está cifrado lo devuelve tal cual.
 	 *
+	 * Lee también el formato viejo (`enc:` + XOR), para no dejar sin acceso a un sitio que ya tenía su
+	 * secreto guardado así. En cuanto se vuelva a guardar, queda con el cifrador del núcleo.
+	 *
 	 * @param string $stored Valor guardado.
 	 * @return string
 	 */
 	public static function decrypt( string $stored ): string {
-		if ( '' === $stored || ! self::is_encrypted( $stored ) ) {
-			return $stored;
-		}
-		$raw = base64_decode( substr( $stored, 4 ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- idem.
-		if ( false === $raw ) {
+		if ( '' === $stored ) {
 			return '';
 		}
-		return self::xor_pad( $raw, self::salt() );
+
+		// **Primero** el cifrador del núcleo, y no por casualidad: su formato también empieza por `enc:`
+		// (`enc:v1:…`), así que preguntar por el prefijo antes mandaba un secreto nuevo al XOR heredado y
+		// salía vacío (courses#92).
+		if ( class_exists( '\Convoca\Core\Cifrado' ) && \Convoca\Core\Cifrado::es_cifrado( $stored ) ) {
+			return \Convoca\Core\Cifrado::descifrar( $stored );
+		}
+
+		// Formato viejo: se sigue pudiendo leer, no se vuelve a escribir.
+		if ( 0 === strpos( $stored, 'enc:' ) ) {
+			$raw = base64_decode( substr( $stored, 4 ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- formato heredado.
+			if ( false === $raw ) {
+				return '';
+			}
+			return self::xor_pad( $raw, self::salt() );
+		}
+
+		// Guardado en claro por una versión anterior: se devuelve tal cual.
+		return $stored;
 	}
 
 	/**
@@ -97,7 +128,11 @@ class Video {
 	 * @return bool
 	 */
 	public static function is_encrypted( string $value ): bool {
-		return 0 === strpos( $value, 'enc:' );
+		if ( 0 === strpos( $value, 'enc:' ) ) {
+			return true; // Formato viejo (XOR con la sal del sitio).
+		}
+
+		return class_exists( '\Convoca\Core\Cifrado' ) && \Convoca\Core\Cifrado::es_cifrado( $value );
 	}
 
 	/**

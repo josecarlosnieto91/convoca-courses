@@ -16,6 +16,19 @@ define( 'HOUR_IN_SECONDS', 3600 );
 define( 'MINUTE_IN_SECONDS', 60 );
 define( 'CONVOCA_COURSES_VERSION', '0.2.1' );
 
+// Clave de pruebas: sin ella el cifrador del núcleo falla cerrado y los secretos no se guardan
+// (courses#92). Es la misma que usa el arnés de Core.
+if ( ! defined( 'CONVOCA_ENCRYPTION_KEY' ) ) {
+	define( 'CONVOCA_ENCRYPTION_KEY', base64_encode( str_repeat( 'k', 32 ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- clave de pruebas, no ofuscación de código.
+}
+
+// El cifrador del núcleo, tal cual: `Video` cifra con él (courses#92) y en el arnés no hay autoload de
+// Convoca\Core. Se carga del repositorio hermano, que es como corren estas pruebas en local y en CI.
+$convoca_cifrado = dirname( __DIR__, 2 ) . '/convoca-core/includes/Cifrado.php';
+if ( file_exists( $convoca_cifrado ) ) {
+	require_once $convoca_cifrado;
+}
+
 require_once __DIR__ . '/stubs-clases.php';
 require_once __DIR__ . '/StubRedirect.php';
 require_once __DIR__ . '/StubWpPost.php';

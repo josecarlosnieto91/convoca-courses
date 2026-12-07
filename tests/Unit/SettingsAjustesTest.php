@@ -149,7 +149,9 @@ class SettingsAjustesTest extends TestCase {
 		$this->assertSame( 'AKIA', $config['key'] );
 		$this->assertSame( 'videos/', $config['path_prefix'] );
 		$this->assertTrue( $config['path_style'] );
-		$this->assertStringStartsWith( 'enc:', $config['secret'], 'la clave no se guarda en claro' );
+		$this->assertNotSame( 'clave-secreta', $config['secret'], 'la clave no se guarda en claro' );
+		$this->assertTrue( Video::is_encrypted( $config['secret'] ), 'y se reconoce como cifrada' );
+		$this->assertSame( 'clave-secreta', Video::decrypt( $config['secret'] ), 'y se recupera' );
 		$this->assertStringNotContainsString( 'clave-secreta', $config['secret'] );
 	}
 

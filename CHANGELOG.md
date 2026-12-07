@@ -1,3 +1,53 @@
+## [0.26.9] — 2026-12-07
+
+### Seguridad
+
+- **El secreto de S3 deja de cifrarse con la sal del sitio (#92).** Se hacía XOR con la sal persistente, y
+  esa sal **está en la misma base de datos** que el secreto: un volcado la trae junto a él y el XOR se
+  deshace con una línea. Peor: es la misma sal que firma las cookies de identidad. Ahora se usa el cifrador
+  del núcleo, con la clave en `wp-config.php` — fuera de la base de datos.
+  El formato viejo (`enc:` + XOR) se sigue leyendo para no dejar sin S3 a un sitio que ya lo tenía guardado.
+  Un detalle que costó: el cifrador del núcleo también empieza por `enc:` (`enc:v1:…`), así que el orden de
+  las comprobaciones es parte del arreglo.
+- **El script de desarrollo no se ejecuta por web (#93).** El `.distignore` lo excluía del paquete, pero un
+  despliegue por copia del repositorio lo dejaba accesible: creaba cursos, un suscriptor con contraseña
+  conocida y escribía un `resultado.json` público. Ahora corta con 403 si no es CLI, la contraseña se genera
+  en cada pasada y el informe va al temporal.
+
+### Datos
+
+- **La desinstalación ya no deja datos personales (#89).** Faltaban tres tipos de contenido (exámenes,
+  tareas, convocatorias), las tablas de intentos, respuestas, entregas, identidades y certificados, las
+  semillas de sesión `convoca_identidad_sesion_*` y la capacidad `convoca_grade_courses`. Y hacía lo
+  contrario de lo que debe: **borraba** el registro de accesos, que el producto presenta como prueba. Ahora
+  se conserva.
+
+### Correctitud
+
+- **El progreso de un alumno ya no se confunde con el de la cookie (#87).** `lecciones_hechas()` miraba la
+  identidad de la cookie antes que la persona pedida, así que en el panel devolvía el progreso de quien
+  administra.
+- **Los ganchos de activación se registran después de comprobar Core (#88).** Antes, activar sin Core dejaba
+  tablas y capacidades a medias sobre un plugin que no arranca.
+- **El embudo cuenta sin traer los identificadores (#94).** `found_posts` con una fila, en vez de todos los
+  IDs de matrícula a memoria por cada estado.
+
+### Paquete
+
+- **La librería del QR pasa a `require` (#91).** Estaba en `require-dev`, así que no viajaba en el paquete y
+  el QR del certificado PRO fallaba en producción.
+
+### Limpieza
+
+- **Se retira el token docente (#95).** `token()`, `verificar()`, `firma()` y `url()`: un enlace firmado por
+  curso que **nadie emitía** — ninguna ruta lo leía, ningún correo lo generaba, solo lo llamaban sus
+  pruebas. Se queda `secreto_publico()`, que sí se usa. Si algún día hace falta corrección humana, se
+  escribe otra vez con su caso de uso delante.
+
+### Pruebas
+
+919 pruebas. Catorce casos nuevos; ocho comprobados al revés.
+
 ## [0.26.8] — 2026-12-06
 
 ### Corregido

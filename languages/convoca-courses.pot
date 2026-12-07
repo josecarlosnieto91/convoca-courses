@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Convoca Courses 0.26.8\n"
+"Project-Id-Version: Convoca Courses 0.26.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2095,4 +2095,403 @@ msgstr ""
 
 #: templates/verificar.php:76
 msgid "No existe ningún certificado con ese código."
+msgstr ""
+
+#: admin/class-admin-registro.php:41 admin/class-admin-registro.php:60
+msgid "Registro de conexiones"
+msgstr ""
+
+#: admin/class-admin-registro.php:42 admin/class-admin-informes.php:112
+#: templates/informe-alumno.php:44
+msgid "Conexiones"
+msgstr ""
+
+#: admin/class-admin-registro.php:56
+msgid "No tienes permiso para ver el registro."
+msgstr ""
+
+#: admin/class-admin-registro.php:63
+msgid "El registro inalterable es una función PRO."
+msgstr ""
+
+#: admin/class-admin-registro.php:69
+msgid "Cadena verificada: no se ha detectado ninguna alteración."
+msgstr ""
+
+#: admin/class-admin-registro.php:69
+msgid ""
+"La cadena NO se puede verificar. Revisa la base de datos y el secreto del "
+"sitio."
+msgstr ""
+
+#: admin/class-admin-registro.php:78
+msgid "Todavía no hay eventos."
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Fecha (UTC)"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Evento"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Usuario"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Identidad"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "IP"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Hash"
+msgstr ""
+
+#: admin/class-admin-informes.php:41 admin/class-admin-informes.php:72
+msgid "Informes por alumno"
+msgstr ""
+
+#: admin/class-admin-informes.php:42
+msgid "Informes"
+msgstr ""
+
+#: admin/class-admin-informes.php:56
+msgid "No tienes permiso para ver informes."
+msgstr ""
+
+#: admin/class-admin-informes.php:75
+msgid "Los informes son una función PRO."
+msgstr ""
+
+#: admin/class-admin-informes.php:80
+msgid "Elige un curso"
+msgstr ""
+
+#: admin/class-admin-informes.php:85
+msgid "Ver informe"
+msgstr ""
+
+#: admin/class-admin-informes.php:103
+msgid "Descargar CSV del curso"
+msgstr ""
+
+#: admin/class-admin-informes.php:104
+msgid "Ver registro de conexiones"
+msgstr ""
+
+#: admin/class-admin-informes.php:107
+msgid "Este curso no tiene alumnado."
+msgstr ""
+
+#: admin/class-admin-informes.php:112 templates/informe-alumno.php:38
+msgid "Correo"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+msgid "Última"
+msgstr ""
+
+#: admin/class-admin-informes.php:112 admin/class-admin-scorm.php:43
+#: templates/informe-alumno.php:59
+msgid "SCORM"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+msgid "Encuesta"
+msgstr ""
+
+#: admin/class-admin-informes.php:154 templates/informe-alumno.php:78
+#: includes/Survey.php:72
+msgid "Encuesta de calidad"
+msgstr ""
+
+#: admin/class-admin-informes.php:155
+#, php-format
+msgid "%d respuestas."
+msgstr ""
+
+#: admin/class-admin-informes.php:158
+msgid "Pregunta"
+msgstr ""
+
+#: admin/class-admin-informes.php:158
+msgid "Media"
+msgstr ""
+
+#: admin/class-admin-scorm.php:42 admin/class-admin-scorm.php:64
+msgid "Paquetes SCORM"
+msgstr ""
+
+#: admin/class-admin-scorm.php:57
+msgid "No tienes permiso para gestionar paquetes SCORM."
+msgstr ""
+
+#: admin/class-admin-scorm.php:67
+msgid "SCORM es una función PRO. Activa la licencia para subir paquetes."
+msgstr ""
+
+#: admin/class-admin-scorm.php:73
+msgid "Paquete instalado en la lección."
+msgstr ""
+
+#: admin/class-admin-scorm.php:78
+msgid ""
+"Sube un ZIP con imsmanifest.xml (SCORM 1.2 o SCORM 2004 4ª edición). Se "
+"sirve desde este sitio; no se ejecuta código del paquete."
+msgstr ""
+
+#: admin/class-admin-scorm.php:83
+msgid "Elige una lección"
+msgstr ""
+
+#: admin/class-admin-scorm.php:91
+msgid "Paquete ZIP"
+msgstr ""
+
+#: admin/class-admin-scorm.php:93
+msgid "Subir e instalar"
+msgstr ""
+
+#: admin/class-admin-scorm.php:124
+msgid "No tienes permiso para subir paquetes SCORM."
+msgstr ""
+
+#: admin/class-admin-scorm.php:180
+msgid "No has elegido un ZIP."
+msgstr ""
+
+#: admin/class-admin-scorm.php:181
+msgid "No se ha podido subir el ZIP."
+msgstr ""
+
+#: admin/class-admin-scorm.php:182 includes/SCORM.php:182
+msgid "El paquete está vacío."
+msgstr ""
+
+#: admin/class-admin-scorm.php:183 includes/SCORM.php:191
+msgid "El paquete contiene una ruta no permitida."
+msgstr ""
+
+#: admin/class-admin-scorm.php:184
+msgid "El paquete contiene un fichero ejecutable y se ha rechazado."
+msgstr ""
+
+#: admin/class-admin-scorm.php:185
+msgid "El paquete no contiene un imsmanifest.xml válido."
+msgstr ""
+
+#: admin/class-admin-scorm.php:188
+msgid "No se ha podido instalar el paquete."
+msgstr ""
+
+#: templates/ajustes.php:245
+msgid "Retención del registro"
+msgstr ""
+
+#: templates/ajustes.php:250
+msgid ""
+"Días que se conservan las conexiones. La purga diaria deja un ancla para "
+"verificar la cadena."
+msgstr ""
+
+#: templates/informe-alumno.php:33
+msgid "Informe de alumno"
+msgstr ""
+
+#: templates/informe-alumno.php:39
+msgid "Estado de matrícula"
+msgstr ""
+
+#: templates/informe-alumno.php:46
+msgid "Eventos registrados"
+msgstr ""
+
+#: templates/informe-alumno.php:47
+msgid "Última conexión"
+msgstr ""
+
+#: templates/informe-alumno.php:48
+msgid "Tiempo SCORM"
+msgstr ""
+
+#: templates/informe-alumno.php:61
+msgid "Sin actividad SCORM registrada."
+msgstr ""
+
+#: templates/informe-alumno.php:64
+msgid "Tiempo"
+msgstr ""
+
+#: templates/informe-alumno.php:80
+msgid "Sin respuesta."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:170 includes/Matricula_Identidad.php:283
+msgid "No hemos podido validar el formulario. Vuelve a intentarlo."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:190
+msgid "Demasiados intentos para este correo. Espera unos minutos."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:407
+msgid "Cerrar sesión"
+msgstr ""
+
+#: includes/Identidad_Acceso.php:437
+msgid "Has cerrado la sesión. Puedes entrar de nuevo con tu correo."
+msgstr ""
+
+#: includes/Reports.php:187 includes/Reports.php:212
+msgid "No tienes permiso para descargar este informe."
+msgstr ""
+
+#: includes/Reports.php:217
+msgid "No se ha encontrado al alumno."
+msgstr ""
+
+#: includes/Reports.php:222
+msgid "No se ha podido generar el PDF. Descarga el CSV."
+msgstr ""
+
+#: includes/Survey.php:146
+msgid "Gracias. Tu respuesta ya está registrada."
+msgstr ""
+
+#: includes/Survey.php:164
+msgid "Comentario (opcional)"
+msgstr ""
+
+#: includes/Survey.php:168
+msgid "Enviar encuesta"
+msgstr ""
+
+#: includes/Survey.php:186
+msgid "La petición ha caducado."
+msgstr ""
+
+#: includes/Survey.php:190
+msgid "No tienes acceso a este curso."
+msgstr ""
+
+#: includes/Survey.php:199
+msgid "La encuesta se abre al completar el curso."
+msgstr ""
+
+#: includes/Survey.php:209
+msgid "Faltan respuestas obligatorias."
+msgstr ""
+
+#: includes/Survey.php:356
+msgid "Encuesta de calidad (PRO)"
+msgstr ""
+
+#: includes/Survey.php:374
+msgid "Activar encuesta al completar"
+msgstr ""
+
+#: includes/Survey.php:375
+msgid "Título"
+msgstr ""
+
+#: includes/Survey.php:376
+msgid "Preguntas (una por línea)"
+msgstr ""
+
+#: includes/Survey.php:377
+msgid "Pedir comentario"
+msgstr ""
+
+#: includes/SCORM.php:72
+msgid "No tienes acceso a este paquete SCORM."
+msgstr ""
+
+#: includes/SCORM.php:77
+msgid "Esta lección no tiene un paquete SCORM."
+msgstr ""
+
+#: includes/SCORM.php:199
+#, php-format
+msgid "El paquete contiene un fichero ejecutable: %s"
+msgstr ""
+
+#: includes/SCORM.php:209
+msgid "El paquete no contiene imsmanifest.xml."
+msgstr ""
+
+#: includes/SCORM.php:224
+msgid "La lección no existe."
+msgstr ""
+
+#: includes/SCORM.php:228
+msgid "No se ha podido leer el ZIP."
+msgstr ""
+
+#: includes/SCORM.php:233 includes/SCORM.php:265
+msgid "El fichero no es un ZIP válido."
+msgstr ""
+
+#: includes/SCORM.php:258
+msgid "No se ha podido crear el directorio del paquete."
+msgstr ""
+
+#: includes/SCORM.php:272
+msgid "No se ha podido extraer el paquete."
+msgstr ""
+
+#: includes/SCORM.php:277
+msgid "No se ha encontrado imsmanifest.xml."
+msgstr ""
+
+#: includes/SCORM.php:282
+msgid "No se ha podido leer imsmanifest.xml."
+msgstr ""
+
+#: includes/SCORM.php:287
+msgid "imsmanifest.xml no es válido."
+msgstr ""
+
+#: includes/SCORM.php:357
+msgid "Contenido SCORM"
+msgstr ""
+
+#: includes/SCORM.php:446
+msgid "Sin acceso."
+msgstr ""
+
+#: includes/SCORM.php:451
+msgid "Estado no válido."
+msgstr ""
+
+#: includes/Material.php:215
+msgid "El material no corresponde a esa lección."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:94
+msgid ""
+"Matrícula reservada. Es un curso de pago: secretaría te enviará el cobro "
+"antes de darte acceso."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:293
+msgid "Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar."
+msgstr ""
+
+#: includes/Enrollment.php:250
+msgid "El plazo de matrícula de este curso no está abierto."
+msgstr ""
+
+#: includes/Enrollment.php:260
+msgid ""
+"Esta matrícula se canceló por desistimiento. Contacta con la entidad para "
+"volver a matricularte."
+msgstr ""
+
+#: includes/Course_Payment.php:115
+msgid "Este curso está en una moneda que la pasarela no cobra."
 msgstr ""
