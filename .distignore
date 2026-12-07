@@ -8,6 +8,7 @@
 .phpunit*
 phpstan*
 phpunit*
+composer.json
 composer.lock
 node_modules/
 tests/

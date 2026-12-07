@@ -2,36 +2,37 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Convoca Courses 0.26.9\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-09T01:29:42+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-07T12:49:29+00:00\n"
+"Project-Id-Version: Convoca Courses 0.26.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: convoca-courses.php
+#: convoca-courses.php:3
 msgid "Convoca Courses"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: convoca-courses.php
+#: convoca-courses.php:4
+#: convoca-courses.php:11
 msgid "https://getconvoca.app"
 msgstr ""
 
 #. Description of the plugin
-#: convoca-courses.php
+#: convoca-courses.php:5
 msgid "Cursos online con módulos, lecciones, matrícula, progreso y certificado. Funciona solo con Convoca Core."
 msgstr ""
 
 #. Author of the plugin
-#: convoca-courses.php
+#: convoca-courses.php:10
 msgid "Jose Carlos Nieto Ramos"
 msgstr ""
 
@@ -42,6 +43,7 @@ msgstr ""
 
 #: admin/class-admin-columns.php:47
 #: admin/class-admin-embudo.php:98
+#: admin/class-admin-registro.php:83
 #: includes/CPT_Curso.php:58
 #: templates/entregas.php:24
 #: templates/metabox-examen.php:17
@@ -51,9 +53,11 @@ msgid "Curso"
 msgstr ""
 
 #: admin/class-admin-columns.php:48
+#: admin/class-admin-informes.php:112
 #: templates/acta.php:43
 #: templates/entregas.php:47
 #: templates/examen.php:206
+#: templates/informe-alumno.php:64
 msgid "Estado"
 msgstr ""
 
@@ -145,7 +149,7 @@ msgid "Entregas"
 msgstr ""
 
 #: admin/class-admin-entregas.php:59
-#: includes/Handlers.php:513
+#: includes/Handlers.php:545
 msgid "No tienes permiso para corregir entregas."
 msgstr ""
 
@@ -159,12 +163,12 @@ msgstr ""
 
 #: admin/class-admin-examen.php:218
 #: admin/class-admin-examen.php:263
-#: includes/Handlers.php:509
-#: includes/Handlers.php:564
+#: includes/Handlers.php:541
 #: includes/Handlers.php:596
-#: includes/Handlers.php:621
-#: includes/Handlers.php:657
-#: includes/Handlers.php:834
+#: includes/Handlers.php:628
+#: includes/Handlers.php:653
+#: includes/Handlers.php:689
+#: includes/Handlers.php:866
 msgid "La sesión ha caducado. Vuelve a intentarlo."
 msgstr ""
 
@@ -238,7 +242,233 @@ msgstr ""
 msgid "Módulos sin curso"
 msgstr ""
 
-#: convoca-courses.php:92
+#: admin/class-admin-informes.php:41
+#: admin/class-admin-informes.php:72
+msgid "Informes por alumno"
+msgstr ""
+
+#: admin/class-admin-informes.php:42
+msgid "Informes"
+msgstr ""
+
+#: admin/class-admin-informes.php:56
+msgid "No tienes permiso para ver informes."
+msgstr ""
+
+#: admin/class-admin-informes.php:75
+msgid "Los informes son una función PRO."
+msgstr ""
+
+#: admin/class-admin-informes.php:80
+msgid "Elige un curso"
+msgstr ""
+
+#: admin/class-admin-informes.php:85
+msgid "Ver informe"
+msgstr ""
+
+#: admin/class-admin-informes.php:103
+msgid "Descargar CSV del curso"
+msgstr ""
+
+#: admin/class-admin-informes.php:104
+msgid "Ver registro de conexiones"
+msgstr ""
+
+#: admin/class-admin-informes.php:107
+msgid "Este curso no tiene alumnado."
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+#: templates/acta.php:40
+#: templates/entregas.php:44
+#: templates/informe-alumno.php:37
+msgid "Alumno"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+#: templates/informe-alumno.php:38
+msgid "Correo"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+#: templates/acta.php:41
+#: templates/informe-alumno.php:40
+msgid "Progreso"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+#: templates/entregas.php:104
+#: templates/examen.php:205
+#: templates/informe-alumno.php:64
+#: templates/notas.php:35
+msgid "Nota"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+#: admin/class-admin-registro.php:42
+#: templates/informe-alumno.php:44
+msgid "Conexiones"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+msgid "Última"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+#: admin/class-admin-scorm.php:43
+#: templates/informe-alumno.php:59
+msgid "SCORM"
+msgstr ""
+
+#: admin/class-admin-informes.php:112
+msgid "Encuesta"
+msgstr ""
+
+#: admin/class-admin-informes.php:154
+#: includes/Survey.php:72
+#: templates/informe-alumno.php:78
+msgid "Encuesta de calidad"
+msgstr ""
+
+#. translators: %d: respuestas.
+#: admin/class-admin-informes.php:155
+#, php-format
+msgid "%d respuestas."
+msgstr ""
+
+#: admin/class-admin-informes.php:158
+msgid "Pregunta"
+msgstr ""
+
+#: admin/class-admin-informes.php:158
+msgid "Media"
+msgstr ""
+
+#: admin/class-admin-registro.php:41
+#: admin/class-admin-registro.php:60
+msgid "Registro de conexiones"
+msgstr ""
+
+#: admin/class-admin-registro.php:56
+msgid "No tienes permiso para ver el registro."
+msgstr ""
+
+#: admin/class-admin-registro.php:63
+msgid "El registro inalterable es una función PRO."
+msgstr ""
+
+#: admin/class-admin-registro.php:69
+msgid "Cadena verificada: no se ha detectado ninguna alteración."
+msgstr ""
+
+#: admin/class-admin-registro.php:69
+msgid "La cadena NO se puede verificar. Revisa la base de datos y el secreto del sitio."
+msgstr ""
+
+#: admin/class-admin-registro.php:78
+msgid "Todavía no hay eventos."
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Fecha (UTC)"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Evento"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+#: admin/class-admin-scorm.php:82
+#: includes/CPT_Leccion.php:36
+#: templates/informe-alumno.php:64
+msgid "Lección"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Usuario"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Identidad"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "IP"
+msgstr ""
+
+#: admin/class-admin-registro.php:83
+msgid "Hash"
+msgstr ""
+
+#: admin/class-admin-scorm.php:42
+#: admin/class-admin-scorm.php:64
+msgid "Paquetes SCORM"
+msgstr ""
+
+#: admin/class-admin-scorm.php:57
+msgid "No tienes permiso para gestionar paquetes SCORM."
+msgstr ""
+
+#: admin/class-admin-scorm.php:67
+msgid "SCORM es una función PRO. Activa la licencia para subir paquetes."
+msgstr ""
+
+#: admin/class-admin-scorm.php:73
+msgid "Paquete instalado en la lección."
+msgstr ""
+
+#: admin/class-admin-scorm.php:78
+msgid "Sube un ZIP con imsmanifest.xml (SCORM 1.2 o SCORM 2004 4ª edición). Se sirve desde este sitio; no se ejecuta código del paquete."
+msgstr ""
+
+#: admin/class-admin-scorm.php:83
+msgid "Elige una lección"
+msgstr ""
+
+#: admin/class-admin-scorm.php:91
+msgid "Paquete ZIP"
+msgstr ""
+
+#: admin/class-admin-scorm.php:93
+msgid "Subir e instalar"
+msgstr ""
+
+#: admin/class-admin-scorm.php:124
+msgid "No tienes permiso para subir paquetes SCORM."
+msgstr ""
+
+#: admin/class-admin-scorm.php:180
+msgid "No has elegido un ZIP."
+msgstr ""
+
+#: admin/class-admin-scorm.php:181
+msgid "No se ha podido subir el ZIP."
+msgstr ""
+
+#: admin/class-admin-scorm.php:182
+#: includes/SCORM.php:182
+msgid "El paquete está vacío."
+msgstr ""
+
+#: admin/class-admin-scorm.php:183
+#: includes/SCORM.php:191
+msgid "El paquete contiene una ruta no permitida."
+msgstr ""
+
+#: admin/class-admin-scorm.php:184
+msgid "El paquete contiene un fichero ejecutable y se ha rechazado."
+msgstr ""
+
+#: admin/class-admin-scorm.php:185
+msgid "El paquete no contiene un imsmanifest.xml válido."
+msgstr ""
+
+#: admin/class-admin-scorm.php:188
+msgid "No se ha podido instalar el paquete."
+msgstr ""
+
+#: convoca-courses.php:95
 msgid "Convoca Courses necesita el plugin Convoca Core activo para funcionar."
 msgstr ""
 
@@ -254,34 +484,36 @@ msgstr ""
 msgid "El examen no cuelga de ningún curso."
 msgstr ""
 
-#: includes/Attempts.php:89
-#: includes/Attempts.php:92
+#: includes/Attempts.php:93
+#: includes/Attempts.php:96
 msgid "Todavía no puedes abrir este examen."
 msgstr ""
 
-#: includes/Attempts.php:103
-#: includes/Handlers.php:808
+#: includes/Attempts.php:109
+#: includes/Handlers.php:840
 msgid "Has agotado los intentos de este examen."
 msgstr ""
 
-#: includes/Attempts.php:108
-#: includes/Handlers.php:810
+#: includes/Attempts.php:114
+#: includes/Handlers.php:842
 msgid "El examen no tiene preguntas todavía."
 msgstr ""
 
-#: includes/Attempts.php:146
+#: includes/Attempts.php:152
 msgid "No se ha podido abrir el intento."
 msgstr ""
 
-#: includes/Attempts.php:179
+#: includes/Attempts.php:185
 msgid "El intento no existe."
 msgstr ""
 
-#: includes/Attempts.php:187
+#: includes/Attempts.php:193
 msgid "Este intento no es tuyo."
 msgstr ""
 
-#: includes/Attempts.php:191
+#: includes/Attempts.php:197
+#: includes/Attempts.php:229
+#: includes/Attempts.php:261
 msgid "Este intento ya está cerrado."
 msgstr ""
 
@@ -386,22 +618,26 @@ msgstr ""
 msgid "Faltan el nombre, el NIF o el correo de desistimiento de la entidad. Rellénalos en Cursos → Ajustes antes de publicar esta página."
 msgstr ""
 
-#: includes/Course_Payment.php:97
+#: includes/Course_Payment.php:100
 msgid "El cobro no está disponible en este sitio."
 msgstr ""
 
-#: includes/Course_Payment.php:106
+#: includes/Course_Payment.php:109
 msgid "El curso no tiene importe que cobrar."
 msgstr ""
 
+#: includes/Course_Payment.php:115
+msgid "Este curso está en una moneda que la pasarela no cobra."
+msgstr ""
+
 #. translators: 1: site name, 2: course title.
-#: includes/Course_Payment.php:133
+#: includes/Course_Payment.php:142
 #, php-format
 msgid "%1$s — Matrícula del curso %2$s"
 msgstr ""
 
 #. translators: %d: payment identifier.
-#: includes/Course_Payment.php:307
+#: includes/Course_Payment.php:359
 #, php-format
 msgid "pago #%d"
 msgstr ""
@@ -472,10 +708,6 @@ msgid "Exámenes"
 msgstr ""
 
 #: includes/CPT_Leccion.php:36
-msgid "Lección"
-msgstr ""
-
-#: includes/CPT_Leccion.php:36
 msgid "Lecciones"
 msgstr ""
 
@@ -501,16 +733,16 @@ msgstr ""
 msgid "Este curso no existe."
 msgstr ""
 
-#: includes/Curso_View.php:81
+#: includes/Curso_View.php:82
 #: templates/lecciones.php:39
 msgid "Este curso todavía no tiene lecciones publicadas."
 msgstr ""
 
-#: includes/Curso_View.php:128
+#: includes/Curso_View.php:129
 msgid "Actividades de práctica"
 msgstr ""
 
-#: includes/Curso_View.php:143
+#: includes/Curso_View.php:144
 msgid "Evaluación final"
 msgstr ""
 
@@ -568,36 +800,46 @@ msgid "Conserva este correo como prueba de tu solicitud."
 msgstr ""
 
 #: includes/Enrollment.php:135
-#: includes/Identidad_Acceso.php:139
+#: includes/Identidad_Acceso.php:200
 msgid "Ese correo no vale."
 msgstr ""
 
-#: includes/Enrollment.php:206
+#: includes/Enrollment.php:224
 msgid "Hay que iniciar sesión para matricularse."
 msgstr ""
 
-#: includes/Enrollment.php:211
+#: includes/Enrollment.php:229
 msgid "El curso no existe o no está publicado."
-msgstr ""
-
-#: includes/Enrollment.php:221
-msgid "Ya estás matriculado en este curso."
-msgstr ""
-
-#: includes/Enrollment.php:230
-msgid "No hay ninguna convocatoria abierta con plazas para este curso."
 msgstr ""
 
 #: includes/Enrollment.php:241
 msgid "No se ha podido reservar la plaza. Inténtalo de nuevo en unos segundos."
 msgstr ""
 
-#: includes/Enrollment.php:245
+#: includes/Enrollment.php:250
+msgid "El plazo de matrícula de este curso no está abierto."
+msgstr ""
+
+#: includes/Enrollment.php:260
+msgid "Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte."
+msgstr ""
+
+#: includes/Enrollment.php:270
+#: includes/Enrollment.php:316
+msgid "No hay ninguna convocatoria abierta con plazas para este curso."
+msgstr ""
+
+#: includes/Enrollment.php:276
+#: includes/Enrollment.php:322
 msgid "No quedan plazas en este curso."
 msgstr ""
 
+#: includes/Enrollment.php:295
+msgid "Ya estás matriculado en este curso."
+msgstr ""
+
 #. translators: 1: course title, 2: user display name.
-#: includes/Enrollment.php:262
+#: includes/Enrollment.php:338
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
@@ -607,7 +849,7 @@ msgid "Nombre o razón social"
 msgstr ""
 
 #: includes/Entidad.php:35
-#: includes/Matricula_Identidad.php:187
+#: includes/Matricula_Identidad.php:197
 msgid "NIF / CIF"
 msgstr ""
 
@@ -643,100 +885,100 @@ msgstr ""
 msgid "Hacen falta asunto y mensaje."
 msgstr ""
 
-#: includes/Handlers.php:298
+#: includes/Handlers.php:304
 msgid "No tienes acceso a este vídeo."
 msgstr ""
 
-#: includes/Handlers.php:303
+#: includes/Handlers.php:309
 msgid "El vídeo no está configurado."
 msgstr ""
 
-#: includes/Handlers.php:568
-#: includes/Shortcodes.php:119
+#: includes/Handlers.php:600
+#: includes/Shortcodes.php:120
 msgid "El acta de notas solo la ve quien gestiona el curso."
 msgstr ""
 
-#: includes/Handlers.php:600
+#: includes/Handlers.php:632
 msgid "No tienes permiso para escribir al alumnado."
 msgstr ""
 
-#: includes/Handlers.php:625
+#: includes/Handlers.php:657
 msgid "No tienes permiso para exportar el banco de preguntas."
 msgstr ""
 
-#: includes/Handlers.php:661
+#: includes/Handlers.php:693
 msgid "No tienes permiso para importar preguntas."
 msgstr ""
 
-#: includes/Handlers.php:796
+#: includes/Handlers.php:828
 msgid "Matrícula realizada. Ya puedes empezar el curso."
 msgstr ""
 
-#: includes/Handlers.php:798
+#: includes/Handlers.php:830
 msgid "Matrícula cancelada."
 msgstr ""
 
-#: includes/Handlers.php:800
+#: includes/Handlers.php:832
 msgid "Lección marcada como completada."
 msgstr ""
 
-#: includes/Handlers.php:802
+#: includes/Handlers.php:834
 msgid "Examen enviado y corregido."
 msgstr ""
 
-#: includes/Handlers.php:804
+#: includes/Handlers.php:836
 msgid "Se ha pasado el tiempo del examen: el intento se ha cerrado sin corregir."
 msgstr ""
 
-#: includes/Handlers.php:806
+#: includes/Handlers.php:838
 msgid "El examen todavía no está abierto: completa antes las lecciones que pide el curso."
 msgstr ""
 
-#: includes/Handlers.php:812
+#: includes/Handlers.php:844
 msgid "No se ha podido completar la operación con el examen."
 msgstr ""
 
-#: includes/Handlers.php:814
+#: includes/Handlers.php:846
 msgid "Tarea entregada."
 msgstr ""
 
-#: includes/Handlers.php:816
+#: includes/Handlers.php:848
 msgid "Entrega corregida y alumno avisado."
 msgstr ""
 
-#: includes/Handlers.php:818
+#: includes/Handlers.php:850
 msgid "No se ha podido subir el fichero: revisa el tipo y el tamaño que admite el sitio."
 msgstr ""
 
-#: includes/Handlers.php:820
+#: includes/Handlers.php:852
 msgid "No se ha podido completar la operación con la tarea."
 msgstr ""
 
-#: includes/Handlers.php:822
+#: includes/Handlers.php:854
 msgid "Mensaje enviado al alumnado del curso."
 msgstr ""
 
-#: includes/Handlers.php:824
+#: includes/Handlers.php:856
 msgid "No se ha podido enviar el mensaje al alumnado."
 msgstr ""
 
-#: includes/Handlers.php:826
+#: includes/Handlers.php:858
 msgid "Preguntas importadas."
 msgstr ""
 
-#: includes/Handlers.php:828
+#: includes/Handlers.php:860
 msgid "No se ha podido importar el banco de preguntas."
 msgstr ""
 
-#: includes/Handlers.php:830
+#: includes/Handlers.php:862
 msgid "Matrícula reservada. Completa el pago para activarla."
 msgstr ""
 
-#: includes/Handlers.php:832
+#: includes/Handlers.php:864
 msgid "No se ha podido preparar el pago. La matrícula queda pendiente: inténtalo de nuevo o contacta con el centro."
 msgstr ""
 
-#: includes/Handlers.php:836
+#: includes/Handlers.php:868
 msgid "No se ha podido completar la operación."
 msgstr ""
 
@@ -752,84 +994,107 @@ msgstr ""
 msgid "El módulo de la lección no cuelga de ningún curso."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:119
-#: includes/Matricula_Identidad.php:260
+#: includes/Identidad_Acceso.php:120
+#: includes/Identidad_Acceso.php:157
+#: includes/Matricula_Identidad.php:270
 msgid "La petición ha caducado. Vuelve a intentarlo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:129
+#: includes/Identidad_Acceso.php:170
+#: includes/Matricula_Identidad.php:283
+msgid "No hemos podido validar el formulario. Vuelve a intentarlo."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:181
 msgid "Demasiados intentos. Espera unos minutos y vuelve a probar."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:148
+#: includes/Identidad_Acceso.php:190
+msgid "Demasiados intentos para este correo. Espera unos minutos."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:209
 msgid "El código no es válido o ha caducado. Pide otro."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:184
+#: includes/Identidad_Acceso.php:245
 msgid "Tu acceso al curso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:188
+#: includes/Identidad_Acceso.php:249
 msgid "Entra con este enlace (caduca en 24 horas):"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:196
+#: includes/Identidad_Acceso.php:257
 msgid "O usa este código:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:198
+#: includes/Identidad_Acceso.php:259
 msgid "Si el enlace ha caducado, pide otro aquí:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:316
+#: includes/Identidad_Acceso.php:377
 msgid "Acceso al alumnado"
 msgstr ""
 
 #. translators: %s: correo.
-#: includes/Identidad_Acceso.php:342
+#: includes/Identidad_Acceso.php:403
 #, php-format
 msgid "Has entrado como %s."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:367
+#: includes/Identidad_Acceso.php:407
+msgid "Cerrar sesión"
+msgstr ""
+
+#: includes/Identidad_Acceso.php:431
 msgid "Ese enlace ha caducado. Pide uno nuevo con tu correo aquí abajo, o entra con el código de 6 cifras."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:373
+#: includes/Identidad_Acceso.php:437
+msgid "Has cerrado la sesión. Puedes entrar de nuevo con tu correo."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:443
 msgid "Te hemos enviado un enlace y un código. Revisa el correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:391
-#: includes/Matricula_Identidad.php:163
+#: includes/Identidad_Acceso.php:461
+#: includes/Matricula_Identidad.php:173
 msgid "Tu correo"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:393
+#: includes/Identidad_Acceso.php:463
 msgid "Enviarme el acceso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:399
+#: includes/Identidad_Acceso.php:472
 msgid "¿Ya tienes un código?"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:402
+#: includes/Identidad_Acceso.php:474
 msgid "Entrar con el código"
 msgstr ""
 
-#: includes/Material.php:147
+#: includes/Material.php:215
+msgid "El material no corresponde a esa lección."
+msgstr ""
+
+#: includes/Material.php:216
+#: includes/Material.php:237
+msgid "No encontrado"
+msgstr ""
+
+#: includes/Material.php:226
 msgid "Este material es para el alumnado matriculado."
 msgstr ""
 
-#: includes/Material.php:148
+#: includes/Material.php:227
 msgid "Acceso restringido"
 msgstr ""
 
-#: includes/Material.php:157
+#: includes/Material.php:236
 msgid "El fichero no está disponible."
-msgstr ""
-
-#: includes/Material.php:158
-msgid "No encontrado"
 msgstr ""
 
 #. translators: %s: estado de la matrícula.
@@ -842,119 +1107,127 @@ msgstr ""
 msgid "Matrícula hecha. Revisa tu correo para entrar al curso."
 msgstr ""
 
-#: includes/Matricula_Identidad.php:95
-msgid "Hay que aceptar las condiciones de venta para matricularte."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:96
-msgid "Para matricularte tienes que tener 14 años o más."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:97
-msgid "Para la factura hacen falta el NIF y la razón social."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:98
-msgid "Ese NIF no es válido. Revisa el número y la letra."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:99
-msgid "Ese correo no es válido."
+#: includes/Matricula_Identidad.php:94
+msgid "Matrícula reservada. Es un curso de pago: secretaría te enviará el cobro antes de darte acceso."
 msgstr ""
 
 #: includes/Matricula_Identidad.php:101
+msgid "Hay que aceptar las condiciones de venta para matricularte."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:102
+msgid "Para matricularte tienes que tener 14 años o más."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:103
+msgid "Para la factura hacen falta el NIF y la razón social."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:104
+msgid "Ese NIF no es válido. Revisa el número y la letra."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:105
+msgid "Ese correo no es válido."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:107
 msgid "No se ha podido completar la matrícula. Revisa los datos."
 msgstr ""
 
-#: includes/Matricula_Identidad.php:159
+#: includes/Matricula_Identidad.php:169
 msgid "Te matriculas como"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:165
+#: includes/Matricula_Identidad.php:175
 msgid "Tu nombre"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:182
+#: includes/Matricula_Identidad.php:192
 msgid "Tengo 14 años o más."
 msgstr ""
 
-#: includes/Matricula_Identidad.php:186
+#: includes/Matricula_Identidad.php:196
 msgid "Necesito factura"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:189
+#: includes/Matricula_Identidad.php:199
 msgid "Razón social"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:191
+#: includes/Matricula_Identidad.php:201
 msgid "Dirección fiscal"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:194
+#: includes/Matricula_Identidad.php:204
 #: templates/curso.php:134
 msgid "Matricularme"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:201
+#: includes/Matricula_Identidad.php:211
 msgid "¿Ya te has matriculado? Entra aquí"
 msgstr ""
 
+#: includes/Matricula_Identidad.php:293
+msgid "Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar."
+msgstr ""
+
 #. translators: %s: task title.
-#: includes/Notifications.php:82
+#: includes/Notifications.php:97
 #, php-format
 msgid "Tarea corregida: %s"
 msgstr ""
 
 #. translators: 1: course title, 2: task title.
-#: includes/Notifications.php:89
+#: includes/Notifications.php:104
 #, php-format
 msgid "Curso: %1$s. Tarea: %2$s."
 msgstr ""
 
 #. translators: %s: score, 0-100.
-#: includes/Notifications.php:95
+#: includes/Notifications.php:110
 #, php-format
 msgid "Nota: %s sobre 100."
 msgstr ""
 
-#: includes/Notifications.php:101
+#: includes/Notifications.php:116
 msgid "Comentario:"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Notifications.php:131
+#: includes/Notifications.php:147
 #, php-format
 msgid "Certificado emitido: %s"
 msgstr ""
 
 #. translators: %s: certificate code.
-#: includes/Notifications.php:138
+#: includes/Notifications.php:154
 #, php-format
 msgid "Tu certificado del curso ya está disponible. Código: %s"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Notifications.php:169
+#: includes/Notifications.php:186
 #, php-format
 msgid "Te esperamos en %s"
 msgstr ""
 
-#: includes/Notifications.php:173
+#: includes/Notifications.php:190
 msgid "Hace días que no avanzas en el curso. Cuando quieras, lo tienes donde lo dejaste."
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Notifications.php:193
+#: includes/Notifications.php:211
 #, php-format
 msgid "Te queda el examen de %s"
 msgstr ""
 
-#: includes/Notifications.php:197
+#: includes/Notifications.php:215
 msgid "Has completado las lecciones y el examen sigue pendiente. Puedes hacerlo cuando quieras."
 msgstr ""
 
 #. translators: 1: curso, 2: alumno, 3: correo, 4: código
-#: includes/Notifications.php:262
+#: includes/Notifications.php:303
 #, php-format
 msgid ""
 "Curso terminado: %1$s\n"
@@ -963,7 +1236,7 @@ msgid ""
 "Certificado: %4$s"
 msgstr ""
 
-#: includes/Notifications.php:271
+#: includes/Notifications.php:312
 msgid "Curso terminado"
 msgstr ""
 
@@ -1011,6 +1284,87 @@ msgstr ""
 msgid "La pregunta no existe."
 msgstr ""
 
+#: includes/Reports.php:187
+#: includes/Reports.php:212
+msgid "No tienes permiso para descargar este informe."
+msgstr ""
+
+#: includes/Reports.php:217
+msgid "No se ha encontrado al alumno."
+msgstr ""
+
+#: includes/Reports.php:222
+msgid "No se ha podido generar el PDF. Descarga el CSV."
+msgstr ""
+
+#: includes/SCORM.php:72
+msgid "No tienes acceso a este paquete SCORM."
+msgstr ""
+
+#: includes/SCORM.php:77
+msgid "Esta lección no tiene un paquete SCORM."
+msgstr ""
+
+#. translators: %s: nombre del fichero.
+#: includes/SCORM.php:199
+#, php-format
+msgid "El paquete contiene un fichero ejecutable: %s"
+msgstr ""
+
+#: includes/SCORM.php:209
+msgid "El paquete no contiene imsmanifest.xml."
+msgstr ""
+
+#: includes/SCORM.php:224
+msgid "La lección no existe."
+msgstr ""
+
+#: includes/SCORM.php:228
+msgid "No se ha podido leer el ZIP."
+msgstr ""
+
+#: includes/SCORM.php:233
+#: includes/SCORM.php:265
+msgid "El fichero no es un ZIP válido."
+msgstr ""
+
+#: includes/SCORM.php:258
+msgid "No se ha podido crear el directorio del paquete."
+msgstr ""
+
+#: includes/SCORM.php:272
+msgid "No se ha podido extraer el paquete."
+msgstr ""
+
+#: includes/SCORM.php:277
+msgid "No se ha encontrado imsmanifest.xml."
+msgstr ""
+
+#: includes/SCORM.php:282
+msgid "No se ha podido leer imsmanifest.xml."
+msgstr ""
+
+#: includes/SCORM.php:287
+msgid "imsmanifest.xml no es válido."
+msgstr ""
+
+#: includes/SCORM.php:357
+msgid "Contenido SCORM"
+msgstr ""
+
+#: includes/SCORM.php:368
+#: templates/curso.php:163
+msgid "Contenido del curso"
+msgstr ""
+
+#: includes/SCORM.php:446
+msgid "Sin acceso."
+msgstr ""
+
+#: includes/SCORM.php:451
+msgid "Estado no válido."
+msgstr ""
+
 #: includes/Settings.php:47
 #: templates/ajustes.php:15
 msgid "Ajustes de Convoca Courses"
@@ -1020,7 +1374,7 @@ msgstr ""
 msgid "Ajustes"
 msgstr ""
 
-#: includes/Settings.php:232
+#: includes/Settings.php:249
 msgid "No tienes permisos para ver esta página."
 msgstr ""
 
@@ -1037,31 +1391,80 @@ msgstr ""
 msgid "El CSV no tiene preguntas legibles."
 msgstr ""
 
-#: includes/Shortcodes.php:574
+#: includes/Shortcodes.php:575
 msgid "No se ha encontrado el curso o la lección indicados."
 msgstr ""
 
-#: includes/Task.php:103
+#: includes/Survey.php:146
+msgid "Gracias. Tu respuesta ya está registrada."
+msgstr ""
+
+#: includes/Survey.php:164
+msgid "Comentario (opcional)"
+msgstr ""
+
+#: includes/Survey.php:168
+msgid "Enviar encuesta"
+msgstr ""
+
+#: includes/Survey.php:186
+msgid "La petición ha caducado."
+msgstr ""
+
+#: includes/Survey.php:190
+msgid "No tienes acceso a este curso."
+msgstr ""
+
+#: includes/Survey.php:199
+msgid "La encuesta se abre al completar el curso."
+msgstr ""
+
+#: includes/Survey.php:209
+msgid "Faltan respuestas obligatorias."
+msgstr ""
+
+#: includes/Survey.php:356
+msgid "Encuesta de calidad (PRO)"
+msgstr ""
+
+#: includes/Survey.php:374
+msgid "Activar encuesta al completar"
+msgstr ""
+
+#: includes/Survey.php:375
+msgid "Título"
+msgstr ""
+
+#: includes/Survey.php:376
+msgid "Preguntas (una por línea)"
+msgstr ""
+
+#: includes/Survey.php:377
+msgid "Pedir comentario"
+msgstr ""
+
+#: includes/Task.php:106
 msgid "La tarea no existe."
 msgstr ""
 
-#: includes/Task.php:108
+#: includes/Task.php:110
+#: includes/Task.php:115
 msgid "No puedes entregar esta tarea."
 msgstr ""
 
-#: includes/Task.php:112
+#: includes/Task.php:119
 msgid "La entrega está vacía: escribe algo o adjunta un fichero."
 msgstr ""
 
-#: includes/Task.php:158
+#: includes/Task.php:170
 msgid "No se ha podido guardar la entrega."
 msgstr ""
 
-#: includes/Task.php:252
+#: includes/Task.php:265
 msgid "La entrega no existe."
 msgstr ""
 
-#: includes/Task.php:274
+#: includes/Task.php:287
 msgid "No se ha podido guardar la corrección."
 msgstr ""
 
@@ -1087,17 +1490,9 @@ msgstr ""
 msgid "Este curso no tiene alumnado matriculado."
 msgstr ""
 
-#: templates/acta.php:40
-#: templates/entregas.php:44
-msgid "Alumno"
-msgstr ""
-
-#: templates/acta.php:41
-msgid "Progreso"
-msgstr ""
-
 #: templates/acta.php:42
 #: templates/certificado.php:145
+#: templates/informe-alumno.php:41
 #: templates/notas.php:58
 msgid "Nota final"
 msgstr ""
@@ -1115,6 +1510,7 @@ msgstr ""
 #: templates/acta.php:67
 #: templates/examen.php:179
 #: templates/examen.php:220
+#: templates/informe-alumno.php:41
 msgid "aprobado"
 msgstr ""
 
@@ -1287,10 +1683,18 @@ msgid "Desmarcado (por defecto), la ficha la pinta el tema. Márcalo si el tema 
 msgstr ""
 
 #: templates/ajustes.php:245
+msgid "Retención del registro"
+msgstr ""
+
+#: templates/ajustes.php:250
+msgid "Días que se conservan las conexiones. La purga diaria deja un ancla para verificar la cadena."
+msgstr ""
+
+#: templates/ajustes.php:254
 msgid "Al desinstalar"
 msgstr ""
 
-#: templates/ajustes.php:249
+#: templates/ajustes.php:258
 msgid "Conservar cursos, matrículas y progreso al desinstalar el plugin."
 msgstr ""
 
@@ -1366,10 +1770,6 @@ msgstr ""
 msgid "Inicia sesión para matricularte"
 msgstr ""
 
-#: templates/curso.php:163
-msgid "Contenido del curso"
-msgstr ""
-
 #: templates/entregas.php:15
 msgid "Entregas del alumnado"
 msgstr ""
@@ -1394,55 +1794,49 @@ msgstr ""
 msgid "Corregir"
 msgstr ""
 
-#: templates/entregas.php:66
+#: templates/entregas.php:78
 msgid "fichero"
 msgstr ""
 
-#: templates/entregas.php:70
+#: templates/entregas.php:82
 msgid "ver texto"
 msgstr ""
 
-#: templates/entregas.php:82
+#: templates/entregas.php:94
 msgid "sin corregir"
 msgstr ""
 
-#: templates/entregas.php:92
-#: templates/examen.php:205
-#: templates/notas.php:35
-msgid "Nota"
-msgstr ""
-
-#: templates/entregas.php:103
+#: templates/entregas.php:115
 msgid "Comentario para el alumno"
 msgstr ""
 
-#: templates/entregas.php:106
+#: templates/entregas.php:118
 msgid "Guardar corrección"
 msgstr ""
 
-#: templates/entregas.php:116
+#: templates/entregas.php:128
 msgid "Escribir a todo el alumnado"
 msgstr ""
 
-#: templates/entregas.php:122
+#: templates/entregas.php:134
 msgid "Asunto"
 msgstr ""
 
-#: templates/entregas.php:126
+#: templates/entregas.php:138
 msgid "Mensaje para el alumnado"
 msgstr ""
 
 #. translators: %d: number of students.
-#: templates/entregas.php:132
+#: templates/entregas.php:144
 #, php-format
 msgid "Se manda a %d personas, una a una, por la cola de correo del ecosistema."
 msgstr ""
 
-#: templates/entregas.php:138
+#: templates/entregas.php:150
 msgid "Enviar mensaje"
 msgstr ""
 
-#: templates/entregas.php:145
+#: templates/entregas.php:157
 msgid "Corrección en lote disponible con licencia PRO: cada entrega se guarda por separado, así que no se pisa la corrección de otro tutor."
 msgstr ""
 
@@ -1536,6 +1930,38 @@ msgstr ""
 
 #: templates/examen.php:218
 msgid "cerrado por tiempo"
+msgstr ""
+
+#: templates/informe-alumno.php:33
+msgid "Informe de alumno"
+msgstr ""
+
+#: templates/informe-alumno.php:39
+msgid "Estado de matrícula"
+msgstr ""
+
+#: templates/informe-alumno.php:46
+msgid "Eventos registrados"
+msgstr ""
+
+#: templates/informe-alumno.php:47
+msgid "Última conexión"
+msgstr ""
+
+#: templates/informe-alumno.php:48
+msgid "Tiempo SCORM"
+msgstr ""
+
+#: templates/informe-alumno.php:61
+msgid "Sin actividad SCORM registrada."
+msgstr ""
+
+#: templates/informe-alumno.php:64
+msgid "Tiempo"
+msgstr ""
+
+#: templates/informe-alumno.php:80
+msgid "Sin respuesta."
 msgstr ""
 
 #: templates/leccion-bloqueada.php:20
@@ -2095,403 +2521,4 @@ msgstr ""
 
 #: templates/verificar.php:76
 msgid "No existe ningún certificado con ese código."
-msgstr ""
-
-#: admin/class-admin-registro.php:41 admin/class-admin-registro.php:60
-msgid "Registro de conexiones"
-msgstr ""
-
-#: admin/class-admin-registro.php:42 admin/class-admin-informes.php:112
-#: templates/informe-alumno.php:44
-msgid "Conexiones"
-msgstr ""
-
-#: admin/class-admin-registro.php:56
-msgid "No tienes permiso para ver el registro."
-msgstr ""
-
-#: admin/class-admin-registro.php:63
-msgid "El registro inalterable es una función PRO."
-msgstr ""
-
-#: admin/class-admin-registro.php:69
-msgid "Cadena verificada: no se ha detectado ninguna alteración."
-msgstr ""
-
-#: admin/class-admin-registro.php:69
-msgid ""
-"La cadena NO se puede verificar. Revisa la base de datos y el secreto del "
-"sitio."
-msgstr ""
-
-#: admin/class-admin-registro.php:78
-msgid "Todavía no hay eventos."
-msgstr ""
-
-#: admin/class-admin-registro.php:83
-msgid "Fecha (UTC)"
-msgstr ""
-
-#: admin/class-admin-registro.php:83
-msgid "Evento"
-msgstr ""
-
-#: admin/class-admin-registro.php:83
-msgid "Usuario"
-msgstr ""
-
-#: admin/class-admin-registro.php:83
-msgid "Identidad"
-msgstr ""
-
-#: admin/class-admin-registro.php:83
-msgid "IP"
-msgstr ""
-
-#: admin/class-admin-registro.php:83
-msgid "Hash"
-msgstr ""
-
-#: admin/class-admin-informes.php:41 admin/class-admin-informes.php:72
-msgid "Informes por alumno"
-msgstr ""
-
-#: admin/class-admin-informes.php:42
-msgid "Informes"
-msgstr ""
-
-#: admin/class-admin-informes.php:56
-msgid "No tienes permiso para ver informes."
-msgstr ""
-
-#: admin/class-admin-informes.php:75
-msgid "Los informes son una función PRO."
-msgstr ""
-
-#: admin/class-admin-informes.php:80
-msgid "Elige un curso"
-msgstr ""
-
-#: admin/class-admin-informes.php:85
-msgid "Ver informe"
-msgstr ""
-
-#: admin/class-admin-informes.php:103
-msgid "Descargar CSV del curso"
-msgstr ""
-
-#: admin/class-admin-informes.php:104
-msgid "Ver registro de conexiones"
-msgstr ""
-
-#: admin/class-admin-informes.php:107
-msgid "Este curso no tiene alumnado."
-msgstr ""
-
-#: admin/class-admin-informes.php:112 templates/informe-alumno.php:38
-msgid "Correo"
-msgstr ""
-
-#: admin/class-admin-informes.php:112
-msgid "Última"
-msgstr ""
-
-#: admin/class-admin-informes.php:112 admin/class-admin-scorm.php:43
-#: templates/informe-alumno.php:59
-msgid "SCORM"
-msgstr ""
-
-#: admin/class-admin-informes.php:112
-msgid "Encuesta"
-msgstr ""
-
-#: admin/class-admin-informes.php:154 templates/informe-alumno.php:78
-#: includes/Survey.php:72
-msgid "Encuesta de calidad"
-msgstr ""
-
-#: admin/class-admin-informes.php:155
-#, php-format
-msgid "%d respuestas."
-msgstr ""
-
-#: admin/class-admin-informes.php:158
-msgid "Pregunta"
-msgstr ""
-
-#: admin/class-admin-informes.php:158
-msgid "Media"
-msgstr ""
-
-#: admin/class-admin-scorm.php:42 admin/class-admin-scorm.php:64
-msgid "Paquetes SCORM"
-msgstr ""
-
-#: admin/class-admin-scorm.php:57
-msgid "No tienes permiso para gestionar paquetes SCORM."
-msgstr ""
-
-#: admin/class-admin-scorm.php:67
-msgid "SCORM es una función PRO. Activa la licencia para subir paquetes."
-msgstr ""
-
-#: admin/class-admin-scorm.php:73
-msgid "Paquete instalado en la lección."
-msgstr ""
-
-#: admin/class-admin-scorm.php:78
-msgid ""
-"Sube un ZIP con imsmanifest.xml (SCORM 1.2 o SCORM 2004 4ª edición). Se "
-"sirve desde este sitio; no se ejecuta código del paquete."
-msgstr ""
-
-#: admin/class-admin-scorm.php:83
-msgid "Elige una lección"
-msgstr ""
-
-#: admin/class-admin-scorm.php:91
-msgid "Paquete ZIP"
-msgstr ""
-
-#: admin/class-admin-scorm.php:93
-msgid "Subir e instalar"
-msgstr ""
-
-#: admin/class-admin-scorm.php:124
-msgid "No tienes permiso para subir paquetes SCORM."
-msgstr ""
-
-#: admin/class-admin-scorm.php:180
-msgid "No has elegido un ZIP."
-msgstr ""
-
-#: admin/class-admin-scorm.php:181
-msgid "No se ha podido subir el ZIP."
-msgstr ""
-
-#: admin/class-admin-scorm.php:182 includes/SCORM.php:182
-msgid "El paquete está vacío."
-msgstr ""
-
-#: admin/class-admin-scorm.php:183 includes/SCORM.php:191
-msgid "El paquete contiene una ruta no permitida."
-msgstr ""
-
-#: admin/class-admin-scorm.php:184
-msgid "El paquete contiene un fichero ejecutable y se ha rechazado."
-msgstr ""
-
-#: admin/class-admin-scorm.php:185
-msgid "El paquete no contiene un imsmanifest.xml válido."
-msgstr ""
-
-#: admin/class-admin-scorm.php:188
-msgid "No se ha podido instalar el paquete."
-msgstr ""
-
-#: templates/ajustes.php:245
-msgid "Retención del registro"
-msgstr ""
-
-#: templates/ajustes.php:250
-msgid ""
-"Días que se conservan las conexiones. La purga diaria deja un ancla para "
-"verificar la cadena."
-msgstr ""
-
-#: templates/informe-alumno.php:33
-msgid "Informe de alumno"
-msgstr ""
-
-#: templates/informe-alumno.php:39
-msgid "Estado de matrícula"
-msgstr ""
-
-#: templates/informe-alumno.php:46
-msgid "Eventos registrados"
-msgstr ""
-
-#: templates/informe-alumno.php:47
-msgid "Última conexión"
-msgstr ""
-
-#: templates/informe-alumno.php:48
-msgid "Tiempo SCORM"
-msgstr ""
-
-#: templates/informe-alumno.php:61
-msgid "Sin actividad SCORM registrada."
-msgstr ""
-
-#: templates/informe-alumno.php:64
-msgid "Tiempo"
-msgstr ""
-
-#: templates/informe-alumno.php:80
-msgid "Sin respuesta."
-msgstr ""
-
-#: includes/Identidad_Acceso.php:170 includes/Matricula_Identidad.php:283
-msgid "No hemos podido validar el formulario. Vuelve a intentarlo."
-msgstr ""
-
-#: includes/Identidad_Acceso.php:190
-msgid "Demasiados intentos para este correo. Espera unos minutos."
-msgstr ""
-
-#: includes/Identidad_Acceso.php:407
-msgid "Cerrar sesión"
-msgstr ""
-
-#: includes/Identidad_Acceso.php:437
-msgid "Has cerrado la sesión. Puedes entrar de nuevo con tu correo."
-msgstr ""
-
-#: includes/Reports.php:187 includes/Reports.php:212
-msgid "No tienes permiso para descargar este informe."
-msgstr ""
-
-#: includes/Reports.php:217
-msgid "No se ha encontrado al alumno."
-msgstr ""
-
-#: includes/Reports.php:222
-msgid "No se ha podido generar el PDF. Descarga el CSV."
-msgstr ""
-
-#: includes/Survey.php:146
-msgid "Gracias. Tu respuesta ya está registrada."
-msgstr ""
-
-#: includes/Survey.php:164
-msgid "Comentario (opcional)"
-msgstr ""
-
-#: includes/Survey.php:168
-msgid "Enviar encuesta"
-msgstr ""
-
-#: includes/Survey.php:186
-msgid "La petición ha caducado."
-msgstr ""
-
-#: includes/Survey.php:190
-msgid "No tienes acceso a este curso."
-msgstr ""
-
-#: includes/Survey.php:199
-msgid "La encuesta se abre al completar el curso."
-msgstr ""
-
-#: includes/Survey.php:209
-msgid "Faltan respuestas obligatorias."
-msgstr ""
-
-#: includes/Survey.php:356
-msgid "Encuesta de calidad (PRO)"
-msgstr ""
-
-#: includes/Survey.php:374
-msgid "Activar encuesta al completar"
-msgstr ""
-
-#: includes/Survey.php:375
-msgid "Título"
-msgstr ""
-
-#: includes/Survey.php:376
-msgid "Preguntas (una por línea)"
-msgstr ""
-
-#: includes/Survey.php:377
-msgid "Pedir comentario"
-msgstr ""
-
-#: includes/SCORM.php:72
-msgid "No tienes acceso a este paquete SCORM."
-msgstr ""
-
-#: includes/SCORM.php:77
-msgid "Esta lección no tiene un paquete SCORM."
-msgstr ""
-
-#: includes/SCORM.php:199
-#, php-format
-msgid "El paquete contiene un fichero ejecutable: %s"
-msgstr ""
-
-#: includes/SCORM.php:209
-msgid "El paquete no contiene imsmanifest.xml."
-msgstr ""
-
-#: includes/SCORM.php:224
-msgid "La lección no existe."
-msgstr ""
-
-#: includes/SCORM.php:228
-msgid "No se ha podido leer el ZIP."
-msgstr ""
-
-#: includes/SCORM.php:233 includes/SCORM.php:265
-msgid "El fichero no es un ZIP válido."
-msgstr ""
-
-#: includes/SCORM.php:258
-msgid "No se ha podido crear el directorio del paquete."
-msgstr ""
-
-#: includes/SCORM.php:272
-msgid "No se ha podido extraer el paquete."
-msgstr ""
-
-#: includes/SCORM.php:277
-msgid "No se ha encontrado imsmanifest.xml."
-msgstr ""
-
-#: includes/SCORM.php:282
-msgid "No se ha podido leer imsmanifest.xml."
-msgstr ""
-
-#: includes/SCORM.php:287
-msgid "imsmanifest.xml no es válido."
-msgstr ""
-
-#: includes/SCORM.php:357
-msgid "Contenido SCORM"
-msgstr ""
-
-#: includes/SCORM.php:446
-msgid "Sin acceso."
-msgstr ""
-
-#: includes/SCORM.php:451
-msgid "Estado no válido."
-msgstr ""
-
-#: includes/Material.php:215
-msgid "El material no corresponde a esa lección."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:94
-msgid ""
-"Matrícula reservada. Es un curso de pago: secretaría te enviará el cobro "
-"antes de darte acceso."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:293
-msgid "Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar."
-msgstr ""
-
-#: includes/Enrollment.php:250
-msgid "El plazo de matrícula de este curso no está abierto."
-msgstr ""
-
-#: includes/Enrollment.php:260
-msgid ""
-"Esta matrícula se canceló por desistimiento. Contacta con la entidad para "
-"volver a matricularte."
-msgstr ""
-
-#: includes/Course_Payment.php:115
-msgid "Este curso está en una moneda que la pasarela no cobra."
 msgstr ""
