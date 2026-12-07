@@ -219,7 +219,9 @@ class Admin_Fields {
 			return;
 		}
 
-		if ( ! current_user_can( 'convoca_manage_courses' ) ) {
+		// Misma puerta que el editor de exámenes: `Access::can_manage()` acepta manage_options.
+		// Antes solo miraba `convoca_manage_courses` y la configuración se perdía sin aviso (issue #96).
+		if ( ! Access::can_manage() ) {
 			return;
 		}
 

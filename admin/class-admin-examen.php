@@ -174,7 +174,10 @@ class Admin_Examen {
 			return;
 		}
 
-		if ( ! current_user_can( 'convoca_manage_courses' ) ) {
+		// Misma puerta que el banco de preguntas (`Access::can_manage` acepta manage_options).
+		// Antes era `current_user_can( 'convoca_manage_courses' )` y un admin sin esa capacidad
+		// guardaba y se descartaba la configuración sin aviso (issue #96).
+		if ( ! Access::can_manage() ) {
 			return;
 		}
 

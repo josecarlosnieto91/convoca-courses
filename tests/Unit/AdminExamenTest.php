@@ -207,6 +207,42 @@ final class AdminExamenTest extends TestCase {
 	}
 
 	/**
+	 * Un administrador con manage_options y sin la capacidad propia del plugin guarda igual.
+	 *
+	 * `handle_question_save` ya usa `Access::can_manage()`, que acepta manage_options; el guardado del examen
+	 * usaba solo `convoca_manage_courses` y descartaba la configuración sin avisar (issue #96).
+	 */
+	public function test_guarda_con_manage_options_sin_capacidad_del_plugin(): void {
+		$GLOBALS['convoca_test_caps'] = array( 'manage_options' => true );
+		$_POST                        = array(
+			Admin_Examen::NONCE     => 'bueno',
+			'convoca_curso_id'      => '50',
+			'convoca_num_preguntas' => '12',
+		);
+
+		$this->editor->save( 90, $this->post( CPT_Examen::TYPE ) );
+
+		$m = $GLOBALS['convoca_test_meta'][90] ?? array();
+		$this->assertSame( 50, (int) ( $m['_convoca_curso_id'] ?? 0 ), 'un admin con manage_options guarda' );
+	}
+
+	/**
+	 * Sin manage_options ni la capacidad propia, no se escribe nada.
+	 */
+	public function test_sin_permiso_no_guarda(): void {
+		$GLOBALS['convoca_test_caps'] = array( 'read' => true );
+		$_POST                        = array(
+			Admin_Examen::NONCE     => 'bueno',
+			'convoca_curso_id'      => '50',
+			'convoca_num_preguntas' => '12',
+		);
+
+		$this->editor->save( 90, $this->post( CPT_Examen::TYPE ) );
+
+		$this->assertArrayNotHasKey( 90, $GLOBALS['convoca_test_meta'], 'sin permiso no escribe' );
+	}
+
+	/**
 	 * Un módulo que no existe se guarda como 0, no como id inventado.
 	 */
 	public function test_modulo_invalido(): void {
