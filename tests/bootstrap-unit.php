@@ -24,9 +24,15 @@ if ( ! defined( 'CONVOCA_ENCRYPTION_KEY' ) ) {
 
 // El cifrador del núcleo, tal cual: `Video` cifra con él (courses#92) y en el arnés no hay autoload de
 // Convoca\Core. Se carga del repositorio hermano, que es como corren estas pruebas en local y en CI.
+// El real si el repo hermano está al lado (local); si no, el doble — el CI de este repositorio no clona
+// `convoca-core`, y sin él las pruebas del secreto S3 fallaban allí y pasaban aquí.
+// `CONVOCA_TEST_SIN_CORE=1` fuerza el doble, para reproducir en local lo que ve el CI.
 $convoca_cifrado = dirname( __DIR__, 2 ) . '/convoca-core/includes/Cifrado.php';
-if ( file_exists( $convoca_cifrado ) ) {
+if ( file_exists( $convoca_cifrado ) && ! getenv( 'CONVOCA_TEST_SIN_CORE' ) ) {
 	require_once $convoca_cifrado;
+}
+if ( ! class_exists( '\\Convoca\\Core\\Cifrado' ) ) {
+	require_once __DIR__ . '/StubCifrado.php';
 }
 
 require_once __DIR__ . '/stubs-clases.php';
