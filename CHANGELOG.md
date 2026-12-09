@@ -1,3 +1,18 @@
+## [0.26.11] — 2026-12-09
+
+### Añadido
+
+- **Puente con la primitiva única de plazas (core#140).** `Plazas_Courses` traduce la matrícula al modelo
+  común: reserva al dar de alta, confirma al quedar activa y libera al cancelar. Con el curso dado de alta
+  en la tabla, `free_seats()` pasa a leer de ahí y deja de contar matrículas por su cuenta — dos modelos de
+  aforo era justo lo que había que quitar.
+- **Sin Core no cambia nada**: el puente no hace nada y el plugin sigue con su recuento de siempre.
+
+### Nota
+
+- La tabla se puebla con `Plazas_Courses::fijar_aforo()`; mientras un curso no esté dado de alta, todo
+  sigue exactamente como antes.
+
 ## [0.26.10] — 2026-12-07
 
 ### Traducciones

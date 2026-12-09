@@ -99,6 +99,14 @@ class Enrollment {
 	 * @return int
 	 */
 	public static function free_seats( int $course_id ): int {
+		// Con la primitiva de Core, la tabla es la dueña del aforo: contar matrículas por su cuenta sería
+		// un segundo modelo que se desincroniza en cuanto entre una reserva.
+		$en_tabla = Plazas_Courses::libres( $course_id );
+
+		if ( null !== $en_tabla ) {
+			return $en_tabla;
+		}
+
 		$total = CPT_Curso::seats( $course_id );
 		if ( $total <= 0 ) {
 			return -1;
@@ -375,6 +383,20 @@ class Enrollment {
 			Socio::vincular_matricula( (int) $enrollment_id, $user_id );
 		}
 
+		// La plaza se toma con la primitiva (core#140). Si no hay hueco, la matrícula no puede quedarse:
+		// se borra y se devuelve el error, para no dejar una fila ocupando sitio que no tiene.
+		$plaza = Plazas_Courses::reservar_para( $enrollment_id );
+
+		if ( is_wp_error( $plaza ) ) {
+			wp_delete_post( $enrollment_id, true );
+			\Convoca\Core\Utils::release_lock( $lock_key );
+			return $plaza;
+		}
+
+		if ( null !== $plaza ) {
+			Plazas_Courses::confirmar_de( $enrollment_id );
+		}
+
 		\Convoca\Core\Utils::release_lock( $lock_key );
 
 		/**
@@ -422,13 +444,42 @@ class Enrollment {
 		if ( ! in_array( $status, CPT_Matricula::STATUSES, true ) ) {
 			return false;
 		}
+		$antes = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'estado', true );
+
 		update_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'estado', $status );
+
+		self::ajustar_plaza( $enrollment_id, $antes, $status );
 
 		if ( 'completada' === $status ) {
 			Certificate::maybe_issue( $enrollment_id );
 		}
 
 		return true;
+	}
+
+	/**
+	 * Mueve la plaza cuando la matrícula cambia de estado.
+	 *
+	 * Con Core y plaza enlazada manda la tabla; sin enlace (matrícula antigua o Core desactivado después)
+	 * no se toca nada y sigue el recuento de siempre.
+	 *
+	 * @param int    $enrollment_id Matrícula.
+	 * @param string $antes         Estado anterior.
+	 * @param string $ahora         Estado nuevo.
+	 * @return void
+	 */
+	private static function ajustar_plaza( int $enrollment_id, string $antes, string $ahora ): void {
+		$ocupaba = in_array( $antes, self::OCCUPYING, true );
+		$ocupa   = in_array( $ahora, self::OCCUPYING, true );
+
+		if ( $ocupaba && ! $ocupa ) {
+			Plazas_Courses::liberar_de( $enrollment_id );
+			return;
+		}
+
+		if ( ! $ocupaba && $ocupa ) {
+			Plazas_Courses::confirmar_de( $enrollment_id );
+		}
 	}
 
 	/**

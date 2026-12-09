@@ -154,3 +154,91 @@ class Logger {
 	 */
 	public static function info( string $message, string $context = 'General', ?int $object_id = null ): void {}
 }
+
+/**
+ * Primitiva de plazas (core#140). Solo lo que usa `Plazas_Courses`.
+ */
+class Plazas {
+
+	public const TABLA          = 'convoca_plazas';
+	public const TABLA_OBJETOS  = 'convoca_plazas_objetos';
+	public const ESTADOS        = array( 'en_espera', 'reservada', 'confirmada', 'asistida', 'liberada', 'caducada' );
+	public const OCUPAN         = array( 'reservada', 'confirmada', 'asistida' );
+
+	/**
+	 * @return void
+	 */
+	public static function instalar(): void {}
+
+	/**
+	 * @param string $tipo   Tipo.
+	 * @param int    $objeto Id.
+	 * @param int    $aforo  Plazas.
+	 * @return true|\WP_Error
+	 */
+	public static function fijar_aforo( string $tipo, int $objeto, int $aforo ) {
+		return true;
+	}
+
+	/**
+	 * @param string $tipo   Tipo.
+	 * @param int    $objeto Id.
+	 * @return int
+	 */
+	public static function aforo( string $tipo, int $objeto ): int {
+		return 0;
+	}
+
+	/**
+	 * @param string $tipo   Tipo.
+	 * @param int    $objeto Id.
+	 * @return int
+	 */
+	public static function libres( string $tipo, int $objeto ): int {
+		return 0;
+	}
+
+	/**
+	 * @param string               $tipo    Tipo.
+	 * @param int                  $objeto  Id.
+	 * @param int                  $persona Ficha.
+	 * @param array<string, mixed> $args    Opciones.
+	 * @return int|\WP_Error
+	 */
+	public static function reservar( string $tipo, int $objeto, int $persona, array $args = array() ) {
+		return 0;
+	}
+
+	/**
+	 * @param int $plaza Id.
+	 * @return true|\WP_Error
+	 */
+	public static function confirmar( int $plaza ) {
+		return true;
+	}
+
+	/**
+	 * @param int $plaza Id.
+	 * @return true|\WP_Error
+	 */
+	public static function liberar( int $plaza ) {
+		return true;
+	}
+
+	/**
+	 * @param string $tipo   Tipo.
+	 * @param int    $objeto Id.
+	 * @return int
+	 */
+	public static function promover( string $tipo, int $objeto ): int {
+		return 0;
+	}
+
+	/**
+	 * @param int $plaza Id.
+	 * @return array<string, mixed>|null
+	 */
+	public static function estado( int $plaza ): ?array {
+		return null;
+	}
+}

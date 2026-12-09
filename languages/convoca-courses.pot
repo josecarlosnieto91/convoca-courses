@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T12:49:29+00:00\n"
-"Project-Id-Version: Convoca Courses 0.26.10\n"
+"POT-Creation-Date: 2026-12-09T08:15:28+00:00\n"
+"Project-Id-Version: Convoca Courses 0.26.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -161,8 +161,8 @@ msgstr ""
 msgid "Preguntas del examen"
 msgstr ""
 
-#: admin/class-admin-examen.php:218
-#: admin/class-admin-examen.php:263
+#: admin/class-admin-examen.php:221
+#: admin/class-admin-examen.php:266
 #: includes/Handlers.php:541
 #: includes/Handlers.php:596
 #: includes/Handlers.php:628
@@ -172,29 +172,29 @@ msgstr ""
 msgid "La sesión ha caducado. Vuelve a intentarlo."
 msgstr ""
 
-#: admin/class-admin-examen.php:222
-#: admin/class-admin-examen.php:267
+#: admin/class-admin-examen.php:225
+#: admin/class-admin-examen.php:270
 msgid "No tienes permiso para editar este examen."
 msgstr ""
 
-#: admin/class-admin-examen.php:309
+#: admin/class-admin-examen.php:312
 msgid "Pregunta añadida."
 msgstr ""
 
-#: admin/class-admin-examen.php:311
+#: admin/class-admin-examen.php:314
 msgid "Pregunta actualizada."
 msgstr ""
 
-#: admin/class-admin-examen.php:313
+#: admin/class-admin-examen.php:316
 msgid "Pregunta borrada."
 msgstr ""
 
-#: admin/class-admin-examen.php:315
+#: admin/class-admin-examen.php:318
 #: includes/Questions.php:289
 msgid "No se ha podido guardar la pregunta."
 msgstr ""
 
-#: admin/class-admin-examen.php:347
+#: admin/class-admin-examen.php:350
 msgid "— Todo el curso —"
 msgstr ""
 
@@ -230,15 +230,15 @@ msgstr ""
 msgid "Guarda primero la tarea con su curso para poder elegir examen."
 msgstr ""
 
-#: admin/class-admin-fields.php:412
+#: admin/class-admin-fields.php:414
 msgid "Falta la relación de jerarquía: un módulo tiene que colgar de un curso y una lección de un módulo. La entrada se ha guardado sin relación."
 msgstr ""
 
-#: admin/class-admin-fields.php:457
+#: admin/class-admin-fields.php:459
 msgid "El módulo no cuelga de ningún curso."
 msgstr ""
 
-#: admin/class-admin-fields.php:508
+#: admin/class-admin-fields.php:510
 msgid "Módulos sin curso"
 msgstr ""
 
@@ -799,47 +799,47 @@ msgstr ""
 msgid "Conserva este correo como prueba de tu solicitud."
 msgstr ""
 
-#: includes/Enrollment.php:135
+#: includes/Enrollment.php:143
 #: includes/Identidad_Acceso.php:200
 msgid "Ese correo no vale."
 msgstr ""
 
-#: includes/Enrollment.php:224
+#: includes/Enrollment.php:232
 msgid "Hay que iniciar sesión para matricularse."
 msgstr ""
 
-#: includes/Enrollment.php:229
+#: includes/Enrollment.php:237
 msgid "El curso no existe o no está publicado."
 msgstr ""
 
-#: includes/Enrollment.php:241
+#: includes/Enrollment.php:249
 msgid "No se ha podido reservar la plaza. Inténtalo de nuevo en unos segundos."
 msgstr ""
 
-#: includes/Enrollment.php:250
+#: includes/Enrollment.php:258
 msgid "El plazo de matrícula de este curso no está abierto."
 msgstr ""
 
-#: includes/Enrollment.php:260
+#: includes/Enrollment.php:268
 msgid "Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte."
 msgstr ""
 
-#: includes/Enrollment.php:270
-#: includes/Enrollment.php:316
+#: includes/Enrollment.php:278
+#: includes/Enrollment.php:324
 msgid "No hay ninguna convocatoria abierta con plazas para este curso."
 msgstr ""
 
-#: includes/Enrollment.php:276
-#: includes/Enrollment.php:322
+#: includes/Enrollment.php:284
+#: includes/Enrollment.php:330
 msgid "No quedan plazas en este curso."
 msgstr ""
 
-#: includes/Enrollment.php:295
+#: includes/Enrollment.php:303
 msgid "Ya estás matriculado en este curso."
 msgstr ""
 
 #. translators: 1: course title, 2: user display name.
-#: includes/Enrollment.php:338
+#: includes/Enrollment.php:346
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
