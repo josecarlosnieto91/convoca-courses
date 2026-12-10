@@ -214,7 +214,8 @@ class Identidad_Acceso {
 
 			Identidad::consumir( $id );
 			self::iniciar( $id );
-			wp_safe_redirect( home_url( '/' ) );
+			// A la página de acceso, que es donde está el saludo y las salidas al curso (courses#98).
+			wp_safe_redirect( self::url_acceso() );
 			exit;
 		}
 
@@ -399,12 +400,30 @@ class Identidad_Acceso {
 			$fila = Identidad::por_id( $id );
 			$mail = null !== $fila ? (string) $fila['email'] : '';
 
+			// Con la sesión abierta, la página no puede ser un callejón sin salida: enlaces a los
+			// cursos y a Mi Área, y el botón de salir con el estilo del producto, no con el gris del
+			// escritorio de WordPress (courses#98).
+			$cursos = (string) get_post_type_archive_link( CPT_Curso::TYPE );
+			$area   = class_exists( '\\Convoca\\Members\\Mi_Area' ) ? (string) \Convoca\Members\Mi_Area::url_area() : '';
+
+			$acciones = '';
+			if ( '' !== $cursos ) {
+				$acciones .= '<a class="convoca-boton" href="' . esc_url( $cursos ) . '">'
+					. esc_html__( 'Ir a mis cursos', 'convoca-courses' ) . '</a>';
+			}
+			if ( '' !== $area ) {
+				$acciones .= '<a class="convoca-boton" href="' . esc_url( $area ) . '">'
+					. esc_html__( 'Mi área', 'convoca-courses' ) . '</a>';
+			}
+
 			return '<div class="convoca-acceso"><p>'
 				. esc_html( sprintf( /* translators: %s: correo. */ __( 'Has entrado como %s.', 'convoca-courses' ), $mail ) )
-				. '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
+				. '</p>'
+				. ( '' !== $acciones ? '<div class="convoca-acceso__acciones">' . $acciones . '</div>' : '' )
+				. '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
 				. '<input type="hidden" name="action" value="' . esc_attr( self::ACCION_SALIR ) . '">'
 				. wp_nonce_field( self::ACCION_SALIR, '_convoca_nonce', true, false )
-				. '<button type="submit" class="button">' . esc_html__( 'Cerrar sesión', 'convoca-courses' ) . '</button></form></div>';
+				. '<button type="submit" class="convoca-boton convoca-boton--secundario">' . esc_html__( 'Cerrar sesión', 'convoca-courses' ) . '</button></form></div>';
 		}
 
 		$aviso = '';

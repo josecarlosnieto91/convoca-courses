@@ -771,6 +771,28 @@ body.dark,
 	outline-offset: 2px;
 }
 
+/* Acciones del estado con sesión iniciada: cursos y Mi Área, y la salida como acción secundaria
+   (courses#98). Las dos primeras van en fila y se parten en pantallas estrechas. */
+.convoca-acceso__acciones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 0 0 1.1rem;
+}
+
+.convoca-boton--secundario {
+	background: transparent;
+	border-color: var(--cc-border, #d6dbe3);
+	color: var(--cc-ink, #1a1d24);
+}
+
+.convoca-boton--secundario:hover,
+.convoca-boton--secundario:focus {
+	background: var(--cc-surface-alt, #f4f6f8);
+	border-color: var(--cc-accent-dark, #e67600);
+	color: var(--cc-ink, #1a1d24);
+}
+
 /* Avisos de la matrícula. */
 .convoca-alert {
 	background: var(--cc-surface-alt, #f4f6f8);

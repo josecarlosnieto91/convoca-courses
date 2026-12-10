@@ -69,7 +69,13 @@ final class Plazas_Courses {
 			return null;
 		}
 
-		$curso   = self::curso_de( $matricula_id );
+		$curso = self::curso_de( $matricula_id );
+
+		// Un curso sin aforo en la tabla (plazas sin límite) no necesita plaza: crear filas ahí sería
+		// poblar el modelo con objetos que no tienen tope y desactivar la cuenta propia del plugin.
+		if ( ! self::inicializada( $curso ) ) {
+			return null;
+		}
 		$persona = (int) get_post_meta( $matricula_id, CPT_Base::META_PREFIX . 'user_id', true );
 
 		if ( $curso <= 0 ) {

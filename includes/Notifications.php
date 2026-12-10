@@ -139,9 +139,10 @@ class Notifications {
 	 * @param int    $course_id     Curso.
 	 * @param string $code          Código del certificado.
 	 * @param string $verify_url    URL de verificación.
+	 * @param int    $identidad_id  Identidad cuando no hay usuario de WordPress (0 si va con usuario).
 	 * @return bool
 	 */
-	public static function certificate_issued( int $user_id, int $course_id, string $code, string $verify_url = '' ): bool {
+	public static function certificate_issued( int $user_id, int $course_id, string $code, string $verify_url = '', int $identidad_id = 0 ): bool {
 		$subject = sprintf(
 			/* translators: %s: course title. */
 			__( 'Certificado emitido: %s', 'convoca-courses' ),
@@ -160,8 +161,9 @@ class Notifications {
 			$lineas[] = $verify_url;
 		}
 
-		return self::send(
+		return self::send_to_alumno(
 			$user_id,
+			$identidad_id,
 			$subject,
 			implode( "\n\n", $lineas ),
 			'certificado',
@@ -278,6 +280,38 @@ class Notifications {
 	}
 
 	/**
+	 * Nombre y correo del alumno de una matrícula.
+	 *
+	 * Una matrícula hecha por identidad (enlace o código de correo) NO guarda `nombre` ni `email` en
+	 * sus metas: viven en la tabla de identidades. Sin este respaldo, los avisos a la entidad salían
+	 * con los dos campos vacíos (courses#97).
+	 *
+	 * @param int $enrollment_id Matrícula.
+	 * @return array{0: string, 1: string} Nombre y correo.
+	 */
+	public static function datos_alumno( int $enrollment_id ): array {
+		$nombre = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'nombre', true );
+		$email  = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'email', true );
+
+		if ( '' !== $nombre && '' !== $email ) {
+			return array( $nombre, $email );
+		}
+
+		$identidad_id = (int) get_post_meta( $enrollment_id, Identidad::META_MATRICULA, true );
+
+		if ( $identidad_id > 0 ) {
+			$fila = Identidad::por_id( $identidad_id );
+
+			if ( is_array( $fila ) ) {
+				$nombre = '' !== $nombre ? $nombre : (string) ( $fila['nombre'] ?? '' );
+				$email  = '' !== $email ? $email : (string) ( $fila['email'] ?? '' );
+			}
+		}
+
+		return array( $nombre, $email );
+	}
+
+	/**
 	 * Avisa a la entidad (o al administrador) de que alguien ha terminado el curso.
 	 *
 	 * @param int $enrollment_id Matrícula.
@@ -288,11 +322,10 @@ class Notifications {
 			return false;
 		}
 
-		$course_id = CPT_Matricula::course_id( $enrollment_id );
-		$destino   = self::destinatario_avisos();
-		$alumno    = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'email', true );
-		$nombre    = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'nombre', true );
-		$codigo    = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'cert_codigo', true );
+		$course_id               = CPT_Matricula::course_id( $enrollment_id );
+		$destino                 = self::destinatario_avisos();
+		list( $nombre, $alumno ) = self::datos_alumno( $enrollment_id );
+		$codigo                  = (string) get_post_meta( $enrollment_id, CPT_Base::META_PREFIX . 'cert_codigo', true );
 
 		if ( '' === $destino ) {
 			return false;

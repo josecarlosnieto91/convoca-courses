@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T11:00:25+00:00\n"
-"Project-Id-Version: Convoca Courses 0.26.13\n"
+"POT-Creation-Date: 2026-12-10T13:32:22+00:00\n"
+"Project-Id-Version: Convoca Courses 0.26.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1017,68 +1017,76 @@ msgstr ""
 msgid "El código no es válido o ha caducado. Pide otro."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:245
+#: includes/Identidad_Acceso.php:246
 msgid "Tu acceso al curso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:249
+#: includes/Identidad_Acceso.php:250
 msgid "Entra con este enlace (caduca en 24 horas):"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:257
+#: includes/Identidad_Acceso.php:258
 msgid "O usa este código:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:259
+#: includes/Identidad_Acceso.php:260
 msgid "Si el enlace ha caducado, pide otro aquí:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:377
+#: includes/Identidad_Acceso.php:378
 msgid "Acceso al alumnado"
 msgstr ""
 
+#: includes/Identidad_Acceso.php:412
+msgid "Ir a mis cursos"
+msgstr ""
+
+#: includes/Identidad_Acceso.php:416
+msgid "Mi área"
+msgstr ""
+
 #. translators: %s: correo.
-#: includes/Identidad_Acceso.php:403
+#: includes/Identidad_Acceso.php:420
 #, php-format
 msgid "Has entrado como %s."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:407
+#: includes/Identidad_Acceso.php:426
 msgid "Cerrar sesión"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:431
+#: includes/Identidad_Acceso.php:450
 msgid "Ese enlace ha caducado. Pide uno nuevo con tu correo aquí abajo, o entra con el código de 6 cifras."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:437
+#: includes/Identidad_Acceso.php:456
 msgid "Has cerrado la sesión. Puedes entrar de nuevo con tu correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:443
+#: includes/Identidad_Acceso.php:462
 msgid "Te hemos enviado un enlace y un código. Revisa el correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:461
-#: includes/Identidad_Acceso.php:474
+#: includes/Identidad_Acceso.php:480
+#: includes/Identidad_Acceso.php:493
 #: includes/Matricula_Identidad.php:173
 msgid "Tu correo"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:463
+#: includes/Identidad_Acceso.php:482
 msgid "Enviarme el acceso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:473
+#: includes/Identidad_Acceso.php:492
 msgid "¿Ya tienes un código?"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:476
+#: includes/Identidad_Acceso.php:495
 #: templates/verificar.php:50
 msgid "Código"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:478
+#: includes/Identidad_Acceso.php:497
 msgid "Entrar con el código"
 msgstr ""
 
@@ -1201,39 +1209,39 @@ msgid "Comentario:"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Notifications.php:147
+#: includes/Notifications.php:148
 #, php-format
 msgid "Certificado emitido: %s"
 msgstr ""
 
 #. translators: %s: certificate code.
-#: includes/Notifications.php:154
+#: includes/Notifications.php:155
 #, php-format
 msgid "Tu certificado del curso ya está disponible. Código: %s"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Notifications.php:186
+#: includes/Notifications.php:188
 #, php-format
 msgid "Te esperamos en %s"
 msgstr ""
 
-#: includes/Notifications.php:190
+#: includes/Notifications.php:192
 msgid "Hace días que no avanzas en el curso. Cuando quieras, lo tienes donde lo dejaste."
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Notifications.php:211
+#: includes/Notifications.php:213
 #, php-format
 msgid "Te queda el examen de %s"
 msgstr ""
 
-#: includes/Notifications.php:215
+#: includes/Notifications.php:217
 msgid "Has completado las lecciones y el examen sigue pendiente. Puedes hacerlo cuando quieras."
 msgstr ""
 
 #. translators: 1: curso, 2: alumno, 3: correo, 4: código
-#: includes/Notifications.php:303
+#: includes/Notifications.php:336
 #, php-format
 msgid ""
 "Curso terminado: %1$s\n"
@@ -1242,7 +1250,7 @@ msgid ""
 "Certificado: %4$s"
 msgstr ""
 
-#: includes/Notifications.php:312
+#: includes/Notifications.php:345
 msgid "Curso terminado"
 msgstr ""
 

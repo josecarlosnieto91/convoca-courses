@@ -216,8 +216,10 @@ class Certificate {
 		// Aviso de cierre a quien la organización haya decidido (o al administrador).
 		Notifications::aviso_cierre( $enrollment_id );
 
-		if ( $user_id > 0 ) {
-			Notifications::certificate_issued( $user_id, $course_id, $code, self::verify_url( $code ) );
+		// El alumnado por identidad no tiene usuario de WordPress, y era el único que no recibía el
+		// aviso: se emitió el certificado y no salió ningún correo (courses#99).
+		if ( $user_id > 0 || $identidad_id > 0 ) {
+			Notifications::certificate_issued( $user_id, $course_id, $code, self::verify_url( $code ), $identidad_id );
 		}
 
 		return $code;

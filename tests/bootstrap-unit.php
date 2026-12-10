@@ -222,6 +222,18 @@ if ( ! function_exists( 'get_post_meta' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_post_type_archive_link' ) ) {
+	/**
+	 * Enlace del archivo de un tipo: URL determinista para las pruebas.
+	 *
+	 * @param string $tipo Tipo de contenido.
+	 * @return string
+	 */
+	function get_post_type_archive_link( $tipo ) {
+		return 'https://example.test/' . $tipo . '/';
+	}
+}
+
 if ( ! function_exists( 'wp_salt' ) ) {
 	/**
 	 * Sal del sitio fija para las pruebas.

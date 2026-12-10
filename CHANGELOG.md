@@ -1,3 +1,24 @@
+## [0.26.14] — 2026-12-11
+
+### Corregido
+
+- **La sesión de alumnado deja de ser un callejón sin salida** (courses#98): con la sesión abierta se
+  ven enlaces a **mis cursos** y a **Mi Área** (cuando Convoca Members está instalado), y «Cerrar
+  sesión» pasa a ser una acción secundaria con el estilo del producto en vez del botón gris del
+  escritorio. Al entrar con el código se aterriza en esta página, no en la portada.
+- **El aviso de «Curso terminado» lleva el nombre y el correo del alumno** también en matrículas por
+  identidad (courses#97): esas matrículas no guardan `_convoca_nombre` ni `_convoca_email`, y los
+  avisos salían vacíos. Nuevo `Notifications::datos_alumno()` que resuelve la identidad cuando falta
+  la meta.
+- **El alumnado por identidad recibe el correo del certificado** (courses#99): se emitía el
+  certificado y no salía ningún aviso porque la rama exigía usuario de WordPress. Ahora
+  `certificate_issued()` acepta la identidad y envía por `send_to_alumno()`.
+
+### Pruebas
+
+- Cuatro pruebas nuevas: datos del alumno por identidad, aviso de cierre con nombre y correo,
+  certificado para una identidad sin usuario y el estado con sesión con sus enlaces y su botón.
+
 ## [0.26.13] — 2026-12-10
 
 ### Corregido

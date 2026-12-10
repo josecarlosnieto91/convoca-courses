@@ -227,6 +227,21 @@ final class IdentidadTest extends TestCase {
 		$this->assertStringNotContainsString( 'name="codigo"', $html );
 	}
 
+
+	/**
+	 * Con sesión, la página tiene salidas: cursos y Mi Área, y el botón del producto (courses#98).
+	 */
+	public function test_con_sesion_hay_salidas_y_boton_del_producto(): void {
+		$id                           = Identidad::alta( 'dora@ejemplo.test' );
+		$exp                          = time() + 3600;
+		$_COOKIE[ Identidad::COOKIE ] = $id . '|' . $exp . '|' . Identidad::firma_cookie( $id, $exp );
+
+		$html = \Convoca\Courses\Identidad_Acceso::render();
+
+		$this->assertStringContainsString( 'https://example.test/convoca_curso/', $html, 'enlace a los cursos' );
+		$this->assertStringContainsString( 'convoca-boton', $html, 'el botón con el estilo del producto' );
+		$this->assertStringNotContainsString( 'class="button"', $html, 'no el gris del escritorio' );
+	}
 	/**
 	 * Consultas con datos vacíos no revientan.
 	 */

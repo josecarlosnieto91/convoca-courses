@@ -13,6 +13,7 @@ namespace Convoca\Courses\Tests;
 
 use Convoca\Core\Logger;
 use Convoca\Core\Mailer;
+use Convoca\Courses\Entidad;
 use Convoca\Courses\Notifications;
 use PHPUnit\Framework\TestCase;
 
@@ -256,5 +257,67 @@ class NotificationsTest extends TestCase {
 		Notifications::clear_pending();
 
 		$this->assertSame( array(), Notifications::pending() );
+	}
+
+	/**
+	 * Una matrícula por identidad no guarda nombre ni correo: se resuelven de la identidad (courses#97).
+	 */
+	public function test_datos_alumno_de_una_matricula_por_identidad(): void {
+		$GLOBALS['convoca_test_meta'][12967] = array( '_convoca_identidad_id' => 15 );
+		// El doble de `$wpdb` de este arnés sirve las filas en COLA: se empuja una por lectura.
+		$GLOBALS['wpdb']->filas = array(
+			array(
+				'id'     => 15,
+				'nombre' => 'Prueba Entorno Local',
+				'email'  => 'prueba.local@example.invalid',
+			),
+		);
+
+		list( $nombre, $email ) = Notifications::datos_alumno( 12967 );
+
+		$this->assertSame( 'Prueba Entorno Local', $nombre );
+		$this->assertSame( 'prueba.local@example.invalid', $email );
+	}
+
+	/**
+	 * El aviso de «Curso terminado» lleva el alumno y su correo, también por identidad.
+	 */
+	public function test_el_aviso_de_cierre_lleva_al_alumno_por_identidad(): void {
+		$GLOBALS['convoca_test_meta'][12967] = array( '_convoca_identidad_id' => 15 );
+		// El doble de `$wpdb` de este arnés sirve las filas en COLA: se empuja una por lectura.
+		$GLOBALS['wpdb']->filas                                 = array(
+			array(
+				'id'     => 15,
+				'nombre' => 'Prueba Entorno Local',
+				'email'  => 'prueba.local@example.invalid',
+			),
+		);
+		$GLOBALS['convoca_courses_opciones'][ Entidad::OPTION ] = array( 'email_avisos' => 'coordinacion@example.test' );
+
+		Notifications::aviso_cierre( 12967 );
+
+		$this->assertCount( 1, Mailer::$enviados );
+		$this->assertStringContainsString( 'Prueba Entorno Local', (string) Mailer::$enviados[0][2] );
+		$this->assertStringContainsString( 'prueba.local@example.invalid', (string) Mailer::$enviados[0][2] );
+	}
+
+	/**
+	 * El certificado sale también cuando la matrícula es de identidad (courses#99).
+	 */
+	public function test_el_certificado_sale_para_una_identidad(): void {
+		// El doble de `$wpdb` de este arnés sirve las filas en COLA: se empuja una por lectura.
+		$GLOBALS['wpdb']->filas = array(
+			array(
+				'id'     => 15,
+				'nombre' => 'Prueba Entorno Local',
+				'email'  => 'prueba.local@example.invalid',
+			),
+		);
+
+		$salio = Notifications::certificate_issued( 0, 77, 'CC1247712967EUI4B5BE', 'https://example.test/verificar/?codigo=CC1247712967EUI4B5BE', 15 );
+
+		$this->assertTrue( $salio );
+		$this->assertSame( 'prueba.local@example.invalid', Mailer::$enviados[0][0] );
+		$this->assertStringContainsString( 'CC1247712967EUI4B5BE', (string) Mailer::$enviados[0][2] );
 	}
 }

@@ -133,12 +133,12 @@ msgstr "Comment:"
 #: includes/Notifications.php:131
 #, php-format
 msgid "Certificado emitido: %s"
-msgstr "Valid certificate."
+msgstr "Certificate issued: %s"
 
 #: includes/Notifications.php:138
 #, php-format
 msgid "Tu certificado del curso ya está disponible. Código: %s"
-msgstr "The certificate is not available as a PDF."
+msgstr "Your course certificate is now available. Code: %s"
 
 #: includes/Notifications.php:169
 #, php-format
@@ -1258,7 +1258,7 @@ msgstr "You need to enrol in the course to see this lesson."
 #: templates/tareas.php:44
 #, php-format
 msgid "Plazo: %s"
-msgstr "Places"
+msgstr "Deadline: %s"
 
 #: templates/tareas.php:49
 msgid "Sin plazo de entrega."
@@ -1886,3 +1886,11 @@ msgstr "The percentage is only used in the third option. The check is done on th
 #: convoca-courses.php:92
 msgid "Convoca Courses necesita el plugin Convoca Core activo para funcionar."
 msgstr "Convoca Courses needs the Convoca Core plugin to be active."
+
+#: includes/Identidad_Acceso.php:412
+msgid "Ir a mis cursos"
+msgstr "Go to my courses"
+
+#: includes/Identidad_Acceso.php:416
+msgid "Mi área"
+msgstr "My area"
