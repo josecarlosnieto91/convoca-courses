@@ -1,3 +1,18 @@
+## [0.26.16] — 2026-12-11
+
+### Corregido
+
+- **La ficha del curso respeta la retícula del tema** (courses#101): la plantilla propia abre el
+  `<main class="convoca-curso convoca-curso--propia">` sin el contenedor de singular y no había
+  ninguna regla para `.convoca-curso`, así que a 1920 se pintaba con `left: 0` y ancho 1905. Ahora el
+  contenedor tiene ancho de contenido y centrado, el título acota su tamaño y la portada no se sale
+  (ancho del contenedor, alto máximo y recorte controlado).
+
+### Pruebas
+
+- `FichaCursoAnchoTest`: la regla del contenedor con tope de ancho y centrado, y la portada sin
+  desbordes.
+
 ## [0.26.15] — 2026-12-11
 
 ### Añadido
