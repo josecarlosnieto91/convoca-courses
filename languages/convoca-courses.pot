@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T13:32:22+00:00\n"
-"Project-Id-Version: Convoca Courses 0.26.14\n"
+"POT-Creation-Date: 2026-12-10T16:50:09+00:00\n"
+"Project-Id-Version: Convoca Courses 0.26.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -800,7 +800,7 @@ msgid "Conserva este correo como prueba de tu solicitud."
 msgstr ""
 
 #: includes/Enrollment.php:143
-#: includes/Identidad_Acceso.php:200
+#: includes/Identidad_Acceso.php:205
 msgid "Ese correo no vale."
 msgstr ""
 
@@ -1013,80 +1013,80 @@ msgstr ""
 msgid "Demasiados intentos para este correo. Espera unos minutos."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:209
+#: includes/Identidad_Acceso.php:214
 msgid "El código no es válido o ha caducado. Pide otro."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:246
+#: includes/Identidad_Acceso.php:251
 msgid "Tu acceso al curso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:250
+#: includes/Identidad_Acceso.php:255
 msgid "Entra con este enlace (caduca en 24 horas):"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:258
+#: includes/Identidad_Acceso.php:263
 msgid "O usa este código:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:260
+#: includes/Identidad_Acceso.php:265
 msgid "Si el enlace ha caducado, pide otro aquí:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:378
+#: includes/Identidad_Acceso.php:383
 msgid "Acceso al alumnado"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:412
+#: includes/Identidad_Acceso.php:419
 msgid "Ir a mis cursos"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:416
+#: includes/Identidad_Acceso.php:423
 msgid "Mi área"
 msgstr ""
 
 #. translators: %s: correo.
-#: includes/Identidad_Acceso.php:420
+#: includes/Identidad_Acceso.php:427
 #, php-format
 msgid "Has entrado como %s."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:426
+#: includes/Identidad_Acceso.php:433
 msgid "Cerrar sesión"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:450
+#: includes/Identidad_Acceso.php:457
 msgid "Ese enlace ha caducado. Pide uno nuevo con tu correo aquí abajo, o entra con el código de 6 cifras."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:456
+#: includes/Identidad_Acceso.php:463
 msgid "Has cerrado la sesión. Puedes entrar de nuevo con tu correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:462
+#: includes/Identidad_Acceso.php:469
 msgid "Te hemos enviado un enlace y un código. Revisa el correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:480
-#: includes/Identidad_Acceso.php:493
+#: includes/Identidad_Acceso.php:487
+#: includes/Identidad_Acceso.php:500
 #: includes/Matricula_Identidad.php:173
 msgid "Tu correo"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:482
+#: includes/Identidad_Acceso.php:489
 msgid "Enviarme el acceso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:492
+#: includes/Identidad_Acceso.php:499
 msgid "¿Ya tienes un código?"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:495
+#: includes/Identidad_Acceso.php:502
 #: templates/verificar.php:50
 msgid "Código"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:497
+#: includes/Identidad_Acceso.php:504
 msgid "Entrar con el código"
 msgstr ""
 
@@ -1184,6 +1184,40 @@ msgstr ""
 
 #: includes/Matricula_Identidad.php:293
 msgid "Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar."
+msgstr ""
+
+#: includes/Mis_Cursos.php:115
+msgid "Mis cursos"
+msgstr ""
+
+#: includes/Mis_Cursos.php:179
+msgid "Entra con tu correo para ver tus cursos."
+msgstr ""
+
+#: includes/Mis_Cursos.php:181
+msgid "Acceder"
+msgstr ""
+
+#: includes/Mis_Cursos.php:197
+msgid "Todavía no estás matriculado en ningún curso."
+msgstr ""
+
+#: includes/Mis_Cursos.php:201
+msgid "Ver los cursos disponibles"
+msgstr ""
+
+#. translators: 1: lecciones terminadas, 2: lecciones totales, 3: porcentaje.
+#: includes/Mis_Cursos.php:235
+#, php-format
+msgid "%1$d de %2$d lecciones · %3$d %%"
+msgstr ""
+
+#: includes/Mis_Cursos.php:246
+msgid "Continuar"
+msgstr ""
+
+#: includes/Mis_Cursos.php:250
+msgid "Ver certificado"
 msgstr ""
 
 #. translators: %s: task title.

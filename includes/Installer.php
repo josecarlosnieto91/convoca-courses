@@ -111,6 +111,9 @@ class Installer {
 		// Sin esta página, quien recibe un enlace caducado no tiene dónde pedir otro (courses#31).
 		Identidad_Acceso::asegurar_pagina();
 
+		// Y la de «mis cursos», que es a donde lleva el enlace del estado con sesión (courses#100).
+		Mis_Cursos::asegurar_pagina();
+
 		Access_Log::schedule();
 
 		update_option( self::DB_OPTION, CONVOCA_COURSES_DB_VERSION, false );

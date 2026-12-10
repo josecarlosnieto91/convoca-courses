@@ -195,6 +195,11 @@ class Identidad_Acceso {
 
 		$id = Identidad::alta( $email );
 
+		if ( $id > 0 && class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
+			// Envío aceptado: el sello se gasta aquí y no al validarlo (core#143).
+			\Convoca\Core\Anti_Bot::consumir( $_POST );
+		}
+
 		if ( $id <= 0 ) {
 			wp_die(
 				esc_html__( 'Ese correo no vale.', 'convoca-courses' ),
@@ -403,7 +408,9 @@ class Identidad_Acceso {
 			// Con la sesión abierta, la página no puede ser un callejón sin salida: enlaces a los
 			// cursos y a Mi Área, y el botón de salir con el estilo del producto, no con el gris del
 			// escritorio de WordPress (courses#98).
-			$cursos = (string) get_post_type_archive_link( CPT_Curso::TYPE );
+			// A la lista de SUS cursos, no al archivo general (courses#100). Si el sitio no tiene la
+			// página todavía, se cae al catálogo: mejor eso que un enlace muerto.
+			$cursos = '' !== Mis_Cursos::url() ? Mis_Cursos::url() : (string) get_post_type_archive_link( CPT_Curso::TYPE );
 			$area   = class_exists( '\\Convoca\\Members\\Mi_Area' ) ? (string) \Convoca\Members\Mi_Area::url_area() : '';
 
 			$acciones = '';

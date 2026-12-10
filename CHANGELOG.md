@@ -1,3 +1,25 @@
+## [0.26.15] — 2026-12-11
+
+### Añadido
+
+- **«Mis cursos»: la página con los cursos de quien tiene la sesión abierta** (courses#100). Nuevo
+  shortcode `[convoca_mis_cursos]` y página `mis-cursos` —la crea la activación, como la de acceso—.
+  Una tarjeta por matrícula con su progreso («12 de 18 lecciones · 67 %»), su barra y la acción:
+  «Continuar», más «Ver certificado» cuando lo tiene. Sin matrículas explica y lleva al catálogo; sin
+  sesión invita a entrar.
+
+### Corregido
+
+- **«Ir a mis cursos» lleva a los cursos del alumno, no al archivo general** (courses#100). Esa página
+  es el destino; si el sitio aún no la tiene, se cae al catálogo en vez de dejar un enlace muerto.
+- **El sello anti-bot se gasta al aceptar el envío, no al validarlo** (core#143), en la matrícula y en
+  el acceso al alumnado: corregir un dato y reenviar ya no se rechaza como reenvío.
+
+### Pruebas
+
+- Tres pruebas de «mis cursos» (sin sesión, con matrícula —y que el curso de otro no aparece— y sin
+  matrículas).
+
 ## [0.26.14] — 2026-12-11
 
 ### Corregido

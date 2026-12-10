@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Convoca Courses 0.24.3"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 21:13+0100\n"
-"PO-Revision-Date: 2026-11-08 19:30+0100"
+"PO-Revision-Date: 2026-11-08 19:30+0100\n"
 "Last-Translator: Jose Carlos Nieto Ramos\n"
 "Language-Team: English (United States)\n"
 "Language: en_US\n"
@@ -1894,3 +1894,37 @@ msgstr "Go to my courses"
 #: includes/Identidad_Acceso.php:416
 msgid "Mi área"
 msgstr "My area"
+
+#: includes/Mis_Cursos.php:115
+msgid "Mis cursos"
+msgstr "My courses"
+
+#: includes/Mis_Cursos.php:179
+msgid "Entra con tu correo para ver tus cursos."
+msgstr "Log in with your email to see your courses."
+
+#: includes/Mis_Cursos.php:181
+msgid "Acceder"
+msgstr "Log in"
+
+#: includes/Mis_Cursos.php:197
+msgid "Todavía no estás matriculado en ningún curso."
+msgstr "You are not enrolled in any course yet."
+
+#: includes/Mis_Cursos.php:201
+msgid "Ver los cursos disponibles"
+msgstr "See the available courses"
+
+#. translators: 1: lecciones terminadas, 2: lecciones totales, 3: porcentaje.
+#: includes/Mis_Cursos.php:235
+#, php-format
+msgid "%1$d de %2$d lecciones · %3$d %%"
+msgstr "%1$d of %2$d lessons · %3$d %%"
+
+#: includes/Mis_Cursos.php:246
+msgid "Continuar"
+msgstr "Continue"
+
+#: includes/Mis_Cursos.php:250
+msgid "Ver certificado"
+msgstr "View certificate"

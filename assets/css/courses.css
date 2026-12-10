@@ -906,3 +906,66 @@ body.dark,
 	color: var(--cc-ink-soft);
 	margin: 0.5rem 0;
 }
+
+/* «Mis cursos»: una tarjeta por matrícula, con su progreso y su acción (courses#100). */
+.convoca-mis-cursos__lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+}
+
+.convoca-curso-card {
+	border: 1px solid var(--cc-border, #d6dbe3);
+	border-radius: var(--cc-radius, 10px);
+	padding: 1.1rem 1.2rem;
+	background: var(--cc-surface, #fff);
+}
+
+.convoca-curso-card__titulo {
+	margin: 0 0 0.4rem;
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+
+.convoca-curso-card__titulo a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.convoca-curso-card__titulo a:hover,
+.convoca-curso-card__titulo a:focus {
+	text-decoration: underline;
+}
+
+.convoca-curso-card__progreso {
+	margin: 0 0 0.4rem;
+	font-size: 0.95rem;
+	opacity: 0.85;
+}
+
+.convoca-curso-card__barra {
+	height: 8px;
+	border-radius: 999px;
+	background: var(--cc-surface-alt, #f4f6f8);
+	overflow: hidden;
+	margin: 0 0 0.9rem;
+}
+
+.convoca-curso-card__barra span {
+	display: block;
+	height: 100%;
+	background: var(--cc-accent, #ff8700);
+}
+
+.convoca-curso-card__acciones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 0;
+}
+
+.convoca-mis-cursos__aviso {
+	margin: 0 0 0.9rem;
+}

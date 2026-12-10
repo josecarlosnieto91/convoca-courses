@@ -320,6 +320,12 @@ class Matricula_Identidad {
 		// consentimiento, su renuncia ni sus datos de factura: el correo no se ha verificado en
 		// esta petición y basta con conocerlo para enviar el formulario (auditoría 2026-12,
 		// courses#78). Se reenvía el acceso y se vuelve con el aviso de siempre.
+		// Los datos han pasado todas las validaciones: el envío se acepta, así que aquí se gasta el
+		// sello (core#143). Antes se gastaba al validar y un error de formulario mataba el reintento.
+		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
+			\Convoca\Core\Anti_Bot::consumir( $_POST );
+		}
+
 		$identidad_previa = Identidad::por_email( $email );
 		$matricula_previa = null !== $identidad_previa
 			? Enrollment::find_por_identidad( (int) $identidad_previa['id'], $course )
