@@ -1,3 +1,17 @@
+## [0.26.12] — 2026-12-10
+
+### Corregido
+
+- **La página de acceso del alumnado se servía sin la hoja de estilos.** `has_shortcode_on_screen()` tenía la
+  lista de shortcodes escrita a mano con tres; `[convoca_acceso]`, `[convoca_matricula]`, `[convoca_condiciones]`
+  y `[convoca_encuesta_curso]` no estaban, así que esas páginas no cargaban `courses.css` y los campos salían
+  con el formato del navegador. La lista se deriva ahora de las constantes `SHORTCODE` de cada clase, y una
+  prueba recorre los siete para que no vuelva a quedarse uno fuera.
+- **Estilos del formulario de acceso**: rótulos, campos, foco visible y el código en monoespaciado, con el
+  mismo lenguaje visual que el formulario de matrícula.
+- **Accesibilidad**: las etiquetas van ligadas a su campo (`for`/`id`). Antes el correo y el código compartían
+  una etiqueta suelta que no nombraba a ninguno.
+
 ## [0.26.11] — 2026-12-09
 
 ### Añadido

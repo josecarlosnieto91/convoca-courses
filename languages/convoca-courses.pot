@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T08:15:28+00:00\n"
-"Project-Id-Version: Convoca Courses 0.26.11\n"
+"POT-Creation-Date: 2026-12-10T10:56:48+00:00\n"
+"Project-Id-Version: Convoca Courses 0.26.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1060,6 +1060,7 @@ msgid "Te hemos enviado un enlace y un código. Revisa el correo."
 msgstr ""
 
 #: includes/Identidad_Acceso.php:461
+#: includes/Identidad_Acceso.php:474
 #: includes/Matricula_Identidad.php:173
 msgid "Tu correo"
 msgstr ""
@@ -1068,11 +1069,16 @@ msgstr ""
 msgid "Enviarme el acceso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:472
+#: includes/Identidad_Acceso.php:473
 msgid "¿Ya tienes un código?"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:474
+#: includes/Identidad_Acceso.php:476
+#: templates/verificar.php:50
+msgid "Código"
+msgstr ""
+
+#: includes/Identidad_Acceso.php:478
 msgid "Entrar con el código"
 msgstr ""
 
@@ -2505,10 +2511,6 @@ msgstr ""
 
 #: templates/verificar.php:48
 msgid "Certificado válido."
-msgstr ""
-
-#: templates/verificar.php:50
-msgid "Código"
 msgstr ""
 
 #: templates/verificar.php:54

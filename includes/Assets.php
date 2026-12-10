@@ -99,8 +99,26 @@ class Assets {
 
 		$content = (string) $post->post_content;
 
-		return has_shortcode( $content, 'convoca_curso' )
-			|| has_shortcode( $content, 'convoca_curso_lecciones' )
-			|| has_shortcode( $content, 'convoca_curso_leccion' );
+		// La lista se deriva de las clases que declaran su shortcode. Mantenerla a mano dejó fuera
+		// `convoca_acceso` (y la matrícula, las condiciones y la encuesta), así que esas páginas se
+		// servían sin hoja de estilos: los campos salían con el formato del navegador. Medido en una
+		// página real de acceso del alumnado, que no cargaba courses.css.
+		$codigos = array(
+			'convoca_curso',
+			'convoca_curso_lecciones',
+			'convoca_curso_leccion',
+			Identidad_Acceso::SHORTCODE,
+			Matricula_Identidad::SHORTCODE,
+			Condiciones::SHORTCODE,
+			Survey::SHORTCODE,
+		);
+
+		foreach ( $codigos as $codigo ) {
+			if ( has_shortcode( $content, $codigo ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

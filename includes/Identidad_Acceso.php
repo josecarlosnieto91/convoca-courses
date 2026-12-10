@@ -458,8 +458,8 @@ class Identidad_Acceso {
 		$html  = '<form class="convoca-acceso__form" method="post" action="' . $accion . '">';
 		$html .= '<input type="hidden" name="action" value="' . esc_attr( self::ACCION ) . '" />';
 		$html .= wp_nonce_field( self::ACCION, '_convoca_nonce', true, false );
-		$html .= '<p><label>' . esc_html__( 'Tu correo', 'convoca-courses' ) . '</label>';
-		$html .= '<input type="email" name="email" required autocomplete="email" /></p>';
+		$html .= '<p><label for="convoca-acceso-email">' . esc_html__( 'Tu correo', 'convoca-courses' ) . '</label>';
+		$html .= '<input id="convoca-acceso-email" type="email" name="email" required autocomplete="email" /></p>';
 		$html .= '<p><button type="submit" class="convoca-boton">' . esc_html__( 'Enviarme el acceso', 'convoca-courses' ) . '</button></p>';
 		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
 			$html .= \Convoca\Core\Anti_Bot::campos();
@@ -469,9 +469,13 @@ class Identidad_Acceso {
 		$html .= '<form class="convoca-acceso__form" method="post" action="' . $accion . '">';
 		$html .= '<input type="hidden" name="action" value="' . esc_attr( self::ACCION . '_codigo' ) . '" />';
 		$html .= wp_nonce_field( self::ACCION . '_codigo', '_convoca_nonce', true, false );
-		$html .= '<p><label>' . esc_html__( '¿Ya tienes un código?', 'convoca-courses' ) . '</label>';
-		$html .= '<input type="email" name="email" required autocomplete="email" />';
-		$html .= '<input type="text" name="codigo" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required /></p><p><button type="submit" class="convoca-boton">' . esc_html__( 'Entrar con el código', 'convoca-courses' ) . '</button></p>';
+		// Una etiqueta compartida por dos campos no nombra a ninguno: el correo y el código llevan la suya.
+		$html .= '<p class="convoca-acceso__titulo">' . esc_html__( '¿Ya tienes un código?', 'convoca-courses' ) . '</p>';
+		$html .= '<p><label for="convoca-acceso-email-2">' . esc_html__( 'Tu correo', 'convoca-courses' ) . '</label>';
+		$html .= '<input id="convoca-acceso-email-2" type="email" name="email" required autocomplete="email" /></p>';
+		$html .= '<p><label for="convoca-acceso-codigo">' . esc_html__( 'Código', 'convoca-courses' ) . '</label>';
+		$html .= '<input id="convoca-acceso-codigo" type="text" name="codigo" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code" /></p>';
+		$html .= '<p><button type="submit" class="convoca-boton">' . esc_html__( 'Entrar con el código', 'convoca-courses' ) . '</button></p>';
 		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
 			$html .= \Convoca\Core\Anti_Bot::campos();
 		}

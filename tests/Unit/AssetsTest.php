@@ -136,6 +136,41 @@ class AssetsTest extends TestCase {
 	}
 
 	/**
+	 * Todos los shortcodes del módulo cargan la hoja: una lista a mano dejó fuera el acceso del
+	 * alumnado y su página se servía con los campos sin formato.
+	 */
+	public function test_cada_shortcode_del_modulo_carga_el_css(): void {
+		$codigos = array(
+			'convoca_curso',
+			'convoca_curso_lecciones',
+			'convoca_curso_leccion',
+			'convoca_acceso',
+			'convoca_matricula',
+			'convoca_condiciones',
+			'convoca_encuesta_curso',
+		);
+
+		foreach ( $codigos as $codigo ) {
+			$GLOBALS['convoca_courses_estilos'] = array();
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- es la entrada de la plantilla, que en WordPress es un global.
+			$GLOBALS['post'] = new \WP_Post(
+				array(
+					'ID'           => 7,
+					'post_content' => '[' . $codigo . ']',
+				)
+			);
+
+			Assets::front();
+
+			$this->assertCount(
+				1,
+				$GLOBALS['convoca_courses_estilos'],
+				'la página con [' . $codigo . '] tiene que cargar courses.css'
+			);
+		}
+	}
+
+	/**
 	 * En el panel, sin pantalla conocida no se encola nada.
 	 */
 	public function test_en_el_panel_sin_pantalla_no_sale_nada(): void {
