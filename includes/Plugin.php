@@ -49,6 +49,8 @@ final class Plugin {
 		Installer::maybe_upgrade();
 		Installer::maybe_upgrade_capabilities();
 
+		// Las páginas del área de alumnado, una vez por versión y con WordPress ya cargado.
+		add_action( 'init', array( Installer::class, 'asegurar_paginas' ), 5 );
 		add_action( 'init', array( $this, 'register_types' ) );
 		// Las capacidades por entrada del módulo necesitan su traducción (ver CPT_Base).
 		add_filter( 'map_meta_cap', array( CPT_Base::class, 'bridge_meta_caps' ), 10, 2 );

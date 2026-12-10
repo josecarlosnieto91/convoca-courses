@@ -1,3 +1,13 @@
+## [0.26.17] — 2026-12-11
+
+### Corregido
+
+- **Las páginas del área de alumnado se crean también al actualizar** (courses#102). `asegurar_pagina()`
+  solo se llamaba desde `activate()`, así que un sitio ya instalado que se actualizaba por el camino
+  normal se quedaba sin `/mis-cursos/` y el enlace del estado con sesión volvía al archivo. Ahora se
+  aseguran una vez por versión en `init` —no en el arranque: `wp_insert_post()` necesita WordPress
+  cargado— con su propia opción.
+
 ## [0.26.16] — 2026-12-11
 
 ### Corregido

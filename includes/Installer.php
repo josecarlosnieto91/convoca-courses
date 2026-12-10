@@ -37,6 +37,11 @@ class Installer {
 	public const CAPS_OPTION = 'convoca_courses_caps_version';
 
 	/**
+	 * Versión en la que se aseguraron las páginas del área de alumnado.
+	 */
+	public const PAGINAS_OPTION = 'convoca_courses_paginas_version';
+
+	/**
 	 * Nombre de la tabla de progreso (sin prefijo).
 	 */
 	public const PROGRESS_TABLE = 'convoca_course_progress';
@@ -485,6 +490,29 @@ class Installer {
 		}
 
 		update_option( self::SEQ_MIGRATED_OPTION, '1', false );
+	}
+
+	/**
+	 * Crea, si faltan, las páginas del área de alumnado.
+	 *
+	 * Va en `init` y no en el arranque: `wp_insert_post()` necesita WordPress cargado y en
+	 * `plugins_loaded` todavía no lo está (en el arnés de integración reventaba el bootstrap). Se
+	 * ejecuta una vez por versión: una ACTUALIZACIÓN no pasa por `activate()`, y sin esto un sitio ya
+	 * instalado se quedaba sin `/mis-cursos/` y el enlace del estado volvía al archivo (courses#102).
+	 *
+	 * @return void
+	 */
+	public static function asegurar_paginas(): void {
+		$hecho = (string) get_option( self::PAGINAS_OPTION, '' );
+
+		if ( CONVOCA_COURSES_VERSION === $hecho ) {
+			return;
+		}
+
+		Identidad_Acceso::asegurar_pagina();
+		Mis_Cursos::asegurar_pagina();
+
+		update_option( self::PAGINAS_OPTION, CONVOCA_COURSES_VERSION, false );
 	}
 
 	/**

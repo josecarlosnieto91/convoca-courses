@@ -621,3 +621,50 @@ if ( ! function_exists( 'wp_upload_dir' ) ) {
 		);
 	}
 }
+
+if ( ! function_exists( 'get_role' ) ) {
+	/**
+	 * Rol de WordPress (doble): apunta las capacidades que se le conceden.
+	 *
+	 * Sin esto, `Installer::add_capabilities()` no se puede ejecutar en el arnés y la creación de las
+	 * páginas al actualizar (courses#102) quedaba fuera de cobertura.
+	 *
+	 * @param string $nombre Nombre del rol.
+	 * @return object|null
+	 */
+	function get_role( $nombre ) {
+		$nombre = (string) $nombre;
+		if ( ! in_array( $nombre, array( 'administrator', 'editor', 'author', 'contributor', 'subscriber' ), true ) ) {
+			return null;
+		}
+
+		return new class( $nombre ) {
+			/**
+			 * Nombre del rol.
+			 *
+			 * @var string
+			 */
+			public string $name;
+
+			/**
+			 * Constructor.
+			 *
+			 * @param string $n Nombre.
+			 */
+			public function __construct( string $n ) {
+				$this->name = $n;
+			}
+
+			/**
+			 * Concede una capacidad.
+			 *
+			 * @param string $capacidad Capacidad.
+			 * @return bool
+			 */
+			public function add_cap( $capacidad ) {
+				$GLOBALS['convoca_test_caps'][ $this->name ][ (string) $capacidad ] = true;
+				return true;
+			}
+		};
+	}
+}

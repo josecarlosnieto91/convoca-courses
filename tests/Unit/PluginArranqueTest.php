@@ -93,6 +93,10 @@ class PluginArranqueTest extends TestCase {
 		}
 
 		$this->assert_enganchado( 'init', array( Plugin::instance(), 'register_types' ), 'el registro de tipos va en init' );
+
+		// Las páginas del área de alumnado se aseguran en `init`, no en el arranque: `wp_insert_post()`
+		// necesita WordPress cargado (courses#102).
+		$this->assert_enganchado( 'init', array( Installer::class, 'asegurar_paginas' ), 'las páginas del área se aseguran en init' );
 		$this->assertArrayHasKey( 'map_meta_cap', $GLOBALS['convoca_courses_filtros'], 'las capacidades por entrada necesitan su puente' );
 		$this->assertArrayHasKey( 'query_vars', $GLOBALS['convoca_courses_filtros'], 'la verificación del certificado lee su variable' );
 	}
