@@ -4,7 +4,12 @@
  * Paleta de la marca Convoca con variables para que un tema pueda sobrescribirla sin editar el plugin.
  */
 
-.convoca-courses {
+/*
+ * Paleta en `:root`, no en `.convoca-courses`: estos tokens los usan también los formularios que viven
+ * fuera de ese contenedor (acceso del alumnado, matrícula). Declarados dentro, `var(--cc-border)` se
+ * resolvía vacío en ellos y los campos salían transparentes y sin borde.
+ */
+:root {
 	--cc-accent: #ff8700;
 	--cc-accent-dark: #e67600;
 	--cc-ink: #1a1d24;
@@ -20,7 +25,9 @@
 	--cc-badge-mute-bg: rgba(148, 163, 184, 0.18);
 	--cc-badge-mute-ink: #475569;
 	--cc-radius: 12px;
+}
 
+.convoca-courses {
 	box-sizing: border-box;
 	color: var(--cc-ink);
 	font-size: 1rem;
@@ -33,8 +40,8 @@
  * está en oscuro, cambia los valores. Sin esto el mismo bloque mezclaba tarjetas blancas con textos
  * pensados para blanco sobre un fondo oscuro (medido en la demo: 1,13:1 de contraste en las etiquetas).
  */
-.dark-mode .convoca-courses,
-body.dark .convoca-courses,
+.dark-mode,
+body.dark,
 .convoca-courses--dark {
 	--cc-surface: #14161b;
 	--cc-surface-alt: #1b1e26;

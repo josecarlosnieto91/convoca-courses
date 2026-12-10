@@ -1,3 +1,12 @@
+## [0.26.13] — 2026-12-10
+
+### Corregido
+
+- **La paleta de tokens vive en `:root`, no dentro de `.convoca-courses`.** Los formularios que se pintan
+  fuera de ese contenedor —el acceso del alumnado, la matrícula— resolvían `var(--cc-border)` y
+  `var(--cc-surface)` a vacío: los campos quedaban transparentes y sin borde, con el hueco de su altura pero
+  invisibles. Comprobado en la página de acceso: rótulos y botones con estilo, campos en blanco sobre blanco.
+
 ## [0.26.12] — 2026-12-10
 
 ### Corregido
