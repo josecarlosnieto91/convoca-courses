@@ -100,7 +100,7 @@ class Cohorts {
 						return (string) max( 0, (int) $value );
 					},
 					'auth_callback'     => static function () {
-						return current_user_can( 'edit_posts' );
+						return current_user_can( 'convoca_manage_courses' );
 					},
 				)
 			);

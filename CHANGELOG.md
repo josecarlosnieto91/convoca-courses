@@ -1,3 +1,10 @@
+## [0.26.11] — 2026-12-12
+
+### Cambiado
+
+- **Capacidades propias por modulo: el monitor deja de necesitar las del blog**
+- core#148: actividad, centro_turno y los CPT de cursos ya no usan capability_type post; el rol monitor_actividad pierde las ocho primitivas *_posts y las pantallas del modulo pasan a su capacidad real.
+
 ## [0.26.17] — 2026-12-11
 
 ### Corregido

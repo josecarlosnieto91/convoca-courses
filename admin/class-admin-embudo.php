@@ -22,7 +22,7 @@ class Admin_Embudo {
 	/**
 	 * Capacidad que hace falta para verlo.
 	 */
-	public const CAP = 'edit_posts';
+	public const CAP = 'convoca_manage_courses';
 
 	/**
 	 * Engancha la pantalla.

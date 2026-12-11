@@ -44,7 +44,7 @@ abstract class CPT_Base {
 					'show_in_rest'      => false,
 					'sanitize_callback' => $definition['sanitize'],
 					'auth_callback'     => static function () {
-						return current_user_can( 'edit_posts' );
+						return current_user_can( 'convoca_manage_courses' );
 					},
 				)
 			);
