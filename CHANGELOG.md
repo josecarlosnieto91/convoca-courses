@@ -1,3 +1,10 @@
+## [0.26.18] — 2026-12-12
+
+### Cambiado
+
+- **El embudo y los meta de curso piden la capacidad del modulo**
+- core#148: comprobaban edit_posts, primitiva del blog que el monitor ya no tiene. Corrige de paso el numero, que habia quedado por detras del ultimo tag.
+
 ## [0.26.12] — 2026-12-12
 
 ### Cambiado
