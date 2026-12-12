@@ -56,6 +56,9 @@ if ( ! $convoca_courses_keep ) {
 		'convoca_identidades',
 		'convoca_consent_pruebas',
 		'convoca_certificados',
+		// `convoca_course_access_log` NO va aquí a propósito (#89): es la prueba de accesos que el
+		// producto promete conservar. Si algún día se decide borrarla, se cambia la decisión y su
+		// prueba (CierresDeAuditoriaTest::test_el_registro_de_accesos_se_conserva), no la lista.
 	);
 
 	foreach ( $convoca_courses_tables as $convoca_courses_table ) {
@@ -69,6 +72,15 @@ if ( ! $convoca_courses_keep ) {
 	delete_option( 'convoca_courses_keep_data' );
 	delete_option( 'convoca_courses_access_log_retention' );
 	delete_option( 'convoca_courses_access_log_anchor' );
+	// Se quedaban detrás (medido en un WordPress limpio el 12/12/2026): páginas y versiones de
+	// reescritura que guarda el módulo de cohortes y accesos.
+	delete_option( 'convoca_courses_acceso_page' );
+	delete_option( 'convoca_courses_caps_version' );
+	delete_option( 'convoca_courses_material_rewrite' );
+	delete_option( 'convoca_courses_pagina_mis_cursos' );
+	delete_option( 'convoca_courses_paginas_version' );
+	delete_option( 'convoca_courses_rewrite_version' );
+	wp_clear_scheduled_hook( 'convoca_courses_purgar_pruebas' );
 
 	// Semillas de sesión de identidad: una opción por sesión abierta. Sin esto quedaban en la base
 	// identificando a personas por su correo (courses#89).

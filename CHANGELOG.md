@@ -1,3 +1,17 @@
+## [0.26.19] — 2026-12-12
+
+### Cambiado
+
+- **Desinstalacion completa: paginas, versiones y cron**
+- Se quedaban seis opciones de paginas y versiones de reescritura y el cron de purga de pruebas. La tabla de accesos se conserva a proposito (#89).
+
+## [0.26.19] — 2026-12-12
+
+### Cambiado
+
+- **Desinstalacion completa: accesos, paginas y cron**
+- Se quedaban seis opciones, la tabla de accesos y el cron de purga de pruebas.
+
 ## [0.26.18] — 2026-12-12
 
 ### Cambiado
