@@ -1,3 +1,13 @@
+## [0.26.20] — 2026-12-17
+
+### Corregido
+
+- **Abrir el permalink de una lección devolvía la portada** (courses#103). `get_permalink()` de una
+  `convoca_leccion` devolvía `/convoca_leccion/<slug>/`, una URL que el CPT (no público, no
+  consultable) no sirve: WordPress caía en la portada. Ahora `post_type_link` devuelve la URL del
+  curso de la lección (o la página que la publica) y cualquier petición a `/convoca_leccion/...`
+  responde 404 en vez de la home. La URL propia `/cursos/<curso>/leccion/<slug>/` sigue igual.
+
 ## [0.26.19] — 2026-12-12
 
 ### Cambiado

@@ -47,6 +47,9 @@ class Lesson_Links {
 		add_action( 'init', array( __CLASS__, 'register_rewrite' ) );
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_serve' ) );
+		// Una lección no tiene URL pública propia por su CPT: su enlace es el curso (courses#103).
+		add_filter( 'post_type_link', array( __CLASS__, 'lesson_permalink' ), 10, 2 );
+		add_action( 'template_redirect', array( __CLASS__, 'maybe_404_public_slug' ), 9 );
 		// Las reglas guardadas en la base de datos no se regeneran al actualizar ficheros: sin esto, la URL
 		// propia responde 404 hasta que alguien guarde los permalinks a mano.
 		add_action( 'init', array( __CLASS__, 'maybe_flush' ), 99 );
@@ -233,6 +236,62 @@ class Lesson_Links {
 		}
 
 		return self::$mapa_meta;
+	}
+
+	/**
+	 * Enlace de una lección: el de su curso, nunca `/convoca_leccion/<slug>/`.
+	 *
+	 * Esa URL la sirve la portada (el CPT no es público ni consultable), así que
+	 * `get_permalink()` no puede devolverla (courses#103).
+	 *
+	 * @param string        $permalink Enlace calculado por WordPress.
+	 * @param \WP_Post|null $post      Entrada.
+	 * @return string
+	 */
+	public static function lesson_permalink( string $permalink, $post ): string {
+		if ( ! $post instanceof \WP_Post || CPT_Leccion::TYPE !== $post->post_type ) {
+			return $permalink;
+		}
+
+		$curso = Hierarchy::course_of_lesson( (int) $post->ID );
+		if ( $curso > 0 ) {
+			return (string) get_permalink( $curso );
+		}
+
+		$pagina = self::pagina_de( (int) $post->ID );
+
+		return $pagina > 0 ? (string) get_permalink( $pagina ) . '#leccion-' . (int) $post->ID : home_url( '/' );
+	}
+
+	/**
+	 * Cualquier petición a `/convoca_leccion/...` es un 404, no la portada.
+	 *
+	 * @return void
+	 */
+	public static function maybe_404_public_slug(): void {
+		if ( is_admin() ) {
+			return;
+		}
+
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$path = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+		$base = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+
+		if ( '' !== $base && str_starts_with( $path, $base . '/' ) ) {
+			$path = substr( $path, strlen( $base ) + 1 );
+		}
+
+		$slug = CPT_Leccion::TYPE;
+
+		if ( $slug !== $path && ! str_starts_with( $path, $slug . '/' ) ) {
+			return;
+		}
+
+		global $wp_query;
+		if ( $wp_query instanceof \WP_Query ) {
+			$wp_query->set_404();
+		}
+		status_header( 404 );
 	}
 
 	/**

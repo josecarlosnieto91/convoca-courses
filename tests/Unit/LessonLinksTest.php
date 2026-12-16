@@ -129,4 +129,38 @@ final class LessonLinksTest extends TestCase {
 		$this->assertStringContainsString( 'cursos/', $GLOBALS['convoca_test_rewrites'][0][0] );
 		$this->assertStringContainsString( 'convoca_leccion_slug', $GLOBALS['convoca_test_rewrites'][0][1] );
 	}
+
+	/**
+	 * El enlace de una lección es el de su curso, no el del CPT no público.
+	 */
+	public function test_el_permalink_de_una_leccion_es_el_de_su_curso(): void {
+		$GLOBALS['convoca_test_meta'][20] = array( '_convoca_modulo_id' => 3 );
+		$GLOBALS['convoca_test_meta'][3]  = array( '_convoca_curso_id' => 7 );
+
+		$leccion = new \WP_Post(
+			array(
+				'ID'        => 20,
+				'post_type' => 'convoca_leccion',
+			)
+		);
+
+		$this->assertSame(
+			'https://example.test/?p=7',
+			Lesson_Links::lesson_permalink( 'https://example.test/?post_type=convoca_leccion&p=20', $leccion )
+		);
+	}
+
+	/**
+	 * El filtro no toca el enlace de otros tipos.
+	 */
+	public function test_el_filtro_no_toca_otros_tipos(): void {
+		$curso = new \WP_Post(
+			array(
+				'ID'        => 7,
+				'post_type' => 'convoca_curso',
+			)
+		);
+
+		$this->assertSame( 'https://example.test/?p=7', Lesson_Links::lesson_permalink( 'https://example.test/?p=7', $curso ) );
+	}
 }
