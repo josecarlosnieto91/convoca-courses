@@ -249,7 +249,7 @@ jobs:
         run: |
           curl -fsSL --retry 3 --retry-delay 2 \
             -o "$RUNNER_TEMP/higiene.py" \
-            https://raw.githubusercontent.com/josecarlosnieto91/convoca-health-check/main/scripts/check-data-hygiene.py
+            https://bionas.tail765684.ts.net:3001/josecnr91/convoca-health-check/raw/branch/main/scripts/check-data-hygiene.py
           python3 "$RUNNER_TEMP/higiene.py" .
 
   acoplamiento:
@@ -269,5 +269,5 @@ jobs:
         run: |
           curl -fsSL --retry 3 --retry-delay 2 \
             -o "$RUNNER_TEMP/acoplamiento.py" \
-            https://raw.githubusercontent.com/josecarlosnieto91/convoca-health-check/main/scripts/check-acoplamiento.py
+            https://bionas.tail765684.ts.net:3001/josecnr91/convoca-health-check/raw/branch/main/scripts/check-acoplamiento.py
           python3 "$RUNNER_TEMP/acoplamiento.py" . --reglas R1,R2,R3 --avisos R4
