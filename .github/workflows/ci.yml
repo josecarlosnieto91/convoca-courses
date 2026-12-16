@@ -99,11 +99,7 @@ jobs:
           dependency-versions: highest
       - name: Pruebas unitarias
         run: vendor/bin/phpunit -c phpunit.xml.dist --log-junit build/junit-${{ matrix.php }}.xml
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: phpunit-report-${{ matrix.php }}
-          path: build/
+        # (sin upload-artifact: en Forgejo v4 no está soportado y el informe no es bloqueante)
 
   integration:
     name: Integración (compra de curso · mock del gateway)
