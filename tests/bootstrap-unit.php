@@ -268,7 +268,20 @@ if ( ! function_exists( 'get_posts' ) ) {
 			}
 
 			$matches = true;
-			if ( isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ) {
+
+			$posts = isset( $GLOBALS['convoca_test_posts'] ) ? $GLOBALS['convoca_test_posts'] : array();
+			if ( isset( $args['name'] ) && isset( $posts[ $post_id ]->post_name ) && (string) $args['name'] !== (string) $posts[ $post_id ]->post_name ) {
+				$matches = false;
+			}
+
+			if ( $matches && isset( $args['post_status'] ) && isset( $posts[ $post_id ]->post_status ) ) {
+				$estados = (array) $args['post_status'];
+				if ( ! in_array( (string) $posts[ $post_id ]->post_status, array_map( 'strval', $estados ), true ) ) {
+					$matches = false;
+				}
+			}
+
+			if ( $matches && isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ) {
 				foreach ( $args['meta_query'] as $condition ) {
 					if ( ! is_array( $condition ) || ! isset( $condition['key'] ) ) {
 						continue;

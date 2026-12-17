@@ -253,18 +253,24 @@ class Lesson_Links {
 			return $permalink;
 		}
 
+		$url = self::url( (int) $post->ID );
+		if ( '' !== $url ) {
+			return $url;
+		}
+
 		$curso = Hierarchy::course_of_lesson( (int) $post->ID );
 		if ( $curso > 0 ) {
 			return (string) get_permalink( $curso );
 		}
 
-		$pagina = self::pagina_de( (int) $post->ID );
-
-		return $pagina > 0 ? (string) get_permalink( $pagina ) . '#leccion-' . (int) $post->ID : home_url( '/' );
+		return home_url( '/' );
 	}
 
 	/**
 	 * Cualquier petición a `/convoca_leccion/...` es un 404, no la portada.
+	 *
+	 * Si el slug es de una lección publicada se redirige (301) a su URL buena; así un enlace viejo
+	 * con la forma del CPT no muere en un 404 (courses#103).
 	 *
 	 * @return void
 	 */
@@ -273,18 +279,17 @@ class Lesson_Links {
 			return;
 		}
 
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-		$path = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
-		$base = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		$slug = self::slug_pedido( CPT_Leccion::TYPE );
 
-		if ( '' !== $base && str_starts_with( $path, $base . '/' ) ) {
-			$path = substr( $path, strlen( $base ) + 1 );
+		if ( null === $slug ) {
+			return;
 		}
 
-		$slug = CPT_Leccion::TYPE;
+		$destino = '' !== $slug ? self::url( self::leccion_por_slug( $slug ) ) : '';
 
-		if ( $slug !== $path && ! str_starts_with( $path, $slug . '/' ) ) {
-			return;
+		if ( '' !== $destino ) {
+			wp_safe_redirect( $destino, 301 );
+			exit;
 		}
 
 		global $wp_query;
@@ -292,6 +297,52 @@ class Lesson_Links {
 			$wp_query->set_404();
 		}
 		status_header( 404 );
+	}
+
+	/**
+	 * Slug de lección que lleva la petición en `/convoca_leccion/<slug>/…`.
+	 *
+	 * @param string $base Base del CPT.
+	 * @return string|null Null si la petición no es de ese CPT; cadena vacía si no trae slug.
+	 */
+	private static function slug_pedido( string $base ): ?string {
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$path = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+		$raiz = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+
+		if ( '' !== $raiz && str_starts_with( $path, $raiz . '/' ) ) {
+			$path = substr( $path, strlen( $raiz ) + 1 );
+		}
+
+		if ( $base === $path ) {
+			return '';
+		}
+
+		if ( ! str_starts_with( $path, $base . '/' ) ) {
+			return null;
+		}
+
+		return (string) explode( '/', trim( substr( $path, strlen( $base ) + 1 ), '/' ) )[0];
+	}
+
+	/**
+	 * Id de la lección publicada con ese slug, o 0.
+	 *
+	 * @param string $slug Slug de la lección.
+	 * @return int
+	 */
+	private static function leccion_por_slug( string $slug ): int {
+		$lecciones = get_posts(
+			array(
+				'post_type'      => CPT_Leccion::TYPE,
+				'post_status'    => 'publish',
+				'name'           => $slug,
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+
+		return isset( $lecciones[0] ) ? (int) $lecciones[0] : 0;
 	}
 
 	/**
@@ -306,17 +357,7 @@ class Lesson_Links {
 			return;
 		}
 
-		$lecciones = get_posts(
-			array(
-				'post_type'      => CPT_Leccion::TYPE,
-				'post_status'    => 'publish',
-				'name'           => $slug,
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
-			)
-		);
-
-		$lesson_id = isset( $lecciones[0] ) ? (int) $lecciones[0] : 0;
+		$lesson_id = self::leccion_por_slug( $slug );
 		if ( $lesson_id <= 0 ) {
 			global $wp_query;
 			$wp_query->set_404();

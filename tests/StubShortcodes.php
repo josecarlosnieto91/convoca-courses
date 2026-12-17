@@ -284,7 +284,11 @@ if ( ! function_exists( 'home_url' ) ) {
 	 * @return string
 	 */
 	function home_url( $ruta = '' ) {
-		return 'https://example.test' . $ruta;
+		$ruta = (string) $ruta;
+		// WordPress une la ruta con barra: un doble que concatena a pelo deja «example.testcursos/…».
+		$union = ( '' === $ruta || str_starts_with( $ruta, '/' ) || str_starts_with( $ruta, '?' ) || str_starts_with( $ruta, '#' ) ) ? '' : '/';
+
+		return 'https://example.test' . $union . $ruta;
 	}
 }
 

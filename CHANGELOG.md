@@ -1,3 +1,14 @@
+## [0.26.21] — 2026-12-17
+
+### Corregido
+
+- **Enlaces a lecciones: la URL canónica y la redirección de la vieja** (courses#103). El permalink de
+  una lección devuelve su URL propia (`/cursos/<curso>/leccion/<slug>/`) cuando existe; sin permalinks
+  bonitos cae a la página que la publica con `#leccion-<id>` y solo como último recurso al curso. Una
+  petición a `/convoca_leccion/<slug>/` de una lección publicada redirige 301 a esa URL; si el slug no
+  es de ninguna lección publicada responde 404, nunca la portada.
+- Arnés: `get_posts` atiende `name` y `post_status` y `home_url` une la ruta con barra como WordPress.
+
 ## [0.26.20] — 2026-12-17
 
 ### Corregido
