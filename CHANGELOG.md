@@ -1,3 +1,12 @@
+## [0.26.22] — 2026-12-17
+
+### Corregido
+
+- **Un slug inexistente en `/convoca_leccion/<slug>/` ya no acaba en la portada** (courses#103). En la
+  demo, WordPress (con WPML delante) resolvía la petición como la página de inicio y su canonical
+  respondía 301 a `/`. Al marcar el 404 se corta ese canonical (`redirect_canonical` → false): la URL
+  desconocida responde 404; la de una lección publicada sigue redirigiendo 301 a su URL canónica.
+
 ## [0.26.21] — 2026-12-17
 
 ### Corregido

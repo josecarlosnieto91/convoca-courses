@@ -29,6 +29,7 @@ final class LessonLinksTest extends TestCase {
 		$GLOBALS['convoca_test_campos']      = array();
 		$GLOBALS['convoca_test_post_status'] = array();
 		$GLOBALS['convoca_courses_opciones'] = array();
+		$GLOBALS['convoca_courses_filtros']  = array();
 
 		$prop = new ReflectionProperty( Lesson_Links::class, 'mapa_meta' );
 		$prop->setValue( null, null );
@@ -255,6 +256,8 @@ final class LessonLinksTest extends TestCase {
 
 		unset( $_SERVER['REQUEST_URI'] );
 		$this->assertSame( 404, (int) $GLOBALS['convoca_test_status'] );
+		// WordPress no debe reconducir la URL a la portada cuando ya se ha decidido 404.
+		$this->assertSame( '__return_false', $GLOBALS['convoca_courses_filtros']['redirect_canonical']['callback'] ?? null );
 	}
 
 	/**

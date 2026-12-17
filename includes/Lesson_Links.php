@@ -297,6 +297,9 @@ class Lesson_Links {
 			$wp_query->set_404();
 		}
 		status_header( 404 );
+		// Ya hemos decidido 404: no se deja que el canonical de WordPress (con WPML delante en la
+		// demo convierte la URL en la página de inicio) construya un 301 a la portada (courses#103).
+		add_filter( 'redirect_canonical', '__return_false' );
 	}
 
 	/**
