@@ -252,7 +252,7 @@ class Identidad_Acceso {
 			sprintf(
 				/* translators: 1: enlace, 2: código. */
 				'%1$s' . "\n\n" . '%2$s' . "\n\n" . '%3$s %4$s' . "\n\n" . '%5$s' . "\n" . '%6$s',
-				__( 'Entra con este enlace (caduca en 24 horas):', 'convoca-courses' ),
+				__( 'Entra con este enlace (caduca en 15 minutos):', 'convoca-courses' ),
 				add_query_arg(
 					array(
 						self::PARAM_TOKEN => $par['token'],

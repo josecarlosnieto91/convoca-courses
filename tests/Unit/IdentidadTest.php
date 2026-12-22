@@ -336,4 +336,50 @@ final class IdentidadTest extends TestCase {
 		$this->assertNotSame( Identidad::firma_cookie( 1, $expira ), Identidad::firma_cookie( 2, $expira ) );
 		$this->assertNotSame( Identidad::firma_cookie( 1, $expira ), Identidad::firma_cookie( 1, $expira + 1 ) );
 	}
+
+	/**
+	 * Un código caducado no abre la sesión aunque el hash coincida.
+	 */
+	public function test_un_codigo_caducado_no_vale(): void {
+		$tabla = 'wp_' . \Convoca\Courses\Installer::IDENTIDADES_TABLE;
+		unset( $GLOBALS['wpdb']->filas[ $tabla ] );
+		$id  = Identidad::alta( 'caducado@ejemplo.test' );
+		$par = Identidad::emitir( $id );
+
+		$GLOBALS['wpdb']->filas[ $tabla ][ $id ]['codigo_expira'] = '2000-01-01 00:00:00';
+
+		$this->assertFalse( Identidad::codigo_valido( $id, $par['codigo'] ) );
+	}
+
+	/**
+	 * Un código sin fecha de caducidad (vacía o 0000) no vale.
+	 */
+	public function test_un_codigo_sin_fecha_no_vale(): void {
+		$tabla = 'wp_' . \Convoca\Courses\Installer::IDENTIDADES_TABLE;
+		unset( $GLOBALS['wpdb']->filas[ $tabla ] );
+		$id  = Identidad::alta( 'sinfecha@ejemplo.test' );
+		$par = Identidad::emitir( $id );
+
+		$GLOBALS['wpdb']->filas[ $tabla ][ $id ]['codigo_expira'] = '0000-00-00 00:00:00';
+		$this->assertFalse( Identidad::codigo_valido( $id, $par['codigo'] ) );
+
+		$GLOBALS['wpdb']->filas[ $tabla ][ $id ]['codigo_expira'] = '';
+		$this->assertFalse( Identidad::codigo_valido( $id, $par['codigo'] ) );
+	}
+
+	/**
+	 * El correo dice la caducidad real: 15 minutos, no 24 horas.
+	 */
+	public function test_el_correo_anuncia_quince_minutos(): void {
+		$tabla = 'wp_' . \Convoca\Courses\Installer::IDENTIDADES_TABLE;
+		unset( $GLOBALS['wpdb']->filas[ $tabla ] );
+		$id = Identidad::alta( 'correo@ejemplo.test' );
+		\Convoca\Core\Mailer::$enviados = array();
+
+		\Convoca\Courses\Identidad_Acceso::enviar( $id );
+
+		$cuerpo = (string) \Convoca\Core\Mailer::$enviados[0][2];
+		$this->assertStringContainsString( '15 minutos', $cuerpo );
+		$this->assertStringNotContainsString( '24 horas', $cuerpo );
+	}
 }

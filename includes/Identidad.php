@@ -269,6 +269,12 @@ class Identidad {
 			return false;
 		}
 
+		$expira = strtotime( (string) ( $fila['codigo_expira'] ?? '' ) . ' UTC' );
+
+		if ( false === $expira || $expira < time() ) {
+			return false;
+		}
+
 		if ( hash_equals( (string) $fila['codigo_hash'], hash( 'sha256', trim( $codigo ) ) ) ) {
 			// Acierto: se borra el contador de fallos.
 			set_transient( self::clave_fallos( $id ), 0, HOUR_IN_SECONDS );
