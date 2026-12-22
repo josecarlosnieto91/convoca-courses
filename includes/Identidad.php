@@ -269,7 +269,13 @@ class Identidad {
 			return false;
 		}
 
-		$expira = strtotime( (string) ( $fila['codigo_expira'] ?? '' ) . ' UTC' );
+		$caducidad = trim( (string) ( $fila['codigo_expira'] ?? '' ) );
+
+		if ( '' === $caducidad || '0000-00-00 00:00:00' === $caducidad ) {
+			return false;
+		}
+
+		$expira = strtotime( $caducidad . ' UTC' );
 
 		if ( false === $expira || $expira < time() ) {
 			return false;
