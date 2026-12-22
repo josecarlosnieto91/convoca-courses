@@ -17,11 +17,38 @@ use PHPUnit\Framework\TestCase;
 final class DompdfDependenciaTest extends TestCase {
 
 	/**
+	 * Estado previo de los dobles, para no contaminar otras pruebas.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private array $previo = array();
+
+	/**
 	 * Arnés limpio.
 	 */
 	protected function setUp(): void {
+		$this->previo                        = array(
+			'caps'     => $GLOBALS['convoca_test_caps'] ?? null,
+			'acciones' => $GLOBALS['convoca_courses_acciones'] ?? null,
+		);
 		$GLOBALS['convoca_test_caps']        = array( 'convoca_manage_courses' => true );
 		$GLOBALS['convoca_courses_acciones'] = array();
+	}
+
+	/**
+	 * Restaura el estado previo.
+	 */
+	protected function tearDown(): void {
+		if ( null === $this->previo['caps'] ) {
+			unset( $GLOBALS['convoca_test_caps'] );
+		} else {
+			$GLOBALS['convoca_test_caps'] = $this->previo['caps'];
+		}
+		if ( null === $this->previo['acciones'] ) {
+			unset( $GLOBALS['convoca_courses_acciones'] );
+		} else {
+			$GLOBALS['convoca_courses_acciones'] = $this->previo['acciones'];
+		}
 	}
 
 	/**
