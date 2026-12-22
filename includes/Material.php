@@ -3,8 +3,10 @@
  * Material de las lecciones: servido solo a quien tiene acceso.
  *
  * Los adjuntos no se enlazan por la URL de `uploads/`: se sirven por un endpoint que comprueba la matrícula
- * en cada petición. Para que la URL directa tampoco valga, el fichero se mueve a una carpeta que nginx
- * bloquea (`uploads/convoca-privado/`).
+ * en cada petición. Para que la URL directa tampoco valga, el fichero se mueve a una carpeta privada
+ * (`uploads/convoca-privado/`) que se protege con `.htaccess` (Apache) y con la regla que trae
+ * `servidor/nginx-convoca-courses.conf` (nginx). La protección no depende de una sola capa: el endpoint
+ * comprueba el permiso aunque el servidor web esté mal configurado.
  *
  * @package Convoca\Courses
  */
@@ -375,6 +377,55 @@ class Material {
 	}
 
 	/**
+	 * Carpeta privada dentro de uploads, creando subcarpeta y protección si hace falta.
+	 *
+	 * @param string $subcarpeta Subcarpeta relativa (por ejemplo `informes`).
+	 * @return string Ruta absoluta; vacía si no se puede crear.
+	 */
+	public static function directorio_privado( string $subcarpeta = '' ): string {
+		$subidas = wp_get_upload_dir();
+		$basedir = (string) $subidas['basedir'];
+
+		if ( '' === $basedir ) {
+			return '';
+		}
+
+		$base = trailingslashit( $basedir ) . self::CARPETA;
+		$dir  = '' !== $subcarpeta ? trailingslashit( $base ) . trim( $subcarpeta, '/\\' ) : $base;
+
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return '';
+		}
+
+		self::proteger_carpeta( $base );
+
+		return $dir;
+	}
+
+	/**
+	 * Deja `.htaccess` en la carpeta privada para denegar el acceso directo en Apache.
+	 *
+	 * Es defensa en profundidad: nginx no lee `.htaccess`, así que el paquete incluye además la regla
+	 * de `servidor/nginx-convoca-courses.conf` y los endpoints comprueban el permiso igualmente.
+	 *
+	 * @param string $base Carpeta privada.
+	 * @return void
+	 */
+	private static function proteger_carpeta( string $base ): void {
+		$htaccess = trailingslashit( $base ) . '.htaccess';
+
+		if ( file_exists( $htaccess ) ) {
+			return;
+		}
+
+		$reglas = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
+			. "<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n";
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- fichero de protección local.
+		file_put_contents( $htaccess, $reglas );
+	}
+
+	/**
 	 * Mueve un adjunto a la carpeta privada, de forma idempotente.
 	 *
 	 * @param int $attachment_id Adjunto.
@@ -387,16 +438,15 @@ class Material {
 			return false;
 		}
 
-		$subidas = wp_get_upload_dir();
-		$destino = trailingslashit( $subidas['basedir'] ) . self::CARPETA;
-		$nombre  = basename( $ruta );
+		$destino = self::directorio_privado();
+		if ( '' === $destino ) {
+			return false;
+		}
+
+		$nombre = basename( $ruta );
 
 		if ( dirname( $ruta ) === $destino ) {
 			return true;
-		}
-
-		if ( ! wp_mkdir_p( $destino ) ) {
-			return false;
 		}
 
 		$nuevo = trailingslashit( $destino ) . $nombre;

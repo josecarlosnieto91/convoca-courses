@@ -223,9 +223,31 @@ class Reports {
 		}
 
 		header( 'Content-Type: application/pdf' );
-		header( 'Content-Disposition: attachment; filename="' . basename( $pdf ) . '"' );
-		readfile( $pdf ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- fichero local de uploads.
+		header( 'Content-Disposition: attachment; filename="informe-alumno.pdf"' );
+		readfile( $pdf ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- fichero local de la carpeta privada.
 		exit;
+	}
+
+	/**
+	 * Ruta del PDF de un alumno en la carpeta privada.
+	 *
+	 * El nombre se deriva con HMAC de los identificadores: no es enumerable ni se adivina desde
+	 * fuera. Aun así el fichero vive en `convoca-privado`, protegido por servidor, y solo se sirve
+	 * por `handle_pdf()` con nonce y permiso.
+	 *
+	 * @param array<string, mixed> $datos Datos.
+	 * @return string Ruta o cadena vacía.
+	 */
+	public static function ruta_pdf( array $datos ): string {
+		$dir = Material::directorio_privado( 'informes' );
+		if ( '' === $dir ) {
+			return '';
+		}
+
+		$clave  = (int) ( $datos['course_id'] ?? 0 ) . '|' . (int) ( $datos['user_id'] ?? 0 ) . '|' . (int) ( $datos['identidad_id'] ?? 0 );
+		$nombre = 'informe-' . substr( hash_hmac( 'sha256', $clave, wp_salt( 'auth' ) ), 0, 32 ) . '.pdf';
+
+		return trailingslashit( $dir ) . $nombre;
 	}
 
 	/**
@@ -239,19 +261,21 @@ class Reports {
 			return '';
 		}
 
-		$subida = wp_upload_dir();
-		if ( ! empty( $subida['error'] ) ) {
+		$path = self::ruta_pdf( $datos );
+		if ( '' === $path ) {
 			return '';
 		}
 
-		$dir = trailingslashit( $subida['basedir'] ) . 'convoca-courses/informes';
-		if ( ! wp_mkdir_p( $dir ) ) {
-			return '';
+		// Restos de versiones anteriores: estaban en uploads público con el nombre enumerable.
+		$subida = wp_get_upload_dir();
+		$legado = trailingslashit( (string) $subida['basedir'] ) . 'convoca-courses/informes/informe-'
+			. (int) ( $datos['course_id'] ?? 0 ) . '-' . (int) ( $datos['user_id'] ?? 0 ) . '-' . (int) ( $datos['identidad_id'] ?? 0 ) . '.pdf';
+		if ( is_file( $legado ) ) {
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink -- limpiar fichero público heredado.
+			@unlink( $legado );
 		}
 
-		$nombre = 'informe-' . (int) $datos['course_id'] . '-' . (int) $datos['user_id'] . '-' . (int) $datos['identidad_id'] . '.pdf';
-		$path   = trailingslashit( $dir ) . $nombre;
-		$html   = Certificate::render_template( 'informe-alumno.php', $datos, false );
+		$html = Certificate::render_template( 'informe-alumno.php', $datos, false );
 
 		try {
 			$dompdf = new \Dompdf\Dompdf(

@@ -42,6 +42,38 @@ final class ReportsTest extends TestCase {
 	}
 
 	/**
+	 * El informe se guarda en la carpeta privada y con un nombre que no se enumera con los ids.
+	 */
+	public function test_el_pdf_se_guarda_en_privado_con_nombre_no_enumerable(): void {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- la prueba necesita un directorio de verdad.
+		$base = sys_get_temp_dir() . '/convoca-rep-priv-' . random_int( 1000, 9999 );
+		mkdir( $base, 0777, true );
+		$GLOBALS['convoca_test_uploads'] = array(
+			'basedir' => $base,
+			'baseurl' => 'http://ejemplo.test/uploads',
+		);
+
+		$ruta = Reports::ruta_pdf(
+			array(
+				'course_id'    => 5,
+				'user_id'      => 1,
+				'identidad_id' => 0,
+			)
+		);
+
+		$this->assertStringContainsString( '/convoca-privado/informes/', $ruta );
+		$this->assertStringNotContainsString( '/uploads/convoca-courses/informes', $ruta );
+		$this->assertStringNotContainsString( 'informe-5-1-0', basename( $ruta ) );
+
+		$privado = $base . '/convoca-privado';
+		unlink( $privado . '/.htaccess' );
+		rmdir( $privado . '/informes' );
+		rmdir( $privado );
+		rmdir( $base );
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+	}
+
+	/**
 	 * CSV con una fila completa.
 	 */
 	public function test_csv_con_una_fila(): void {
