@@ -567,6 +567,18 @@ class Certificate {
 	}
 
 	/**
+	 * ¿Está disponible Dompdf para generar PDF?
+	 *
+	 * La librería la aporta Convoca Core (su `vendor/` la incluye). Si Core no la carga, los
+	 * certificados e informes no pueden generarse: el panel avisa en vez de fallar en silencio.
+	 *
+	 * @return bool
+	 */
+	public static function dompdf_disponible(): bool {
+		return class_exists( '\Dompdf\Dompdf' );
+	}
+
+	/**
 	 * Ruta del PDF de un certificado en la carpeta privada.
 	 *
 	 * @param string $code Código del certificado.
@@ -619,7 +631,7 @@ class Certificate {
 			return $path;
 		}
 
-		if ( ! class_exists( '\Dompdf\Dompdf' ) ) {
+		if ( ! class_exists( '\Dompdf\Dompdf' ) || ! self::dompdf_disponible() ) {
 			return '';
 		}
 

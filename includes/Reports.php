@@ -257,7 +257,7 @@ class Reports {
 	 * @return string Ruta o cadena vacía.
 	 */
 	public static function pdf( array $datos ): string {
-		if ( ! class_exists( '\Dompdf\Dompdf' ) ) {
+		if ( ! class_exists( '\Dompdf\Dompdf' ) || ! Certificate::dompdf_disponible() ) {
 			return '';
 		}
 

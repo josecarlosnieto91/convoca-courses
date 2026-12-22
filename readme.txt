@@ -49,7 +49,7 @@ cobrar la matrícula; sin él, el curso es gratuito o se cobra fuera y se marca 
 
 * WordPress 6.4 o superior.
 * PHP 8.2 o superior.
-* Convoca Core activo.
+* Convoca Core activo (aporta Dompdf, necesario para generar certificados e informes en PDF).
 
 == Installation ==
 
