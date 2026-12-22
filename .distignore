@@ -29,6 +29,10 @@ docs/
 .htaccess
 
 # Herramientas de desarrollo: no van al paquete que se instala.
+.commitlintrc.json
+cliff.toml
+.coverage-floor
+.hermes/
 .specify/
 .quality/
 .pre-commit-config.yaml
