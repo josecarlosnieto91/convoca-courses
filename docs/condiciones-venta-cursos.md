@@ -13,9 +13,10 @@
 
 ## 1. Qué se contrata
 
-La compra da acceso, durante **12 meses desde la matrícula**, al curso indicado en la ficha: sus lecciones,
-su material descargable y su examen, en la modalidad y con las condiciones que figuran en esa ficha. El acceso
-es personal y no se puede ceder a terceros.
+La compra da acceso al curso indicado en la ficha: sus lecciones, su material descargable y su examen, en
+la modalidad y con las condiciones que figuran en esa ficha. **Por defecto, el acceso dura 12 meses desde la
+matrícula**; la ficha del curso puede fijar otro plazo de días o dejarlo sin caducidad. El acceso es personal
+y no se puede ceder a terceros.
 
 ## 2. Precio y pago
 
@@ -52,8 +53,9 @@ empezado, se devuelve la parte proporcional no disfrutada.
 
 ## 5. Certificado
 
-El certificado se emite al superar el examen con la nota mínima indicada en la ficha. Recoge la nota obtenida
-y la fecha del intento que lo originó, y puede verificarse públicamente por su código.
+El certificado se emite al superar la evaluación del curso (examen o tareas) con la nota mínima indicada en la
+ficha. En los cursos sin examen ni tareas, se emite al completar el 100 % de las lecciones. Recoge la nota
+obtenida, si la hubiera, y la fecha que lo originó, y puede verificarse públicamente por su código.
 
 ## 6. Datos personales
 

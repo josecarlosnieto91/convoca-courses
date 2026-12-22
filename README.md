@@ -49,7 +49,7 @@ composer install
 composer test          # phpcs + phpstan + phpunit
 vendor/bin/phpcs --standard=.phpcs.xml.dist
 vendor/bin/phpstan analyse --configuration=phpstan.neon
-vendor/bin/phpunit -c phpunit-unit.xml
+vendor/bin/phpunit -c phpunit.xml.dist
 ```
 
 ## Pruebas

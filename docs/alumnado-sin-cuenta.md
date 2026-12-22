@@ -9,9 +9,8 @@ El correo es la identidad. No se crea ningún `WP_User` y no hay contraseñas.
 2. **Entrada** — el enlace del correo abre una sesión en una cookie firmada; si el enlace no llega o caduca, el
    mismo correo trae un **código de 6 cifras**. También hay `[convoca_acceso]` para pedir uno nuevo.
 3. **Curso** — lecciones y progreso van por identidad (`Progress::complete_identidad`).
-4. **Examen** — `Attempts` guarda el intento con `identidad_id`; la puerta es tener matrícula en el curso.
-5. **Certificado** — se emite al aprobar y se verifica públicamente por su código, con el nombre de la persona
-   y su nota.
+4. **Examen** — `Attempts` guarda el intento con `identidad_id`; la puerta es `Access::can_take_exam()`: matrícula activa, acceso vigente (sin caducidad vencida) y el progreso mínimo configurado en la ficha.
+5. **Certificado** — se emite al superar la evaluación (examen o tareas); en un curso sin evaluación, al completar el 100 % de las lecciones. Se verifica públicamente por su código, con el nombre de la persona y su nota.
 
 ## Qué hay que configurar
 

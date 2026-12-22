@@ -106,7 +106,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<label for="convoca_caducidad_dias"><?php esc_html_e( 'Días de acceso', 'convoca-courses' ); ?></label>
 			<input type="number" min="0" step="1" id="convoca_caducidad_dias" name="convoca_caducidad_dias"
 				value="<?php echo esc_attr( (string) (int) $caducidad ); ?>" class="small-text" />
-			<p class="description"><?php esc_html_e( 'Días contados desde la matrícula; 0 = sin caducidad. Al vencer, el curso queda en solo lectura: se ven el progreso, las notas y el certificado, pero no se avanza.', 'convoca-courses' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Días contados desde la matrícula; por defecto 365 (12 meses), 0 = sin caducidad. Al vencer, el curso queda en solo lectura: se ven el progreso, las notas y el certificado, pero no se avanza.', 'convoca-courses' ); ?></p>
 		</td>
 	</tr>
 	<tr>

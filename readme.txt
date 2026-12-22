@@ -48,7 +48,7 @@ cobrar la matrícula; sin él, el curso es gratuito o se cobra fuera y se marca 
 **Requisitos**
 
 * WordPress 6.4 o superior.
-* PHP 8.1 o superior.
+* PHP 8.2 o superior.
 * Convoca Core activo.
 
 == Installation ==

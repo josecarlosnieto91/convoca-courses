@@ -321,7 +321,7 @@ class CPT_Curso extends CPT_Base {
 	 * @return int
 	 */
 	public static function expiry_days( int $course_id ): int {
-		return max( 0, self::get_int( $course_id, 'caducidad_dias', 0 ) );
+		return max( 0, self::get_int( $course_id, 'caducidad_dias', 365 ) );
 	}
 
 	/**
