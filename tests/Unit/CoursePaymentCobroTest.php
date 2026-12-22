@@ -213,10 +213,90 @@ class CoursePaymentCobroTest extends TestCase {
 	public function test_un_pago_confirmado_activa_la_matricula(): void {
 		$this->matricula( 44, 3, 9, 'pendiente', 10.0 );
 
-		Course_Payment::on_payment_completed( 555, 'courses', 44, array( 'order_id' => 'PED-9' ) );
+		Course_Payment::on_payment_completed(
+			555,
+			'courses',
+			44,
+			array(
+				'order_id'     => 'PED-9',
+				'amount_cents' => 1000,
+				'currency'     => 'EUR',
+			)
+		);
 
 		$this->assertSame( 'activa', $this->meta( 44, 'estado' ) );
 		$this->assertSame( 'PED-9', $this->meta( 44, 'referencia_pago' ), 'se guarda la referencia del pedido' );
+	}
+
+	/**
+	 * Sin importe cobrado no se activa: el webhook tiene que traer amount_cents.
+	 */
+	public function test_un_pago_sin_importe_no_activa(): void {
+		$this->matricula( 44, 3, 9, 'pendiente', 10.0 );
+
+		Course_Payment::on_payment_completed(
+			555,
+			'courses',
+			44,
+			array(
+				'order_id' => 'X',
+				'currency' => 'EUR',
+			)
+		);
+
+		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ) );
+		$this->assertNull( $this->meta( 44, 'referencia_pago' ) );
+	}
+
+	/**
+	 * Sin moneda no se activa: el webhook tiene que traer currency.
+	 */
+	public function test_un_pago_sin_moneda_no_activa(): void {
+		$this->matricula( 44, 3, 9, 'pendiente', 10.0 );
+
+		Course_Payment::on_payment_completed(
+			555,
+			'courses',
+			44,
+			array(
+				'order_id'     => 'X',
+				'amount_cents' => 1000,
+			)
+		);
+
+		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ) );
+		$this->assertNull( $this->meta( 44, 'referencia_pago' ) );
+	}
+
+	/**
+	 * Un pago de cero céntimos o en otra divisa tampoco activa.
+	 */
+	public function test_un_pago_de_cero_o_en_otra_divisa_no_activa(): void {
+		$this->matricula( 44, 3, 9, 'pendiente', 10.0 );
+
+		Course_Payment::on_payment_completed(
+			555,
+			'courses',
+			44,
+			array(
+				'order_id'     => 'X',
+				'amount_cents' => 0,
+				'currency'     => 'EUR',
+			)
+		);
+		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ) );
+
+		Course_Payment::on_payment_completed(
+			556,
+			'courses',
+			44,
+			array(
+				'order_id'     => 'X',
+				'amount_cents' => 1000,
+				'currency'     => 'USD',
+			)
+		);
+		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ) );
 	}
 
 	/**
@@ -225,7 +305,15 @@ class CoursePaymentCobroTest extends TestCase {
 	public function test_sin_referencia_se_guarda_el_pago(): void {
 		$this->matricula( 44, 3, 9, 'pendiente', 10.0 );
 
-		Course_Payment::on_payment_completed( 555, 'courses', 44 );
+		Course_Payment::on_payment_completed(
+			555,
+			'courses',
+			44,
+			array(
+				'amount_cents' => 1000,
+				'currency'     => 'EUR',
+			)
+		);
 
 		$this->assertSame( '555', $this->meta( 44, 'referencia_pago' ) );
 	}
