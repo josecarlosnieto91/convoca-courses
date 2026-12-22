@@ -678,6 +678,44 @@ if ( ! function_exists( 'get_role' ) ) {
 				$GLOBALS['convoca_test_caps'][ $this->name ][ (string) $capacidad ] = true;
 				return true;
 			}
+
+			/**
+			 * Quita una capacidad.
+			 *
+			 * @param string $capacidad Capacidad.
+			 * @return bool
+			 */
+			public function remove_cap( $capacidad ) {
+				unset( $GLOBALS['convoca_test_caps'][ $this->name ][ (string) $capacidad ] );
+				return true;
+			}
 		};
+	}
+}
+
+if ( ! function_exists( 'wp_delete_post' ) ) {
+	/**
+	 * Borra una entrada (doble que la apunta).
+	 *
+	 * @param int  $post_id      Entrada.
+	 * @param bool $force_delete Borrado definitivo.
+	 * @return bool
+	 */
+	function wp_delete_post( $post_id, $force_delete = false ) {
+		$GLOBALS['convoca_test_posts_borrados'][] = array( (int) $post_id, (bool) $force_delete );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
+	/**
+	 * Quita un evento programado (doble que lo apunta).
+	 *
+	 * @param string $hook Gancho.
+	 * @return int
+	 */
+	function wp_clear_scheduled_hook( $hook ) {
+		$GLOBALS['convoca_test_cron_quitados'][] = (string) $hook;
+		return 1;
 	}
 }

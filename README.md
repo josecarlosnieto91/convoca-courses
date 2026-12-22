@@ -3,7 +3,7 @@
 Módulo de cursos online para WordPress: cursos con módulos y lecciones, matrícula, progreso,
 certificado verificable y venta opcional.
 
-* **Dependencia obligatoria:** [`convoca-core`](https://github.com/josecarlosnieto91/convoca-core) — y nada más.
+* **Dependencia obligatoria:** [`convoca-core`](https://github.com/josecarlosnieto91/convoca-core) — y nada más. Aporta Dompdf, que el módulo usa para los certificados e informes en PDF; si falta, el panel lo avisa y el resto del curso sigue funcionando.
 * **Opcional:** `convoca-gateway`, solo para cobrar la matrícula.
 * Licencia: GPL-2.0-or-later.
 
@@ -49,7 +49,7 @@ composer install
 composer test          # phpcs + phpstan + phpunit
 vendor/bin/phpcs --standard=.phpcs.xml.dist
 vendor/bin/phpstan analyse --configuration=phpstan.neon
-vendor/bin/phpunit -c phpunit-unit.xml
+vendor/bin/phpunit -c phpunit.xml.dist
 ```
 
 ## Pruebas

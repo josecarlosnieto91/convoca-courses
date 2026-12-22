@@ -158,6 +158,32 @@ class CertificateCodigoTest extends TestCase {
 	}
 
 	/**
+	 * El PDF del certificado va a la carpeta privada, no a uploads público.
+	 */
+	public function test_el_pdf_del_certificado_va_a_la_carpeta_privada(): void {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- la prueba necesita un directorio de verdad.
+		$base = sys_get_temp_dir() . '/convoca-cert-priv-' . random_int( 1000, 9999 );
+		mkdir( $base, 0777, true );
+		$GLOBALS['convoca_test_uploads'] = array(
+			'basedir' => $base,
+			'baseurl' => 'http://ejemplo.test/uploads',
+		);
+
+		$ruta = Certificate::ruta_pdf( 'CC126ABCD1234' );
+
+		$this->assertStringContainsString( '/convoca-privado/certificados/', $ruta );
+		$this->assertStringNotContainsString( '/uploads/convoca-courses/certificado', $ruta );
+
+		$privado = $base . '/convoca-privado';
+		unlink( $privado . '/.htaccess' );
+		rmdir( $privado . '/certificados' );
+		rmdir( $privado );
+		rmdir( $base );
+		unset( $GLOBALS['convoca_test_uploads'] );
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+	}
+
+	/**
 	 * Una plantilla que no existe no devuelve nada.
 	 */
 	public function test_una_plantilla_inexistente_no_devuelve_nada(): void {

@@ -11,6 +11,7 @@ use Convoca\Courses\Condiciones;
 use Convoca\Courses\CPT_Base;
 use Convoca\Courses\CPT_Matricula;
 use Convoca\Courses\Desistimiento;
+use Convoca\Courses\Entidad;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -22,10 +23,16 @@ final class DesistimientoTest extends TestCase {
 	 * Arnés limpio.
 	 */
 	protected function setUp(): void {
-		$GLOBALS['convoca_test_meta']     = array();
-		$GLOBALS['convoca_test_opciones'] = array();
-		$_GET                             = array();
-		$_POST                            = array();
+		$GLOBALS['convoca_test_meta']        = array();
+		$GLOBALS['convoca_test_opciones']    = array();
+		$GLOBALS['convoca_courses_opciones'] = array();
+		$GLOBALS['convoca_courses_titulos']  = array();
+		$GLOBALS['convoca_courses_usuarios'] = array();
+		if ( isset( $GLOBALS['wpdb'] ) ) {
+			$GLOBALS['wpdb']->filas = array();
+		}
+		$_GET  = array();
+		$_POST = array();
 	}
 
 	/**
@@ -126,6 +133,57 @@ final class DesistimientoTest extends TestCase {
 		Desistimiento::solicitar( 42, 'basura' );
 
 		$this->assertSame( 'activa', $GLOBALS['convoca_test_meta'][42][ CPT_Base::META_PREFIX . 'estado' ] );
+	}
+
+	/**
+	 * El aviso a la entidad lleva el curso y el alumno recibe su confirmación.
+	 */
+	public function test_el_aviso_lleva_el_curso_y_llega_al_alumno(): void {
+		$GLOBALS['convoca_test_meta'][42][ CPT_Base::META_PREFIX . 'estado' ]   = 'activa';
+		$GLOBALS['convoca_test_meta'][42][ CPT_Base::META_PREFIX . 'curso_id' ] = '7';
+		$GLOBALS['convoca_test_meta'][42][ CPT_Base::META_PREFIX . 'importe' ]  = '25';
+		$GLOBALS['convoca_test_meta'][42]['_convoca_identidad_id']              = '15';
+		$GLOBALS['convoca_courses_titulos'][7]                                  = 'Curso de ejemplo';
+		$GLOBALS['convoca_courses_opciones'][ Entidad::OPTION ]                 = array( 'email_desistimiento' => 'entidad@example.test' );
+		$GLOBALS['wpdb']->filas         = array(
+			array(
+				'id'     => 15,
+				'nombre' => 'Alumna de ejemplo',
+				'email'  => 'alumna@example.test',
+			),
+		);
+		\Convoca\Core\Mailer::$enviados = array();
+
+		Desistimiento::solicitar( 42, Desistimiento::token( 42 ) );
+
+		$this->assertCount( 2, \Convoca\Core\Mailer::$enviados, 'salen el aviso a la entidad y la confirmación al alumno' );
+		$destinatarios = array_column( \Convoca\Core\Mailer::$enviados, 0 );
+		sort( $destinatarios );
+		$this->assertSame( array( 'alumna@example.test', 'entidad@example.test' ), $destinatarios );
+		foreach ( \Convoca\Core\Mailer::$enviados as $enviado ) {
+			$this->assertStringContainsString( 'Curso de ejemplo', (string) $enviado[2] );
+		}
+	}
+
+	/**
+	 * El aviso también llega al alumno con usuario de WordPress, que tampoco guarda correo en la matrícula.
+	 */
+	public function test_el_aviso_llega_a_una_matricula_con_usuario(): void {
+		$GLOBALS['convoca_test_meta'][43][ CPT_Base::META_PREFIX . 'estado' ]   = 'activa';
+		$GLOBALS['convoca_test_meta'][43][ CPT_Base::META_PREFIX . 'curso_id' ] = '7';
+		$GLOBALS['convoca_test_meta'][43][ CPT_Base::META_PREFIX . 'user_id' ]  = '9';
+		$GLOBALS['convoca_courses_titulos'][7]                                  = 'Curso de ejemplo';
+		$GLOBALS['convoca_courses_usuarios'][9]                                 = (object) array(
+			'display_name' => 'Alumno con cuenta',
+			'user_email'   => 'concuenta@example.test',
+		);
+		$GLOBALS['convoca_courses_opciones'][ Entidad::OPTION ]                 = array();
+		\Convoca\Core\Mailer::$enviados = array();
+
+		Desistimiento::solicitar( 43, Desistimiento::token( 43 ) );
+
+		$destinatarios = array_column( \Convoca\Core\Mailer::$enviados, 0 );
+		$this->assertContains( 'concuenta@example.test', $destinatarios );
 	}
 
 	/**

@@ -154,7 +154,7 @@ class Exam_View {
 
 		$dueno_ok = $identidad_id > 0
 			? (int) ( $attempt['identidad_id'] ?? 0 ) === $identidad_id
-			: (int) $attempt['user_id'] === $user_id;
+			: $user_id > 0 && (int) $attempt['user_id'] === $user_id;
 
 		if ( ! $dueno_ok || (int) $attempt['exam_id'] !== $exam_id ) {
 			return null;

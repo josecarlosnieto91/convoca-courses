@@ -567,6 +567,40 @@ class Certificate {
 	}
 
 	/**
+	 * ¿Está disponible Dompdf para generar PDF?
+	 *
+	 * La librería la aporta Convoca Core (su `vendor/` la incluye). Si Core no la carga, los
+	 * certificados e informes no pueden generarse: el panel avisa en vez de fallar en silencio.
+	 *
+	 * @return bool
+	 */
+	public static function dompdf_disponible(): bool {
+		return class_exists( '\Dompdf\Dompdf' );
+	}
+
+	/**
+	 * Ruta del PDF de un certificado en la carpeta privada.
+	 *
+	 * @param string $code Código del certificado.
+	 * @return string Ruta absoluta; vacía si no se puede crear la carpeta.
+	 */
+	public static function ruta_pdf( string $code ): string {
+		$code = self::normalize( $code );
+		if ( '' === $code ) {
+			return '';
+		}
+
+		$dir = Material::directorio_privado( 'certificados' );
+		if ( '' === $dir ) {
+			return '';
+		}
+
+		$nombre = 'certificado-' . substr( hash_hmac( 'sha256', $code, wp_salt( 'auth' ) ), 0, 32 ) . '.pdf';
+
+		return trailingslashit( $dir ) . $nombre;
+	}
+
+	/**
 	 * Genera el PDF del certificado. Devuelve la ruta o cadena vacía.
 	 *
 	 * @param string $code Código del certificado.
@@ -578,23 +612,27 @@ class Certificate {
 			return '';
 		}
 
-		if ( ! class_exists( '\Dompdf\Dompdf' ) ) {
+		$path = self::ruta_pdf( (string) $data['code'] );
+		if ( '' === $path ) {
 			return '';
 		}
 
-		$uploads = wp_upload_dir();
-		if ( ! empty( $uploads['error'] ) ) {
-			return '';
+		$uploads = wp_get_upload_dir();
+
+		// Un certificado generado antes de la corrección vivía en uploads público: se mueve a la
+		// carpeta privada en vez de dejarlo expuesto.
+		$legado = trailingslashit( (string) $uploads['basedir'] ) . 'convoca-courses/certificado-' . sanitize_file_name( (string) $data['code'] ) . '.pdf';
+		if ( ! file_exists( $path ) && is_file( $legado ) ) {
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- mover a la carpeta privada.
+			@rename( $legado, $path );
 		}
 
-		$dir = trailingslashit( $uploads['basedir'] ) . 'convoca-courses';
-		if ( ! wp_mkdir_p( $dir ) ) {
-			return '';
-		}
-
-		$path = trailingslashit( $dir ) . 'certificado-' . sanitize_file_name( $data['code'] ) . '.pdf';
 		if ( file_exists( $path ) ) {
 			return $path;
+		}
+
+		if ( ! class_exists( '\Dompdf\Dompdf' ) || ! self::dompdf_disponible() ) {
+			return '';
 		}
 
 		// En el PDF el QR va como fichero: Dompdf no decodifica los data URI y acababa imprimiendo

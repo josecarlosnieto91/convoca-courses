@@ -4,7 +4,7 @@ Tags: courses, elearning, lessons, certificate, enrollment
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.26.22
+Stable tag: 0.26.23
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,8 +48,8 @@ cobrar la matrícula; sin él, el curso es gratuito o se cobra fuera y se marca 
 **Requisitos**
 
 * WordPress 6.4 o superior.
-* PHP 8.1 o superior.
-* Convoca Core activo.
+* PHP 8.2 o superior.
+* Convoca Core activo (aporta Dompdf, necesario para generar certificados e informes en PDF).
 
 == Installation ==
 

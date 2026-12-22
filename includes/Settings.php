@@ -34,6 +34,25 @@ class Settings {
 	public static function register(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'aviso_dompdf' ) );
+	}
+
+	/**
+	 * Aviso visible si falta Dompdf, que la aporta Convoca Core.
+	 *
+	 * Sin librería, los certificados e informes en PDF no se generan; antes solo se descubría al
+	 * pulsar el botón, con un 404 o un mensaje genérico (H-171).
+	 *
+	 * @return void
+	 */
+	public static function aviso_dompdf(): void {
+		if ( Certificate::dompdf_disponible() || ! Access::can_manage() ) {
+			return;
+		}
+
+		echo '<div class="notice notice-warning"><p>'
+			. esc_html__( 'Convoca Courses: falta la librería Dompdf que aporta Convoca Core. Los certificados e informes en PDF no se generarán hasta que esté disponible; el CSV y el resto del curso funcionan.', 'convoca-courses' )
+			. '</p></div>';
 	}
 
 	/**
@@ -295,6 +314,7 @@ class Settings {
 					},
 					Entidad::faltan()
 				),
+				'material_pendiente'      => Material::migracion_pendiente(),
 			)
 		);
 	}

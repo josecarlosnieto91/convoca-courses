@@ -274,13 +274,25 @@ class Course_Payment {
 			return;
 		}
 
-		// El importe y la moneda tienen que cuadrar con lo que se pidió: un pago de otra cantidad
-		// o en otra divisa no activa la matrícula.
+		// El importe y la moneda tienen que venir en el webhook y cuadrar con lo pedido: un pago
+		// sin datos, de otra cantidad o en otra divisa no activa la matrícula (H-170).
+		if ( ! isset( $meta['amount_cents'], $meta['currency'] ) ) {
+			if ( class_exists( '\Convoca\Core\Logger' ) ) {
+				\Convoca\Core\Logger::error(
+					sprintf( 'Pago sin importe o sin moneda sobre la matrícula #%d. No se activa.', $enrollment_id ),
+					'Convoca Courses',
+					(int) $pago_id
+				);
+			}
+
+			return;
+		}
+
 		$course_id = CPT_Matricula::course_id( $enrollment_id );
 		$esperado  = self::amount_cents( CPT_Matricula::get_float( $enrollment_id, 'importe', CPT_Curso::price( $course_id ) ) );
-		$pagado    = isset( $meta['amount_cents'] ) ? (int) $meta['amount_cents'] : 0;
+		$pagado    = (int) $meta['amount_cents'];
 
-		if ( $pagado > 0 && $pagado !== $esperado ) {
+		if ( $pagado <= 0 || $pagado !== $esperado ) {
 			if ( class_exists( '\Convoca\Core\Logger' ) ) {
 				\Convoca\Core\Logger::error(
 					sprintf( 'Pago de %d céntimos sobre una matrícula de %d: #%d. No se activa.', $pagado, $esperado, $enrollment_id ),
@@ -292,7 +304,7 @@ class Course_Payment {
 			return;
 		}
 
-		if ( isset( $meta['currency'] ) && 'EUR' !== strtoupper( (string) $meta['currency'] ) ) {
+		if ( 'EUR' !== strtoupper( (string) $meta['currency'] ) ) {
 			if ( class_exists( '\Convoca\Core\Logger' ) ) {
 				\Convoca\Core\Logger::error(
 					sprintf( 'Pago en moneda «%s» sobre una matrícula en euros: #%d. No se activa.', (string) $meta['currency'], $enrollment_id ),

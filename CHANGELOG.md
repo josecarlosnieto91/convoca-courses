@@ -1,3 +1,21 @@
+## [0.26.23] — 2026-12-22
+
+### Corregido
+
+- **H-010** — El código de acceso de 6 cifras no caduca nunca
+- **H-011** — IDOR de resultados de examen por convoca_intento en intentos sin cuenta
+- **H-012** — Los adjuntos de pago ya existentes no se migran tras actualizar: la migración es manual y nadie la llama
+- **H-013** — Informes PDF en uploads público con nombre predecible y privacidad de material dependiente de un nginx no documentado
+- **H-052** — El correo de desistimiento no llega al alumno y el aviso a la entidad sale sin curso
+- **H-053** — Enviar una matrícula a la papelera no libera la plaza en la primitiva de Core
+- **H-055** — La desinstalación deja opciones con datos personales y tokens de acceso; y borra el ancla del registro que conserva
+- **H-057** — Roster incluye matrículas en papelera y los recordatorios y el correo de grupo escriben a bajas
+- **H-166** — Textos legales y documentación no coinciden con defectos del código
+- **H-167** — El .distignore no excluye artefactos de taller que sí entran en el ZIP con pack-plugin.py
+- **H-168** — El escapado de comillas del CSV está roto (la celda no duplica las comillas)
+- **H-170** — La confirmación de pago acepta el webhook si falta amount_cents o currency
+- **H-171** — Dompdf no está declarado en composer.json ni en el vendor del repo
+
 ## [0.26.22] — 2026-12-17
 
 ### Corregido

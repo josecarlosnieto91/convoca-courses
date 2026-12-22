@@ -36,6 +36,115 @@ final class MaterialTest extends TestCase {
 	}
 
 	/**
+	 * La carpeta privada lleva su propia denegación: no depende solo de una regla de nginx.
+	 */
+	public function test_la_carpeta_privada_se_protege_con_htaccess(): void {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- la prueba necesita un directorio y un fichero de verdad.
+		$base = sys_get_temp_dir() . '/convoca-mat-prot-' . random_int( 1000, 9999 );
+		$mes  = $base . '/2026/10';
+		mkdir( $mes, 0777, true );
+		file_put_contents( $mes . '/tema.pdf', 'PDF' );
+
+		$GLOBALS['convoca_test_uploads']     = array(
+			'basedir' => $base,
+			'baseurl' => 'http://ejemplo.test/uploads',
+		);
+		$GLOBALS['convoca_test_attached'][9] = $mes . '/tema.pdf';
+
+		$this->assertTrue( Material::mover_a_privado( 9 ) );
+
+		$htaccess = $base . '/convoca-privado/.htaccess';
+		$this->assertFileExists( $htaccess, 'sin .htaccess, Apache sirve el PDF privado' );
+		$this->assertStringContainsString( 'Require all denied', (string) file_get_contents( $htaccess ) );
+		$this->assertStringNotContainsString( 'uploads/convoca-privado', Material::url( 9, 12 ) );
+
+		unlink( $base . '/convoca-privado/tema.pdf' );
+		unlink( $htaccess );
+		rmdir( $base . '/convoca-privado' );
+		rmdir( $mes );
+		rmdir( $base . '/2026' );
+		rmdir( $base );
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+	}
+
+	/**
+	 * El paquete documenta y trae la regla de nginx que bloquea la carpeta privada.
+	 */
+	public function test_la_regla_de_servidor_esta_documentada(): void {
+		$conf = dirname( __DIR__, 2 ) . '/servidor/nginx-convoca-courses.conf';
+
+		$this->assertFileExists( $conf, 'falta la regla de nginx de convoca-privado' );
+		$contenido = (string) file_get_contents( $conf ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichero del propio repo.
+		$this->assertStringContainsString( 'convoca-privado', $contenido );
+		$this->assertStringContainsString( 'deny all', $contenido );
+	}
+
+	/**
+	 * La migración de adjuntos se engancha en `init`: una actualización no vuelve a guardar las lecciones.
+	 */
+	public function test_la_migracion_se_engancha_en_init(): void {
+		$GLOBALS['convoca_courses_enganches'] = array();
+		Material::register();
+
+		$encontrado = false;
+		foreach ( $GLOBALS['convoca_courses_enganches'] as $enganche ) {
+			if ( 'init' === $enganche['gancho'] && array( Material::class, 'maybe_migrar' ) === $enganche['callback'] ) {
+				$encontrado = true;
+			}
+		}
+
+		$this->assertTrue( $encontrado, 'falta enganchar Material::maybe_migrar() en init' );
+	}
+
+	/**
+	 * Al actualizar, los adjuntos de lecciones antiguas de cursos de pago se mueven solos a la carpeta privada.
+	 */
+	public function test_la_migracion_automatica_mueve_adjuntos_existentes(): void {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- la prueba necesita un directorio y un fichero de verdad.
+		$base = sys_get_temp_dir() . '/convoca-mat-migra-' . random_int( 1000, 9999 );
+		$mes  = $base . '/2026/10';
+		mkdir( $mes, 0777, true );
+		file_put_contents( $mes . '/tema.pdf', 'PDF' );
+
+		$GLOBALS['convoca_test_uploads']                               = array(
+			'basedir' => $base,
+			'baseurl' => 'http://ejemplo.test/uploads',
+		);
+		$GLOBALS['convoca_courses_opciones']                           = array(
+			Material::MIGRACION_OPTION => array(
+				'version' => '0.0.1',
+				'hecho'   => false,
+			),
+		);
+		$GLOBALS['convoca_test_post_types']                            = array( 12 => 'convoca_leccion' );
+		$GLOBALS['convoca_test_meta'][12]['_convoca_adjunto_id']       = 7;
+		$GLOBALS['convoca_test_meta'][12]['_convoca_modulo_id']        = 30;
+		$GLOBALS['convoca_test_meta'][30]['_convoca_curso_id']         = 40;
+		$GLOBALS['convoca_test_meta'][40]['_convoca_material_publico'] = '0';
+		$GLOBALS['convoca_test_attached'][7]                           = $mes . '/tema.pdf';
+
+		$this->assertTrue( Material::migracion_pendiente(), 'una versión anterior deja la migración pendiente' );
+
+		Material::maybe_migrar();
+
+		$this->assertSame( $base . '/convoca-privado/tema.pdf', $GLOBALS['convoca_test_attached'][7] );
+		$this->assertFileDoesNotExist( $mes . '/tema.pdf' );
+		$this->assertFalse( Material::migracion_pendiente(), 'tras la pasada queda marcada como terminada' );
+
+		$estado = get_option( Material::MIGRACION_OPTION, array() );
+		$this->assertSame( CONVOCA_COURSES_VERSION, $estado['version'] );
+		$this->assertTrue( $estado['hecho'] );
+
+		unlink( $base . '/convoca-privado/tema.pdf' );
+		unlink( $base . '/convoca-privado/.htaccess' );
+		rmdir( $base . '/convoca-privado' );
+		rmdir( $mes );
+		rmdir( $base . '/2026' );
+		rmdir( $base );
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+	}
+
+	/**
 	 * Sin adjunto no hay enlace.
 	 */
 	public function test_sin_adjunto_no_hay_enlace(): void {
@@ -119,6 +228,7 @@ final class MaterialTest extends TestCase {
 		$this->assertTrue( Material::mover_a_privado( 7 ), 'volver a llamarlo no falla' );
 
 		unlink( $base . '/convoca-privado/tema.pdf' );
+		unlink( $base . '/convoca-privado/.htaccess' );
 		rmdir( $base . '/convoca-privado' );
 		rmdir( $mes );
 		rmdir( $base . '/2026' );
@@ -162,6 +272,7 @@ final class MaterialTest extends TestCase {
 		$this->assertFileDoesNotExist( $mes . '/tema.pdf' );
 
 		unlink( $base . '/convoca-privado/tema.pdf' );
+		unlink( $base . '/convoca-privado/.htaccess' );
 		rmdir( $base . '/convoca-privado' );
 		rmdir( $mes );
 		rmdir( $base . '/2026' );

@@ -269,6 +269,18 @@ class Identidad {
 			return false;
 		}
 
+		$caducidad = trim( (string) ( $fila['codigo_expira'] ?? '' ) );
+
+		if ( '' === $caducidad || '0000-00-00 00:00:00' === $caducidad ) {
+			return false;
+		}
+
+		$expira = strtotime( $caducidad . ' UTC' );
+
+		if ( false === $expira || $expira < time() ) {
+			return false;
+		}
+
 		if ( hash_equals( (string) $fila['codigo_hash'], hash( 'sha256', trim( $codigo ) ) ) ) {
 			// Acierto: se borra el contador de fallos.
 			set_transient( self::clave_fallos( $id ), 0, HOUR_IN_SECONDS );

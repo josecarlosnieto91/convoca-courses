@@ -27,7 +27,12 @@ final class Csv {
 	 * @return string Celda entrecomillada.
 	 */
 	public static function celda( string $valor ): string {
-		if ( '' !== $valor && in_array( $valor[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+		$inicio = ltrim( $valor, '"' );
+
+		if ( '' !== $valor && (
+			in_array( $valor[0], array( '=', '+', '-', '@', '	', "\r" ), true )
+			|| ( '' !== $inicio && in_array( $inicio[0], array( '=', '+', '-', '@', '	', "\r" ), true ) )
+		) ) {
 			$valor = "'" . $valor;
 		}
 

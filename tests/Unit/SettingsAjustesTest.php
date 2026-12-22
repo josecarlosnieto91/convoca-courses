@@ -15,6 +15,7 @@ use Convoca\Courses\Access;
 use Convoca\Courses\CPT_Curso;
 use Convoca\Courses\CPT_Base;
 use Convoca\Courses\Installer;
+use Convoca\Courses\Material;
 use Convoca\Courses\Settings;
 use Convoca\Courses\Video;
 use PHPUnit\Framework\TestCase;
@@ -169,7 +170,25 @@ class SettingsAjustesTest extends TestCase {
 	}
 
 	/**
-	 * La pantalla no se pinta sin permiso: corta con el aviso y no revienta.
+	 * La pantalla de ajustes avisa si queda material de cursos de pago sin migrar a la carpeta privada.
+	 */
+	public function test_avisa_si_queda_material_por_migrar(): void {
+		$GLOBALS['convoca_test_caps']['convoca_manage_courses']            = true;
+		$GLOBALS['convoca_courses_opciones'][ Material::MIGRACION_OPTION ] = array(
+			'version' => '0.0.1',
+			'hecho'   => false,
+		);
+
+		ob_start();
+		Settings::render();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'material', strtolower( $html ) );
+		$this->assertStringContainsString( 'migración', strtolower( $html ) );
+	}
+
+	/**
+	 * Sin permiso la pantalla corta con el aviso y no revienta.
 	 */
 	public function test_sin_permiso_la_pantalla_corta(): void {
 		$GLOBALS['convoca_test_caps']['convoca_manage_courses'] = false;

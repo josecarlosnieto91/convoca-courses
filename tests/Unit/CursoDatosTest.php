@@ -49,7 +49,7 @@ class CursoDatosTest extends TestCase {
 		$this->assertSame( '', CPT_Curso::enrollment_open_date( 3 ) );
 		$this->assertSame( '', CPT_Curso::enrollment_close_date( 3 ) );
 		$this->assertSame( '', CPT_Curso::end_date( 3 ) );
-		$this->assertSame( 0, CPT_Curso::expiry_days( 3 ) );
+		$this->assertSame( 365, CPT_Curso::expiry_days( 3 ), 'por defecto, 12 meses como publican las condiciones' );
 		$this->assertSame( 50.0, CPT_Curso::min_score( 3 ), 'sin nota mínima se aprueba con 50' );
 		$this->assertSame( 'todas', CPT_Curso::exam_access( 3 ) );
 		$this->assertSame( 100, CPT_Curso::exam_access_percent( 3 ) );

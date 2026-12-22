@@ -126,7 +126,11 @@ class CoursePurchaseTest extends TestCase {
 			$payment['pago_id'],
 			'courses',
 			$enrollment_id,
-			array( 'order_id' => 'PRUEBA-OK' )
+			array(
+				'order_id'     => 'PRUEBA-OK',
+				'amount_cents' => 2500,
+				'currency'     => 'EUR',
+			)
 		);
 
 		$this->assertSame( 'activa', CPT_Matricula::status( $enrollment_id ), 'el cobro confirmado activa la matrícula' );
@@ -167,8 +171,26 @@ class CoursePurchaseTest extends TestCase {
 		$enrollment_id = $this->enroll_pending();
 		$payment       = Course_Payment::create( $enrollment_id, $this->course_id );
 
-		\Convoca\Gateway\mock_webhook_completed( $payment['pago_id'], 'courses', $enrollment_id, array( 'order_id' => 'PRUEBA-1' ) );
-		\Convoca\Gateway\mock_webhook_completed( $payment['pago_id'], 'courses', $enrollment_id, array( 'order_id' => 'PRUEBA-1' ) );
+		\Convoca\Gateway\mock_webhook_completed(
+			$payment['pago_id'],
+			'courses',
+			$enrollment_id,
+			array(
+				'order_id'     => 'PRUEBA-1',
+				'amount_cents' => 2500,
+				'currency'     => 'EUR',
+			)
+		);
+		\Convoca\Gateway\mock_webhook_completed(
+			$payment['pago_id'],
+			'courses',
+			$enrollment_id,
+			array(
+				'order_id'     => 'PRUEBA-1',
+				'amount_cents' => 2500,
+				'currency'     => 'EUR',
+			)
+		);
 
 		$this->assertSame( 'activa', CPT_Matricula::status( $enrollment_id ) );
 		$this->assertSame( 'PRUEBA-1', CPT_Matricula::get_string( $enrollment_id, 'referencia_pago' ) );
