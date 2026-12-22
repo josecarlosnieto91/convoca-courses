@@ -128,8 +128,8 @@ final class ExamenIdentidadTest extends TestCase {
 	 * Un anónimo no puede enviar el intento de una matrícula por identidad.
 	 */
 	public function test_un_anonimo_no_puede_enviar_el_intento_de_identidad(): void {
-		$tabla                    = 'wp_' . \Convoca\Courses\Installer::ATTEMPTS_TABLE;
-		$GLOBALS['wpdb']->filas   = array(
+		$tabla                  = 'wp_' . \Convoca\Courses\Installer::ATTEMPTS_TABLE;
+		$GLOBALS['wpdb']->filas = array(
 			$tabla => array(
 				1 => array(
 					'id'           => 1,
@@ -141,7 +141,7 @@ final class ExamenIdentidadTest extends TestCase {
 				),
 			),
 		);
-		$resultado = Attempts::submit( 1, 0, array() );
+		$resultado              = Attempts::submit( 1, 0, array() );
 
 		$this->assertInstanceOf( \WP_Error::class, $resultado );
 		$this->assertSame( 'convoca_courses_attempt_owner', $resultado->get_error_code() );

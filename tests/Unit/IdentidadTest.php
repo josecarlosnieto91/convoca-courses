@@ -373,7 +373,7 @@ final class IdentidadTest extends TestCase {
 	public function test_el_correo_anuncia_quince_minutos(): void {
 		$tabla = 'wp_' . \Convoca\Courses\Installer::IDENTIDADES_TABLE;
 		unset( $GLOBALS['wpdb']->filas[ $tabla ] );
-		$id = Identidad::alta( 'correo@ejemplo.test' );
+		$id                             = Identidad::alta( 'correo@ejemplo.test' );
 		\Convoca\Core\Mailer::$enviados = array();
 
 		\Convoca\Courses\Identidad_Acceso::enviar( $id );
