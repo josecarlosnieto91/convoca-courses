@@ -66,21 +66,52 @@ if ( ! $convoca_courses_keep ) {
 		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$convoca_courses_table}" );
 	}
 
-	// Opciones.
-	delete_option( 'convoca_courses_db_version' );
-	delete_option( 'convoca_courses_video' );
-	delete_option( 'convoca_courses_keep_data' );
-	delete_option( 'convoca_courses_access_log_retention' );
-	delete_option( 'convoca_courses_access_log_anchor' );
-	// Se quedaban detrás (medido en un WordPress limpio el 12/12/2026): páginas y versiones de
-	// reescritura que guarda el módulo de cohortes y accesos.
-	delete_option( 'convoca_courses_acceso_page' );
-	delete_option( 'convoca_courses_caps_version' );
-	delete_option( 'convoca_courses_material_rewrite' );
-	delete_option( 'convoca_courses_pagina_mis_cursos' );
-	delete_option( 'convoca_courses_paginas_version' );
-	delete_option( 'convoca_courses_rewrite_version' );
+	// Opciones: todas las del módulo, incluidas las que guardan correo, tokens, datos de la entidad,
+	// condiciones, firma/logo, embudo, páginas y versiones (H-055).
+	$convoca_courses_opciones = array(
+		'convoca_courses_db_version',
+		'convoca_courses_video',
+		'convoca_courses_keep_data',
+		'convoca_courses_access_log_retention',
+		'convoca_courses_acceso_page',
+		'convoca_courses_caps_version',
+		'convoca_courses_material_rewrite',
+		'convoca_courses_material_migracion',
+		'convoca_courses_pagina_mis_cursos',
+		'convoca_courses_paginas_version',
+		'convoca_courses_rewrite_version',
+		'convoca_courses_pending_notices',
+		'convoca_courses_reminders_sent',
+		'convoca_courses_entidad',
+		'convoca_courses_condiciones_texto',
+		'convoca_courses_consentimiento_texto',
+		'convoca_courses_renuncia_activa',
+		'convoca_courses_renuncia_texto',
+		'convoca_courses_renuncia_texto_fecha',
+		'convoca_courses_plantilla_propia',
+		'convoca_courses_certificado_logo',
+		'convoca_courses_certificado_firma',
+		'convoca_courses_certificado_firma_cargo',
+		'convoca_courses_embudo',
+		'convoca_courses_desistir_page',
+		'convoca_courses_docente_secret',
+		'convoca_courses_seq_migrated',
+	);
+
+	foreach ( $convoca_courses_opciones as $convoca_courses_opcion ) {
+		delete_option( $convoca_courses_opcion );
+	}
+
+	// `convoca_courses_access_log_anchor` NO se borra mientras se conserve la tabla de accesos:
+	// sin el ancla, la cadena que queda tras una purga no se puede verificar (H-055).
 	wp_clear_scheduled_hook( 'convoca_courses_purgar_pruebas' );
+
+	// Transients del módulo (fallos de código, avisos del editor...). `LIKE` cubre los que llevan
+	// identificador al final.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- desinstalación explícita.
+	$wpdb->query(
+		"DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_convoca_courses_%' OR option_name LIKE '_transient_timeout_convoca_courses_%'"
+	);
 
 	// Semillas de sesión de identidad: una opción por sesión abierta. Sin esto quedaban en la base
 	// identificando a personas por su correo (courses#89).
