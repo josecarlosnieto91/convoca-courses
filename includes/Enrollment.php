@@ -509,6 +509,7 @@ class Enrollment {
 		}
 
 		update_post_meta( $post_id, CPT_Base::META_PREFIX . 'estado', 'cancelada' );
+		self::ajustar_plaza( $post_id, $estado, 'cancelada' );
 	}
 
 	/**
@@ -532,7 +533,10 @@ class Enrollment {
 		}
 
 		if ( '' !== $previo ) {
+			$antes = (string) CPT_Matricula::status( $post_id );
+
 			update_post_meta( $post_id, CPT_Base::META_PREFIX . 'estado', $previo );
+			self::ajustar_plaza( $post_id, $antes, $previo );
 
 			// WordPress devuelve la entrada al status que tenía guardado, que puede ser `draft`: una
 			// matrícula activa en borrador no la encuentra el control de acceso y el curso vuelve a
