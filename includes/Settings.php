@@ -295,6 +295,7 @@ class Settings {
 					},
 					Entidad::faltan()
 				),
+				'material_pendiente'      => Material::migracion_pendiente(),
 			)
 		);
 	}

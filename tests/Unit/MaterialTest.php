@@ -36,6 +36,70 @@ final class MaterialTest extends TestCase {
 	}
 
 	/**
+	 * La migración de adjuntos se engancha en `init`: una actualización no vuelve a guardar las lecciones.
+	 */
+	public function test_la_migracion_se_engancha_en_init(): void {
+		$GLOBALS['convoca_courses_enganches'] = array();
+		Material::register();
+
+		$encontrado = false;
+		foreach ( $GLOBALS['convoca_courses_enganches'] as $enganche ) {
+			if ( 'init' === $enganche['gancho'] && array( Material::class, 'maybe_migrar' ) === $enganche['callback'] ) {
+				$encontrado = true;
+			}
+		}
+
+		$this->assertTrue( $encontrado, 'falta enganchar Material::maybe_migrar() en init' );
+	}
+
+	/**
+	 * Al actualizar, los adjuntos de lecciones antiguas de cursos de pago se mueven solos a la carpeta privada.
+	 */
+	public function test_la_migracion_automatica_mueve_adjuntos_existentes(): void {
+		// phpcs:disable WordPress.WP.AlternativeFunctions -- la prueba necesita un directorio y un fichero de verdad.
+		$base = sys_get_temp_dir() . '/convoca-mat-migra-' . random_int( 1000, 9999 );
+		$mes  = $base . '/2026/10';
+		mkdir( $mes, 0777, true );
+		file_put_contents( $mes . '/tema.pdf', 'PDF' );
+
+		$GLOBALS['convoca_test_uploads']                               = array(
+			'basedir' => $base,
+			'baseurl' => 'http://ejemplo.test/uploads',
+		);
+		$GLOBALS['convoca_courses_opciones']                           = array(
+			Material::MIGRACION_OPTION => array(
+				'version' => '0.0.1',
+				'hecho'   => false,
+			),
+		);
+		$GLOBALS['convoca_test_post_types']                            = array( 12 => 'convoca_leccion' );
+		$GLOBALS['convoca_test_meta'][12]['_convoca_adjunto_id']       = 7;
+		$GLOBALS['convoca_test_meta'][12]['_convoca_modulo_id']        = 30;
+		$GLOBALS['convoca_test_meta'][30]['_convoca_curso_id']         = 40;
+		$GLOBALS['convoca_test_meta'][40]['_convoca_material_publico'] = '0';
+		$GLOBALS['convoca_test_attached'][7]                           = $mes . '/tema.pdf';
+
+		$this->assertTrue( Material::migracion_pendiente(), 'una versión anterior deja la migración pendiente' );
+
+		Material::maybe_migrar();
+
+		$this->assertSame( $base . '/convoca-privado/tema.pdf', $GLOBALS['convoca_test_attached'][7] );
+		$this->assertFileDoesNotExist( $mes . '/tema.pdf' );
+		$this->assertFalse( Material::migracion_pendiente(), 'tras la pasada queda marcada como terminada' );
+
+		$estado = get_option( Material::MIGRACION_OPTION, array() );
+		$this->assertSame( CONVOCA_COURSES_VERSION, $estado['version'] );
+		$this->assertTrue( $estado['hecho'] );
+
+		unlink( $base . '/convoca-privado/tema.pdf' );
+		rmdir( $base . '/convoca-privado' );
+		rmdir( $mes );
+		rmdir( $base . '/2026' );
+		rmdir( $base );
+		// phpcs:enable WordPress.WP.AlternativeFunctions
+	}
+
+	/**
 	 * Sin adjunto no hay enlace.
 	 */
 	public function test_sin_adjunto_no_hay_enlace(): void {

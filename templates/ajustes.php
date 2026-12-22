@@ -14,6 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wrap convoca-courses-admin">
 	<h1><?php esc_html_e( 'Ajustes de Convoca Courses', 'convoca-courses' ); ?></h1>
 
+	<?php if ( ! empty( $material_pendiente ) ) : ?>
+		<div class="notice notice-warning">
+			<p><?php esc_html_e( 'La migración del material de los cursos de pago está pendiente: hay adjuntos que todavía pueden descargarse por URL directa. Se procesan por lotes al cargar el sitio.', 'convoca-courses' ); ?></p>
+		</div>
+	<?php endif; ?>
+
 	<?php if ( ! $pro ) : ?>
 		<div class="notice notice-info">
 			<p><?php esc_html_e( 'Las lecciones de vídeo son una función PRO. Sin licencia, los cursos funcionan con texto, adjuntos y PDF.', 'convoca-courses' ); ?></p>

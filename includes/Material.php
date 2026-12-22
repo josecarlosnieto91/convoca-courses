@@ -26,6 +26,16 @@ class Material {
 	public const CARPETA = 'convoca-privado';
 
 	/**
+	 * Opción con el estado de la migración de adjuntos existentes.
+	 */
+	public const MIGRACION_OPTION = 'convoca_courses_material_migracion';
+
+	/**
+	 * Lecciones que se revisan por pasada automática.
+	 */
+	public const LOTE = 100;
+
+	/**
 	 * Meta del curso: su material es público aunque el curso tenga precio.
 	 */
 	public const META_PUBLICO = '_convoca_material_publico';
@@ -43,6 +53,9 @@ class Material {
 		// Al guardar una lección, su adjunto pasa a la carpeta privada si el curso se cobra
 		// (auditoría 2026-12, courses#74).
 		add_action( 'save_post_' . CPT_Leccion::TYPE, array( __CLASS__, 'quizas_mover_a_privado' ), 20, 1 );
+		// Una actualización no vuelve a guardar las lecciones antiguas: la migración se ejecuta
+		// sola, por lotes, hasta terminarla (auditoría 2026-12, H-012).
+		add_action( 'init', array( __CLASS__, 'maybe_migrar' ), 20 );
 	}
 
 	/**
@@ -73,23 +86,128 @@ class Material {
 	 * Migración única: mueve a la carpeta privada los adjuntos de lecciones de cursos de pago.
 	 *
 	 * Se lanza a mano (`wp eval 'Convoca\\Courses\\Material::migrar_privados();'`) y devuelve
-	 * cuántos ficheros movió.
+	 * cuántos ficheros movió. La actualización la ejecuta sola `maybe_migrar()`.
 	 *
 	 * @param int $limit Máximo de lecciones por pasada.
 	 * @return int
 	 */
 	public static function migrar_privados( int $limit = 500 ): int {
+		$limit   = max( 1, $limit );
+		$movidos = 0;
+		$offset  = 0;
+
+		do {
+			$lote     = self::procesar_lote( $offset, $limit );
+			$movidos += (int) $lote['movidos'];
+			$offset  += (int) $lote['procesados'];
+		} while ( (int) $lote['procesados'] === $limit );
+
+		return $movidos;
+	}
+
+	/**
+	 * Ejecuta la migración automática de adjuntos por lotes.
+	 *
+	 * Guarda la versión del plugin, el desplazamiento del lote y si ya terminó, para que una
+	 * actualización con muchos ficheros no bloquee la primera petición ni se repita en cada una.
+	 *
+	 * @return void
+	 */
+	public static function maybe_migrar(): void {
+		if ( ! self::migracion_necesaria() ) {
+			return;
+		}
+
+		$version = self::version();
+		$estado  = get_option( self::MIGRACION_OPTION, array() );
+		$estado  = is_array( $estado ) ? $estado : array();
+
+		if ( (string) ( $estado['version'] ?? '' ) !== $version ) {
+			$estado = array(
+				'version'  => $version,
+				'hecho'    => false,
+				'offset'   => 0,
+				'movidos'  => 0,
+				'fallidos' => 0,
+			);
+		}
+
+		$offset = max( 0, (int) ( $estado['offset'] ?? 0 ) );
+		$lote   = self::procesar_lote( $offset, self::LOTE );
+
+		$estado['offset']   = $offset + (int) $lote['procesados'];
+		$estado['movidos']  = (int) ( $estado['movidos'] ?? 0 ) + (int) $lote['movidos'];
+		$estado['fallidos'] = (int) ( $estado['fallidos'] ?? 0 ) + (int) $lote['fallidos'];
+		$estado['hecho']    = (int) $lote['procesados'] < self::LOTE;
+
+		if ( $estado['hecho'] ) {
+			$estado['offset'] = 0;
+		}
+
+		update_option( self::MIGRACION_OPTION, $estado, false );
+	}
+
+	/**
+	 * ¿Queda migración pendiente para esta versión del plugin?
+	 *
+	 * @return bool
+	 */
+	public static function migracion_pendiente(): bool {
+		$estado = get_option( self::MIGRACION_OPTION, array() );
+		$estado = is_array( $estado ) ? $estado : array();
+
+		if ( (string) ( $estado['version'] ?? '' ) !== self::version() || empty( $estado['hecho'] ) ) {
+			return true;
+		}
+
+		return (int) ( $estado['fallidos'] ?? 0 ) > 0;
+	}
+
+	/**
+	 * Versión que identifica la migración hecha.
+	 *
+	 * @return string
+	 */
+	private static function version(): string {
+		return defined( 'CONVOCA_COURSES_VERSION' ) ? (string) CONVOCA_COURSES_VERSION : '1';
+	}
+
+	/**
+	 * ¿Falta ejecutar la migración de esta versión?
+	 *
+	 * @return bool
+	 */
+	private static function migracion_necesaria(): bool {
+		$estado = get_option( self::MIGRACION_OPTION, array() );
+		$estado = is_array( $estado ) ? $estado : array();
+
+		return (string) ( $estado['version'] ?? '' ) !== self::version() || empty( $estado['hecho'] );
+	}
+
+	/**
+	 * Procesa un lote de lecciones y mueve los adjuntos de cursos de pago.
+	 *
+	 * @param int $offset Desde qué lección empieza el lote.
+	 * @param int $limit  Cuántas lecciones revisa.
+	 * @return array{procesados: int, movidos: int, fallidos: int}
+	 */
+	private static function procesar_lote( int $offset, int $limit ): array {
 		$lecciones = get_posts(
 			array(
 				'post_type'      => CPT_Leccion::TYPE,
-				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
-				'posts_per_page' => $limit,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+				'posts_per_page' => max( 1, $limit ),
+				'offset'         => max( 0, $offset ),
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
 				'fields'         => 'ids',
 			)
 		);
 
-		$movidos = 0;
-		foreach ( $lecciones as $leccion_id ) {
+		$movidos  = 0;
+		$fallidos = 0;
+
+		foreach ( (array) $lecciones as $leccion_id ) {
 			$adjunto = CPT_Leccion::get_int( (int) $leccion_id, 'adjunto_id' );
 			if ( $adjunto <= 0 ) {
 				continue;
@@ -100,10 +218,16 @@ class Material {
 			}
 			if ( self::mover_a_privado( $adjunto ) ) {
 				++$movidos;
+			} else {
+				++$fallidos;
 			}
 		}
 
-		return $movidos;
+		return array(
+			'procesados' => count( (array) $lecciones ),
+			'movidos'    => $movidos,
+			'fallidos'   => $fallidos,
+		);
 	}
 
 	/**
