@@ -295,12 +295,13 @@ class Desistimiento {
 	 * @return void
 	 */
 	private static function avisar( int $matricula_id, array $prueba ): void {
-		$entidad = Entidad::datos();
-		$course  = (int) get_post_meta( $matricula_id, CPT_Base::META_PREFIX . 'curso', true );
-		$titulo  = $course > 0 ? (string) get_the_title( $course ) : '';
-		$alumno  = (string) get_post_meta( $matricula_id, CPT_Base::META_PREFIX . 'email', true );
-		$importe = (float) get_post_meta( $matricula_id, CPT_Base::META_PREFIX . 'importe', true );
-		$detalle = sprintf(
+		$entidad      = Entidad::datos();
+		$course       = CPT_Matricula::course_id( $matricula_id );
+		$titulo       = $course > 0 ? (string) get_the_title( $course ) : '';
+		$datos_alumno = Notifications::datos_alumno( $matricula_id );
+		$alumno       = (string) ( $datos_alumno[1] ?? '' );
+		$importe      = (float) get_post_meta( $matricula_id, CPT_Base::META_PREFIX . 'importe', true );
+		$detalle      = sprintf(
 			/* translators: 1: curso, 2: matrícula, 3: fecha, 4: importe */
 			__( "Curso: %1\$s\nMatrícula: %2\$d\nFecha: %3\$s\nImporte a devolver: %4\$s", 'convoca-courses' ),
 			$titulo,

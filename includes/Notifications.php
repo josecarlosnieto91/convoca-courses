@@ -308,6 +308,16 @@ class Notifications {
 			}
 		}
 
+		if ( '' === $nombre || '' === $email ) {
+			$user_id = CPT_Matricula::user_id( $enrollment_id );
+			$user    = $user_id > 0 ? get_userdata( $user_id ) : null;
+
+			if ( $user ) {
+				$nombre = '' !== $nombre ? $nombre : (string) ( $user->display_name ?? '' );
+				$email  = '' !== $email ? $email : (string) ( $user->user_email ?? '' );
+			}
+		}
+
 		return array( $nombre, $email );
 	}
 
