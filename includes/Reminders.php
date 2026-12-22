@@ -115,7 +115,7 @@ class Reminders {
 	public static function run_course( int $course_id ): int {
 		$enviados = 0;
 
-		foreach ( Roster::students( $course_id ) as $alumno ) {
+		foreach ( Roster::active_students( $course_id ) as $alumno ) {
 			$user_id   = (int) $alumno['user_id'];
 			$identidad = (int) $alumno['identidad'];
 

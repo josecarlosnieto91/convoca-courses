@@ -96,13 +96,35 @@ class Roster {
 	}
 
 	/**
+	 * Alumnado activo o completado, sin matrículas en la papelera ni canceladas.
+	 *
+	 * Es la lista que se usa para enviar correo, recordatorios, actas e informes: una baja no debe
+	 * seguir recibiendo mensajes ni aparecer en las actas (H-057). El listado rápido con papelera
+	 * se queda en `students()` para la pantalla que permite restaurar.
+	 *
+	 * @param int $course_id Curso.
+	 * @return array<int, array{user_id: int, identidad: int, nombre: string, correo: string, progreso: float, estado: string, en_papelera: bool}>
+	 */
+	public static function active_students( int $course_id ): array {
+		$activos = array();
+
+		foreach ( self::students( $course_id ) as $alumno ) {
+			if ( empty( $alumno['en_papelera'] ) && in_array( (string) $alumno['estado'], self::STATES, true ) ) {
+				$activos[] = $alumno;
+			}
+		}
+
+		return $activos;
+	}
+
+	/**
 	 * Cuántas personas hay matriculadas.
 	 *
 	 * @param int $course_id Curso.
 	 * @return int
 	 */
 	public static function count( int $course_id ): int {
-		return count( self::students( $course_id ) );
+		return count( self::active_students( $course_id ) );
 	}
 
 	/**
@@ -114,7 +136,7 @@ class Roster {
 	public static function emails( int $course_id ): array {
 		$correos = array();
 
-		foreach ( self::students( $course_id ) as $alumno ) {
+		foreach ( self::active_students( $course_id ) as $alumno ) {
 			if ( '' !== $alumno['correo'] && is_email( $alumno['correo'] ) ) {
 				$correos[] = $alumno['correo'];
 			}

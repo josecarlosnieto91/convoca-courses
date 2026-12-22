@@ -46,7 +46,7 @@ class Reports {
 	 */
 	public static function student( int $course_id, int $user_id, int $identidad_id = 0 ): ?array {
 		$alumno = null;
-		foreach ( Roster::students( $course_id ) as $fila ) {
+		foreach ( Roster::active_students( $course_id ) as $fila ) {
 			if ( (int) $fila['user_id'] === $user_id && (int) $fila['identidad'] === $identidad_id ) {
 				$alumno = $fila;
 				break;
@@ -104,7 +104,7 @@ class Reports {
 	public static function rows( int $course_id ): array {
 		$salida = array();
 
-		foreach ( Roster::students( $course_id ) as $alumno ) {
+		foreach ( Roster::active_students( $course_id ) as $alumno ) {
 			$fila = self::student( $course_id, (int) $alumno['user_id'], (int) $alumno['identidad'] );
 			if ( null !== $fila ) {
 				$salida[] = $fila;

@@ -116,4 +116,42 @@ final class GroupEmailTest extends TestCase {
 		$this->assertSame( 'por-identidad@example.test', Mailer::$enviados[0][0] );
 		$this->assertSame( 'mensaje-grupo', Mailer::$enviados[0][3]['template'] );
 	}
+
+	/**
+	 * El correo de grupo no escribe a una matrícula en la papelera ni a una cancelada.
+	 */
+	public function test_no_escribe_a_matriculas_en_papelera_ni_canceladas(): void {
+		$GLOBALS['convoca_courses_filtros']['convoca_courses_has_pro'] = true;
+		$prefijo                                  = CPT_Base::META_PREFIX;
+		$GLOBALS['convoca_courses_usuarios'][585] = (object) array(
+			'ID'           => 585,
+			'display_name' => 'En papelera',
+			'user_email'   => 'papelera@example.test',
+		);
+		$GLOBALS['convoca_test_post_types'][104]  = CPT_Matricula::TYPE;
+		$GLOBALS['convoca_test_post_types'][105]  = CPT_Matricula::TYPE;
+		$GLOBALS['convoca_test_meta'][104]        = array(
+			$prefijo . 'curso_id' => 3,
+			$prefijo . 'user_id'  => 585,
+			$prefijo . 'estado'   => 'activa',
+		);
+		$GLOBALS['convoca_test_meta'][105]        = array(
+			$prefijo . 'curso_id' => 3,
+			$prefijo . 'user_id'  => 585,
+			$prefijo . 'estado'   => 'cancelada',
+		);
+		$GLOBALS['convoca_test_posts'][104]       = (object) array(
+			'ID'          => 104,
+			'post_status' => 'trash',
+		);
+		$GLOBALS['convoca_test_posts'][105]       = (object) array(
+			'ID'          => 105,
+			'post_status' => 'publish',
+		);
+
+		$enviados = Group_Email::send( 3, 'Aviso', 'Mensaje' );
+
+		$this->assertSame( 2, $enviados );
+		$this->assertNotContains( 'papelera@example.test', array_column( Mailer::$enviados, 0 ) );
+	}
 }

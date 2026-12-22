@@ -54,7 +54,7 @@ class Group_Email {
 
 		$enviados = 0;
 
-		foreach ( Roster::students( $course_id ) as $alumno ) {
+		foreach ( Roster::active_students( $course_id ) as $alumno ) {
 			// El alumnado matriculado por correo no tiene usuario de WordPress: se avisa por su
 			// identidad, igual que los recordatorios (courses#52).
 			$identidad = (int) $alumno['identidad'];
