@@ -299,7 +299,7 @@ class Desistimiento {
 		$course       = CPT_Matricula::course_id( $matricula_id );
 		$titulo       = $course > 0 ? (string) get_the_title( $course ) : '';
 		$datos_alumno = Notifications::datos_alumno( $matricula_id );
-		$alumno       = (string) ( $datos_alumno[1] ?? '' );
+		$alumno       = (string) $datos_alumno[1];
 		$importe      = (float) get_post_meta( $matricula_id, CPT_Base::META_PREFIX . 'importe', true );
 		$detalle      = sprintf(
 			/* translators: 1: curso, 2: matrícula, 3: fecha, 4: importe */
