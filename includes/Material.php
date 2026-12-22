@@ -384,7 +384,9 @@ class Material {
 	 */
 	public static function directorio_privado( string $subcarpeta = '' ): string {
 		$subidas = wp_get_upload_dir();
-		$basedir = (string) $subidas['basedir'];
+		// `trim()` deja el valor fuera de `non-empty-string`: la comprobación de vacío sigue
+		// teniendo sentido si uploads no está configurado y los stubs nuevos de WordPress lo saben.
+		$basedir = trim( (string) $subidas['basedir'] );
 
 		if ( '' === $basedir ) {
 			return '';
