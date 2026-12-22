@@ -36,6 +36,23 @@ final class CsvTest extends TestCase {
 	}
 
 	/**
+	 * Comillas y salto de línea: la celda sigue siendo una sola celda CSV válida.
+	 */
+	public function test_comillas_y_salto_de_linea(): void {
+		$this->assertSame( "\"Ana \"\"La Jefa\"\"\nlínea 2\"", Csv::celda( "Ana \"La Jefa\"\nlínea 2" ) );
+	}
+
+	/**
+	 * Una fórmula precedida de comillas iniciales tampoco se cuela.
+	 */
+	public function test_formula_con_comillas_iniciales_se_neutraliza(): void {
+		foreach ( array( '"=1+1', '""+1', '"@SUM(A1)' ) as $valor ) {
+			$celda = Csv::celda( $valor );
+			$this->assertStringStartsWith( '"\'', $celda, $valor );
+		}
+	}
+
+	/**
 	 * La línea del acta usa el mismo escapado.
 	 */
 	public function test_el_acta_usa_el_escapado(): void {
