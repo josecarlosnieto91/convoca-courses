@@ -105,6 +105,7 @@ if ( ! $convoca_courses_keep ) {
 	// `convoca_courses_access_log_anchor` NO se borra mientras se conserve la tabla de accesos:
 	// sin el ancla, la cadena que queda tras una purga no se puede verificar (H-055).
 	wp_clear_scheduled_hook( 'convoca_courses_purgar_pruebas' );
+	wp_clear_scheduled_hook( 'convoca_courses_access_log_purge' );
 
 	// Transients del módulo (fallos de código, avisos del editor...). `LIKE` cubre los que llevan
 	// identificador al final.

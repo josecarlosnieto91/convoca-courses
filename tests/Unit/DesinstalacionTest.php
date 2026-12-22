@@ -84,5 +84,11 @@ final class DesinstalacionTest extends TestCase {
 
 		$sql = implode( "\n", $GLOBALS['wpdb']->consultas );
 		$this->assertStringContainsString( '_transient_convoca_courses_%', $sql, 'también se limpian los transients del módulo' );
+
+		$this->assertContains(
+			'convoca_courses_access_log_purge',
+			(array) ( $GLOBALS['convoca_test_cron_quitados'] ?? array() ),
+			'el cron del registro de accesos (Access_Log::CRON) se programa en init y debe limpiarse al desinstalar'
+		);
 	}
 }
