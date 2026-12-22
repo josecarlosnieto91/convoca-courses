@@ -276,6 +276,31 @@ class ExamViewDatosTest extends TestCase {
 	}
 
 	/**
+	 * Un anónimo no ve el intento de una matrícula por identidad: los dos ids a cero no son dueños.
+	 */
+	public function test_un_anonimo_no_ve_el_intento_de_identidad(): void {
+		$this->examen( 7, 3 );
+		unset( $_COOKIE[ \Convoca\Courses\Identidad::COOKIE ] );
+		$intento = array(
+			'id'           => '11',
+			'exam_id'      => '7',
+			'course_id'    => '3',
+			'user_id'      => '0',
+			'identidad_id' => '7',
+			'estado'       => 'enviado',
+			'puntuacion'   => '7.5',
+			'aprobado'     => '1',
+		);
+
+		$_GET['convoca_intento'] = '11';
+		$GLOBALS['wpdb']->filas  = array( $intento );
+
+		$datos = Exam_View::data( 7, 0 );
+
+		$this->assertNull( $datos['result'], 'sin cookie, 0 === 0 no convierte al anónimo en dueño' );
+	}
+
+	/**
 	 * Un curso con la fecha de fin pasada marca el examen como caducado.
 	 */
 	public function test_un_curso_terminado_marca_el_examen_caducado(): void {

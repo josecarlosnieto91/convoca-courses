@@ -186,8 +186,8 @@ class Attempts {
 		}
 
 		$dueno_ok = $identidad_id > 0
-			? (int) $attempt['identidad_id'] === $identidad_id
-			: (int) $attempt['user_id'] === $user_id;
+			? (int) ( $attempt['identidad_id'] ?? 0 ) === $identidad_id
+			: $user_id > 0 && (int) $attempt['user_id'] === $user_id;
 
 		if ( ! $dueno_ok ) {
 			return new \WP_Error( 'convoca_courses_attempt_owner', __( 'Este intento no es tuyo.', 'convoca-courses' ) );
