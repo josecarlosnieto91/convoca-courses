@@ -48,6 +48,7 @@ final class AdminPantallasPendientesTest extends TestCase {
 		$this->previo = array(
 			'meta'     => $GLOBALS['convoca_test_meta'] ?? array(),
 			'tipos'    => $GLOBALS['convoca_test_post_types'] ?? array(),
+			'cpts'     => $GLOBALS['convoca_test_cpt_registrados'] ?? array(),
 			'titulos'  => $GLOBALS['convoca_courses_titulos'] ?? array(),
 			'usuarios' => $GLOBALS['convoca_courses_usuarios'] ?? array(),
 			'caps'     => $GLOBALS['convoca_test_caps'] ?? array(),
@@ -62,36 +63,38 @@ final class AdminPantallasPendientesTest extends TestCase {
 			'post'     => $_POST, // phpcs:ignore WordPress.Security.NonceVerification.Missing -- ídem.
 		);
 
-		$GLOBALS['convoca_test_meta']        = array();
-		$GLOBALS['convoca_test_post_types']  = array();
-		$GLOBALS['convoca_courses_titulos']  = array();
-		$GLOBALS['convoca_courses_usuarios'] = array();
-		$GLOBALS['convoca_test_caps']        = array( 'convoca_manage_courses' => true );
-		$GLOBALS['convoca_courses_nonce_ok'] = true;
-		$GLOBALS['convoca_courses_opciones'] = array();
-		$GLOBALS['convoca_courses_filtros']  = array( 'convoca_courses_has_pro' => false );
-		$GLOBALS['convoca_courses_submenus'] = array();
-		$GLOBALS['convoca_courses_guiones']  = array();
-		$GLOBALS['convoca_courses_medios']   = null;
-		$GLOBALS['convoca_courses_sitio']    = 'Academia de prueba';
-		$_GET                                = array();
-		$_POST                               = array();
+		$GLOBALS['convoca_test_meta']            = array();
+		$GLOBALS['convoca_test_post_types']      = array();
+		$GLOBALS['convoca_test_cpt_registrados'] = array();
+		$GLOBALS['convoca_courses_titulos']      = array();
+		$GLOBALS['convoca_courses_usuarios']     = array();
+		$GLOBALS['convoca_test_caps']            = array( 'convoca_manage_courses' => true );
+		$GLOBALS['convoca_courses_nonce_ok']     = true;
+		$GLOBALS['convoca_courses_opciones']     = array();
+		$GLOBALS['convoca_courses_filtros']      = array( 'convoca_courses_has_pro' => false );
+		$GLOBALS['convoca_courses_submenus']     = array();
+		$GLOBALS['convoca_courses_guiones']      = array();
+		$GLOBALS['convoca_courses_medios']       = null;
+		$GLOBALS['convoca_courses_sitio']        = 'Academia de prueba';
+		$_GET                                    = array();
+		$_POST                                   = array();
 	}
 
 	/**
 	 * Restaura los dobles.
 	 */
 	protected function tearDown(): void {
-		$GLOBALS['convoca_test_meta']        = $this->previo['meta'];
-		$GLOBALS['convoca_test_post_types']  = $this->previo['tipos'];
-		$GLOBALS['convoca_courses_titulos']  = $this->previo['titulos'];
-		$GLOBALS['convoca_courses_usuarios'] = $this->previo['usuarios'];
-		$GLOBALS['convoca_test_caps']        = $this->previo['caps'];
-		$GLOBALS['convoca_courses_opciones'] = $this->previo['opciones'];
-		$GLOBALS['convoca_courses_filtros']  = $this->previo['filtros'];
-		$GLOBALS['convoca_courses_submenus'] = $this->previo['submenus'];
-		$GLOBALS['convoca_courses_guiones']  = $this->previo['guiones'];
-		$GLOBALS['convoca_courses_sitio']    = $this->previo['sitio'];
+		$GLOBALS['convoca_test_meta']            = $this->previo['meta'];
+		$GLOBALS['convoca_test_post_types']      = $this->previo['tipos'];
+		$GLOBALS['convoca_test_cpt_registrados'] = $this->previo['cpts'];
+		$GLOBALS['convoca_courses_titulos']      = $this->previo['titulos'];
+		$GLOBALS['convoca_courses_usuarios']     = $this->previo['usuarios'];
+		$GLOBALS['convoca_test_caps']            = $this->previo['caps'];
+		$GLOBALS['convoca_courses_opciones']     = $this->previo['opciones'];
+		$GLOBALS['convoca_courses_filtros']      = $this->previo['filtros'];
+		$GLOBALS['convoca_courses_submenus']     = $this->previo['submenus'];
+		$GLOBALS['convoca_courses_guiones']      = $this->previo['guiones'];
+		$GLOBALS['convoca_courses_sitio']        = $this->previo['sitio'];
 
 		if ( null === $this->previo['nonce'] ) {
 			unset( $GLOBALS['convoca_courses_nonce_ok'] );
@@ -286,24 +289,24 @@ final class AdminPantallasPendientesTest extends TestCase {
 	 * #125: columnas legibles y filtro por curso en lecciones y matrículas.
 	 */
 	public function test_columnas_legibles_y_filtro_por_curso(): void {
-		$GLOBALS['convoca_test_post_types'][5]   = CPT_Curso::TYPE;
-		$GLOBALS['convoca_test_post_types'][9]   = CPT_Modulo::TYPE;
-		$GLOBALS['convoca_test_post_types'][80]  = CPT_Leccion::TYPE;
-		$GLOBALS['convoca_courses_titulos'][5]   = 'Curso de prueba';
-		$GLOBALS['convoca_courses_titulos'][9]   = 'Módulo 1';
-		$GLOBALS['convoca_test_titulos'][5]      = 'Curso de prueba';
-		$GLOBALS['convoca_test_titulos'][9]      = 'Módulo 1';
-		$GLOBALS['convoca_test_meta'][9]         = array( CPT_Base::META_PREFIX . 'curso_id' => '5' );
-		$GLOBALS['convoca_test_meta'][80]        = array(
+		$GLOBALS['convoca_test_post_types'][5]                 = CPT_Curso::TYPE;
+		$GLOBALS['convoca_test_post_types'][9]                 = CPT_Modulo::TYPE;
+		$GLOBALS['convoca_test_post_types'][80]                = CPT_Leccion::TYPE;
+		$GLOBALS['convoca_courses_titulos'][5]                 = 'Curso de prueba';
+		$GLOBALS['convoca_courses_titulos'][9]                 = 'Módulo 1';
+		$GLOBALS['convoca_test_titulos'][5]                    = 'Curso de prueba';
+		$GLOBALS['convoca_test_titulos'][9]                    = 'Módulo 1';
+		$GLOBALS['convoca_test_meta'][9]                       = array( CPT_Base::META_PREFIX . 'curso_id' => '5' );
+		$GLOBALS['convoca_test_meta'][80]                      = array(
 			'_convoca_tipo'      => 'pdf',
 			'_convoca_modulo_id' => '9',
 		);
-		$GLOBALS['convoca_courses_usuarios'][29] = (object) array(
+		$GLOBALS['convoca_courses_usuarios'][29]               = (object) array(
 			'ID'           => 29,
 			'display_name' => 'Alumna de Prueba',
 			'user_email'   => 'alumna@example.test',
 		);
-		$GLOBALS['convoca_test_meta'][196]       = array(
+		$GLOBALS['convoca_test_meta'][196]                     = array(
 			'_convoca_curso_id'    => '5',
 			'_convoca_user_id'     => '29',
 			'_convoca_estado'      => 'activa',
@@ -311,6 +314,8 @@ final class AdminPantallasPendientesTest extends TestCase {
 			'_convoca_pago_id'     => '308',
 			'_convoca_cert_codigo' => 'CC177196KMJQLMLM',
 		);
+		$GLOBALS['convoca_test_cpt_registrados']               = array( 'pago' );
+		$GLOBALS['convoca_test_caps']['convoca_view_payments'] = true;
 
 		$columnas = new Admin_Columns();
 
@@ -334,7 +339,11 @@ final class AdminPantallasPendientesTest extends TestCase {
 		$this->assertStringContainsString( 'Curso de prueba', $modulo, 'el módulo lleva su curso' );
 		$this->assertStringContainsString( 'Activa', $estado );
 		$this->assertStringContainsString( 'pago #308', $estado );
-		$this->assertStringContainsString( 'post.php?post=308', $estado, 'el pago enlaza a su edición' );
+		$this->assertStringContainsString(
+			'href="https://example.org/wp-admin/admin.php?page=conv-gateway-payments-detail&id=308"',
+			$estado,
+			'el pago enlaza a su pantalla real en Gateway'
+		);
 		$this->assertStringContainsString( 'verificar-curso', $cert, 'el certificado enlaza a la verificación' );
 		$this->assertStringContainsString( 'Alumna de Prueba', $persona );
 
@@ -378,6 +387,148 @@ final class AdminPantallasPendientesTest extends TestCase {
 		$columnas->filtrar_por_curso( $query );
 		$this->assertSame( '_convoca_curso_id', $query->args['meta_query'][0]['key'] );
 		$this->assertSame( 5, $query->args['meta_query'][0]['value'] );
+	}
+
+	/**
+	 * #125: el enlace al pago apunta a la pantalla real de Gateway y, sin acceso, deja texto plano.
+	 *
+	 * El CPT `pago` de Gateway se registra con `show_ui=false` y `_edit_link=''`: su
+	 * `get_edit_post_link()` devuelve vacío y antes la celda nunca enlazaba.
+	 */
+	public function test_enlace_al_pago_usa_el_detalle_de_gateway(): void {
+		$GLOBALS['convoca_test_cpt_registrados'] = array( 'pago' );
+		$GLOBALS['convoca_test_meta'][197]       = array(
+			'_convoca_curso_id' => '5',
+			'_convoca_user_id'  => '29',
+			'_convoca_estado'   => 'activa',
+			'_convoca_pago'     => 'gateway',
+			'_convoca_pago_id'  => '45',
+		);
+
+		$columnas = new Admin_Columns();
+
+		$GLOBALS['convoca_test_caps']['convoca_view_payments'] = true;
+		ob_start();
+		$columnas->matricula_cell( 'convoca_estado', 197 );
+		$con_enlace = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'Activa', $con_enlace );
+		$this->assertStringContainsString( 'pago #45', $con_enlace );
+		$this->assertStringContainsString(
+			'href="https://example.org/wp-admin/admin.php?page=conv-gateway-payments-detail&id=45"',
+			$con_enlace,
+			'el pago enlaza a la pantalla de detalle de Gateway'
+		);
+		$this->assertStringNotContainsString(
+			'post.php?post=45',
+			$con_enlace,
+			'no inventa una pantalla de edición que el CPT pago no tiene'
+		);
+
+		$GLOBALS['convoca_test_caps']['convoca_view_payments'] = false;
+		ob_start();
+		$columnas->matricula_cell( 'convoca_estado', 197 );
+		$sin_acceso = (string) ob_get_clean();
+
+		$this->assertStringNotContainsString( '<a ', $sin_acceso, 'sin acceso al pago queda el texto plano' );
+		$this->assertSame( 'Activa · pago #45', $sin_acceso );
+
+		// Sin Gateway activo (tipo `pago` sin registrar) tampoco hay pantalla a la que enlazar.
+		$GLOBALS['convoca_test_cpt_registrados']               = array();
+		$GLOBALS['convoca_test_caps']['convoca_view_payments'] = true;
+		ob_start();
+		$columnas->matricula_cell( 'convoca_estado', 197 );
+		$sin_gateway = (string) ob_get_clean();
+
+		$this->assertStringNotContainsString( '<a ', $sin_gateway );
+		$this->assertSame( 'Activa · pago #45', $sin_gateway );
+	}
+
+	/**
+	 * #125: `parse_query` recibe `post_type` en array y no debe convertir el array a texto.
+	 */
+	public function test_filtro_por_curso_con_post_type_en_array_no_avisa(): void {
+		$columnas = new Admin_Columns();
+		$avisos   = array();
+
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- la prueba captura los avisos de PHP para exigir que no haya ninguno.
+		set_error_handler(
+			static function ( int $errno, string $errstr ) use ( &$avisos ): bool {
+				unset( $errno );
+				$avisos[] = $errstr;
+				return true;
+			}
+		);
+
+		try {
+			$ajeno   = $this->query_doble( array( 'post_type' => array( 'post', 'page' ) ) );
+			$mixto   = $this->query_doble( array( 'post_type' => array( 'post', CPT_Matricula::TYPE ) ) );
+			$leccion = $this->query_doble( array( 'post_type' => array( CPT_Leccion::TYPE ) ) );
+			$texto   = $this->query_doble( array( 'post_type' => CPT_Matricula::TYPE ) );
+
+			$_GET['convoca_curso_filter'] = '5';
+
+			$columnas->filtrar_por_curso( $ajeno );
+			$columnas->filtrar_por_curso( $mixto );
+			$columnas->filtrar_por_curso( $leccion );
+			$columnas->filtrar_por_curso( $texto );
+		} finally {
+			restore_error_handler();
+		}
+
+		$this->assertSame( array(), $avisos, 'ningún aviso de PHP con post_type en array' );
+		$this->assertArrayNotHasKey( 'meta_query', $ajeno->args, 'un tipo ajeno no toca la consulta' );
+		$this->assertSame( '_convoca_curso_id', $mixto->args['meta_query'][0]['key'], 'un array con matrículas sí filtra' );
+		$this->assertSame( 5, $mixto->args['meta_query'][0]['value'] );
+		$this->assertArrayHasKey( 'meta_query', $leccion->args, 'un array con lecciones sí filtra' );
+		$this->assertArrayHasKey( 'meta_query', $texto->args, 'el post_type en cadena sigue filtrando' );
+	}
+
+	/**
+	 * Doble mínimo de `WP_Query` para probar `parse_query`.
+	 *
+	 * @param array<string, mixed> $args Argumentos de la consulta.
+	 * @return object
+	 */
+	private function query_doble( array $args ): object {
+		return new class( $args ) {
+			/**
+			 * Argumentos de la consulta.
+			 *
+			 * @var array<string, mixed>
+			 */
+			public array $args;
+
+			/**
+			 * Guarda los argumentos iniciales.
+			 *
+			 * @param array<string, mixed> $args Argumentos.
+			 */
+			public function __construct( array $args ) {
+				$this->args = $args;
+			}
+
+			/**
+			 * Lee un argumento.
+			 *
+			 * @param string $clave Clave.
+			 * @return mixed
+			 */
+			public function get( string $clave ) {
+				return $this->args[ $clave ] ?? '';
+			}
+
+			/**
+			 * Escribe un argumento.
+			 *
+			 * @param string $clave Clave.
+			 * @param mixed  $valor Valor.
+			 * @return void
+			 */
+			public function set( string $clave, $valor ): void {
+				$this->args[ $clave ] = $valor;
+			}
+		};
 	}
 
 	/**

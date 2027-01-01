@@ -193,6 +193,19 @@ if ( ! function_exists( 'do_action' ) ) {
 	}
 }
 
+if ( ! function_exists( 'post_type_exists' ) ) {
+	/**
+	 * Si un tipo de contenido está registrado (doble que lee `convoca_test_cpt_registrados`).
+	 *
+	 * @param string $post_type Tipo de contenido.
+	 * @return bool
+	 */
+	function post_type_exists( $post_type ) {
+		$tipos = isset( $GLOBALS['convoca_test_cpt_registrados'] ) ? (array) $GLOBALS['convoca_test_cpt_registrados'] : array();
+		return in_array( (string) $post_type, $tipos, true );
+	}
+}
+
 if ( ! function_exists( 'get_post_type' ) ) {
 	/**
 	 * Tipo de contenido desde un mapa que fija la prueba.

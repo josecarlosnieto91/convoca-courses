@@ -67,6 +67,7 @@
         <element value="convoca_enroll_courses"/>
         <element value="convoca_view_certificates"/>
         <element value="convoca_grade_courses"/>
+        <element value="convoca_view_payments"/>
       </property>
     </properties>
   </rule>

@@ -74,7 +74,18 @@ class Admin_Columns {
 			return;
 		}
 
-		$post_type = (string) $query->get( 'post_type' );
+		$post_type = $query->get( 'post_type' );
+
+		if ( is_array( $post_type ) ) {
+			// `WP_Query` admite varios tipos a la vez (`['post', 'page']`): el array no se convierte a
+			// texto (disparaba «Array to string conversion» en cada consulta, courses#125).
+			$tipos     = array_filter( $post_type, 'is_string' );
+			$post_type = in_array( CPT_Matricula::TYPE, $tipos, true )
+				? CPT_Matricula::TYPE
+				: ( in_array( CPT_Leccion::TYPE, $tipos, true ) ? CPT_Leccion::TYPE : '' );
+		}
+
+		$post_type = is_string( $post_type ) ? $post_type : '';
 
 		if ( ! in_array( $post_type, array( CPT_Leccion::TYPE, CPT_Matricula::TYPE ), true ) ) {
 			return;
@@ -178,12 +189,12 @@ class Admin_Columns {
 				echo esc_html( $course_id > 0 ? (string) get_the_title( $course_id ) : '—' );
 				break;
 			case 'convoca_estado':
-				$label   = CPT_Matricula::status_label( CPT_Matricula::status( $post_id ) );
-				$pago_id = CPT_Matricula::get_int( $post_id, 'pago_id', 0 );
-				$enlace  = $pago_id > 0 ? (string) get_edit_post_link( $pago_id ) : '';
+				$label = CPT_Matricula::status_label( CPT_Matricula::status( $post_id ) );
 
 				if ( 'gateway' === CPT_Matricula::get_string( $post_id, 'pago' ) ) {
-					$pay = '' !== $enlace
+					$pago_id = CPT_Matricula::get_int( $post_id, 'pago_id', 0 );
+					$enlace  = self::pago_admin_url( $pago_id );
+					$pay     = '' !== $enlace
 						? '<a href="' . esc_url( $enlace ) . '">' . esc_html( Course_Payment::label( $post_id ) ) . '</a>'
 						: esc_html( Course_Payment::label( $post_id ) );
 					echo esc_html( $label ) . ' · ' . $pay; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- el enlace va escapado y el texto también.
@@ -200,6 +211,27 @@ class Admin_Columns {
 				}
 				break;
 		}
+	}
+
+	/**
+	 * URL del detalle de un pago en Gateway, si la pantalla existe y la persona puede verla.
+	 *
+	 * El tipo `pago` de Gateway se registra con `show_ui=false` y `_edit_link=''`: su
+	 * `get_edit_post_link()` devuelve siempre vacío y el enlace de la celda nunca se pintaba
+	 * (courses#125). Gateway sí tiene una pantalla real de detalle
+	 * (`admin.php?page=conv-gateway-payments-detail&id=<id>`, capacidad `convoca_view_payments`): se
+	 * enlaza ahí cuando su tipo está registrado y la persona puede ver pagos; si no, la celda deja el
+	 * texto plano, coherente con que el pago no tiene pantalla de edición propia.
+	 *
+	 * @param int $pago_id Pago.
+	 * @return string URL, o cadena vacía si no hay pantalla accesible.
+	 */
+	private static function pago_admin_url( int $pago_id ): string {
+		if ( $pago_id <= 0 || ! post_type_exists( 'pago' ) || ! current_user_can( 'convoca_view_payments' ) ) {
+			return '';
+		}
+
+		return admin_url( 'admin.php?page=conv-gateway-payments-detail&id=' . $pago_id );
 	}
 
 	/**
