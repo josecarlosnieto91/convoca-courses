@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Jose Carlos Nieto Ramos
+# Copyright (C) 2027 Jose Carlos Nieto Ramos
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T22:54:58+00:00\n"
+"POT-Creation-Date: 2027-01-01T12:46:46+00:00\n"
 "Project-Id-Version: Convoca Courses 0.26.23\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
@@ -62,7 +62,7 @@ msgid "Estado"
 msgstr ""
 
 #: admin/class-admin-columns.php:49
-#: templates/ajustes.php:199
+#: templates/ajustes.php:205
 #: templates/curso.php:53
 #: templates/metabox-curso.php:60
 msgid "Certificado"
@@ -618,26 +618,26 @@ msgstr ""
 msgid "Faltan el nombre, el NIF o el correo de desistimiento de la entidad. Rellénalos en Cursos → Ajustes antes de publicar esta página."
 msgstr ""
 
-#: includes/Course_Payment.php:100
+#: includes/Course_Payment.php:116
 msgid "El cobro no está disponible en este sitio."
 msgstr ""
 
-#: includes/Course_Payment.php:109
+#: includes/Course_Payment.php:125
 msgid "El curso no tiene importe que cobrar."
 msgstr ""
 
-#: includes/Course_Payment.php:115
+#: includes/Course_Payment.php:131
 msgid "Este curso está en una moneda que la pasarela no cobra."
 msgstr ""
 
 #. translators: 1: site name, 2: course title.
-#: includes/Course_Payment.php:142
+#: includes/Course_Payment.php:158
 #, php-format
 msgid "%1$s — Matrícula del curso %2$s"
 msgstr ""
 
 #. translators: %d: payment identifier.
-#: includes/Course_Payment.php:359
+#: includes/Course_Payment.php:387
 #, php-format
 msgid "pago #%d"
 msgstr ""
@@ -774,7 +774,7 @@ msgid "Desistimiento registrado. Has perdido el acceso al curso y la entidad tra
 msgstr ""
 
 #. translators: 1: curso, 2: matrícula, 3: fecha, 4: importe
-#: includes/Desistimiento.php:305
+#: includes/Desistimiento.php:306
 #, php-format
 msgid ""
 "Curso: %1$s\n"
@@ -783,19 +783,19 @@ msgid ""
 "Importe a devolver: %4$s"
 msgstr ""
 
-#: includes/Desistimiento.php:316
+#: includes/Desistimiento.php:317
 msgid "Desistimiento solicitado"
 msgstr ""
 
-#: includes/Desistimiento.php:317
+#: includes/Desistimiento.php:318
 msgid "El acceso al curso ya está cortado. La devolución se ejecuta desde el gateway."
 msgstr ""
 
-#: includes/Desistimiento.php:325
+#: includes/Desistimiento.php:326
 msgid "Tu desistimiento ha quedado registrado"
 msgstr ""
 
-#: includes/Desistimiento.php:326
+#: includes/Desistimiento.php:327
 msgid "Conserva este correo como prueba de tu solicitud."
 msgstr ""
 
@@ -820,28 +820,28 @@ msgstr ""
 msgid "El plazo de matrícula de este curso no está abierto."
 msgstr ""
 
-#: includes/Enrollment.php:268
-msgid "Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte."
-msgstr ""
-
-#: includes/Enrollment.php:278
-#: includes/Enrollment.php:324
-msgid "No hay ninguna convocatoria abierta con plazas para este curso."
-msgstr ""
-
-#: includes/Enrollment.php:284
-#: includes/Enrollment.php:330
-msgid "No quedan plazas en este curso."
-msgstr ""
-
-#: includes/Enrollment.php:303
+#: includes/Enrollment.php:267
 msgid "Ya estás matriculado en este curso."
 msgstr ""
 
+#: includes/Enrollment.php:293
+#: includes/Enrollment.php:411
+msgid "No hay ninguna convocatoria abierta con plazas para este curso."
+msgstr ""
+
+#: includes/Enrollment.php:299
+#: includes/Enrollment.php:417
+msgid "No quedan plazas en este curso."
+msgstr ""
+
 #. translators: 1: course title, 2: user display name.
-#: includes/Enrollment.php:346
+#: includes/Enrollment.php:315
 #, php-format
 msgid "%1$s — %2$s"
+msgstr ""
+
+#: includes/Enrollment.php:401
+msgid "Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte."
 msgstr ""
 
 #: includes/Entidad.php:34
@@ -1022,7 +1022,7 @@ msgid "Tu acceso al curso"
 msgstr ""
 
 #: includes/Identidad_Acceso.php:255
-msgid "Entra con este enlace (caduca en 24 horas):"
+msgid "Entra con este enlace (caduca en 15 minutos):"
 msgstr ""
 
 #: includes/Identidad_Acceso.php:263
@@ -1090,24 +1090,24 @@ msgstr ""
 msgid "Entrar con el código"
 msgstr ""
 
-#: includes/Material.php:215
+#: includes/Material.php:341
 msgid "El material no corresponde a esa lección."
 msgstr ""
 
-#: includes/Material.php:216
-#: includes/Material.php:237
+#: includes/Material.php:342
+#: includes/Material.php:363
 msgid "No encontrado"
 msgstr ""
 
-#: includes/Material.php:226
+#: includes/Material.php:352
 msgid "Este material es para el alumnado matriculado."
 msgstr ""
 
-#: includes/Material.php:227
+#: includes/Material.php:353
 msgid "Acceso restringido"
 msgstr ""
 
-#: includes/Material.php:236
+#: includes/Material.php:362
 msgid "El fichero no está disponible."
 msgstr ""
 
@@ -1275,7 +1275,7 @@ msgid "Has completado las lecciones y el examen sigue pendiente. Puedes hacerlo 
 msgstr ""
 
 #. translators: 1: curso, 2: alumno, 3: correo, 4: código
-#: includes/Notifications.php:336
+#: includes/Notifications.php:346
 #, php-format
 msgid ""
 "Curso terminado: %1$s\n"
@@ -1284,7 +1284,7 @@ msgid ""
 "Certificado: %4$s"
 msgstr ""
 
-#: includes/Notifications.php:345
+#: includes/Notifications.php:355
 msgid "Curso terminado"
 msgstr ""
 
@@ -1413,16 +1413,20 @@ msgstr ""
 msgid "Estado no válido."
 msgstr ""
 
-#: includes/Settings.php:47
+#: includes/Settings.php:54
+msgid "Convoca Courses: falta la librería Dompdf que aporta Convoca Core. Los certificados e informes en PDF no se generarán hasta que esté disponible; el CSV y el resto del curso funcionan."
+msgstr ""
+
+#: includes/Settings.php:66
 #: templates/ajustes.php:15
 msgid "Ajustes de Convoca Courses"
 msgstr ""
 
-#: includes/Settings.php:48
+#: includes/Settings.php:67
 msgid "Ajustes"
 msgstr ""
 
-#: includes/Settings.php:249
+#: includes/Settings.php:268
 msgid "No tienes permisos para ver esta página."
 msgstr ""
 
@@ -1439,7 +1443,7 @@ msgstr ""
 msgid "El CSV no tiene preguntas legibles."
 msgstr ""
 
-#: includes/Shortcodes.php:575
+#: includes/Shortcodes.php:577
 msgid "No se ha encontrado el curso o la lección indicados."
 msgstr ""
 
@@ -1573,176 +1577,180 @@ msgid "(provisional)"
 msgstr ""
 
 #: templates/ajustes.php:19
+msgid "La migración del material de los cursos de pago está pendiente: hay adjuntos que todavía pueden descargarse por URL directa. Se procesan por lotes al cargar el sitio."
+msgstr ""
+
+#: templates/ajustes.php:25
 msgid "Las lecciones de vídeo son una función PRO. Sin licencia, los cursos funcionan con texto, adjuntos y PDF."
 msgstr ""
 
-#: templates/ajustes.php:26
+#: templates/ajustes.php:32
 msgid "Vídeo (PRO)"
 msgstr ""
 
-#: templates/ajustes.php:28
+#: templates/ajustes.php:34
 msgid "El vídeo no se aloja en este plugin: se firma una URL de corta duración contra un almacenamiento compatible con S3 (R2, B2, Wasabi, MinIO)."
 msgstr ""
 
-#: templates/ajustes.php:33
+#: templates/ajustes.php:39
 msgid "Endpoint"
 msgstr ""
 
-#: templates/ajustes.php:42
+#: templates/ajustes.php:48
 msgid "Bucket"
 msgstr ""
 
-#: templates/ajustes.php:50
+#: templates/ajustes.php:56
 msgid "Región"
 msgstr ""
 
-#: templates/ajustes.php:58
+#: templates/ajustes.php:64
 msgid "Clave de acceso"
 msgstr ""
 
-#: templates/ajustes.php:66
+#: templates/ajustes.php:72
 msgid "Secreto"
 msgstr ""
 
-#: templates/ajustes.php:70
+#: templates/ajustes.php:76
 msgid "Se guarda cifrado. Déjalo vacío para conservar el actual."
 msgstr ""
 
-#: templates/ajustes.php:74
+#: templates/ajustes.php:80
 msgid "Prefijo de objetos"
 msgstr ""
 
-#: templates/ajustes.php:82
+#: templates/ajustes.php:88
 msgid "Estilo de ruta"
 msgstr ""
 
-#: templates/ajustes.php:86
+#: templates/ajustes.php:92
 msgid "Usar estilo de ruta (bucket en la ruta). Desmarca para estilo virtual-host."
 msgstr ""
 
-#: templates/ajustes.php:92
+#: templates/ajustes.php:98
 msgid "Datos de la entidad"
 msgstr ""
 
-#: templates/ajustes.php:94
+#: templates/ajustes.php:100
 msgid "Los usan las condiciones de venta y el recibo. Cada organización rellena los suyos; no vienen escritos en el código."
 msgstr ""
 
 #. translators: %s: lista de campos que faltan.
-#: templates/ajustes.php:102
+#: templates/ajustes.php:108
 #, php-format
 msgid "Faltan datos para publicar las condiciones de venta: %s."
 msgstr ""
 
-#: templates/ajustes.php:128
+#: templates/ajustes.php:134
 msgid "Texto de las condiciones"
 msgstr ""
 
-#: templates/ajustes.php:130
+#: templates/ajustes.php:136
 msgid "Déjalo vacío para usar el texto de fábrica. Si escribes el tuyo, sustituye al de fábrica: cada instalación pone el que le corresponda. Puedes usar los marcadores {{nombre}}, {{nif}}, {{email_desistimiento}}, {{direccion}} y {{telefono}}."
 msgstr ""
 
-#: templates/ajustes.php:140
+#: templates/ajustes.php:146
 msgid "Casilla de consentimiento"
 msgstr ""
 
-#: templates/ajustes.php:142
+#: templates/ajustes.php:148
 msgid "Es la casilla que hay que marcar para matricularse. Sin ella no se puede invocar la excepción del artículo 103.m: los 14 días de desistimiento se respetan completos."
 msgstr ""
 
-#: templates/ajustes.php:155
+#: templates/ajustes.php:161
 msgid "Ofrecer también la renuncia expresa al desistimiento (solo si la entidad lo tiene autorizado)."
 msgstr ""
 
-#: templates/ajustes.php:159
+#: templates/ajustes.php:165
 msgid "La casilla es opcional y solo alcanza al contenido digital: quien no la marque conserva los 14 días completos. Al guardar la matrícula se archiva el texto exacto que se mostró, con la fecha, la IP y el navegador, para poder demostrar el consentimiento."
 msgstr ""
 
-#: templates/ajustes.php:162
+#: templates/ajustes.php:168
 msgid "Solo se ofrece en los cursos marcados como «100 % digital»: si el curso tiene sesiones en directo, tutorías o material físico, esa parte queda fuera de la excepción y la casilla no aparece."
 msgstr ""
 
-#: templates/ajustes.php:172
+#: templates/ajustes.php:178
 msgid "Texto de la casilla de renuncia. Debe decir con claridad que se pierde el derecho al empezar a consumir el contenido, que la casilla es opcional y que el alcance es solo el contenido digital. Si se deja vacío, se usa la redacción de fábrica."
 msgstr ""
 
 #. translators: 1: versión de fábrica, 2: fecha del cambio.
-#: templates/ajustes.php:180
+#: templates/ajustes.php:186
 #, php-format
 msgid "Estás usando un texto propio, no el de fábrica (versión %1$s). Desde el cambio, la responsabilidad del redactado es de la entidad. Fecha del último cambio: %2$s."
 msgstr ""
 
-#: templates/ajustes.php:182
+#: templates/ajustes.php:188
 msgid "sin registrar"
 msgstr ""
 
 #. translators: %s: versión del texto de fábrica.
-#: templates/ajustes.php:192
+#: templates/ajustes.php:198
 #, php-format
 msgid "El texto de fábrica está revisado contra el TRLGDCU (versión %s). Si lo cambias, la revisión deja de aplicar y el redactado pasa a ser responsabilidad de la entidad."
 msgstr ""
 
-#: templates/ajustes.php:201
+#: templates/ajustes.php:207
 msgid "Cada organización firma con su propia identidad. Sin logo configurado se usa el del tema; sin firma, el nombre del sitio."
 msgstr ""
 
-#: templates/ajustes.php:205
+#: templates/ajustes.php:211
 msgid "Logo"
 msgstr ""
 
-#: templates/ajustes.php:208
+#: templates/ajustes.php:214
 msgid "Ver biblioteca de medios"
 msgstr ""
 
-#: templates/ajustes.php:210
+#: templates/ajustes.php:216
 msgid "Identificador del adjunto (PNG o JPEG). Déjalo en 0 para usar el logo del tema. Se incrusta en el PDF: tiene que ser un fichero de este sitio."
 msgstr ""
 
-#: templates/ajustes.php:215
+#: templates/ajustes.php:221
 msgid "Firma"
 msgstr ""
 
-#: templates/ajustes.php:218
+#: templates/ajustes.php:224
 msgid "Nombre de quien expide el certificado. Vacío: el nombre del sitio."
 msgstr ""
 
-#: templates/ajustes.php:222
+#: templates/ajustes.php:228
 msgid "Cargo"
 msgstr ""
 
-#: templates/ajustes.php:225
+#: templates/ajustes.php:231
 msgid "Aparece bajo la firma. Opcional."
 msgstr ""
 
-#: templates/ajustes.php:230
+#: templates/ajustes.php:236
 msgid "Datos"
 msgstr ""
 
-#: templates/ajustes.php:233
+#: templates/ajustes.php:239
 msgid "Ficha del curso"
 msgstr ""
 
-#: templates/ajustes.php:237
+#: templates/ajustes.php:243
 msgid "Usar la plantilla del plugin para la ficha del curso."
 msgstr ""
 
-#: templates/ajustes.php:240
+#: templates/ajustes.php:246
 msgid "Desmarcado (por defecto), la ficha la pinta el tema. Márcalo si el tema la muestra como una entrada cualquiera, sin matrícula ni programa. Un tema puede sustituirla con convoca-curso.php."
 msgstr ""
 
-#: templates/ajustes.php:245
+#: templates/ajustes.php:251
 msgid "Retención del registro"
 msgstr ""
 
-#: templates/ajustes.php:250
+#: templates/ajustes.php:256
 msgid "Días que se conservan las conexiones. La purga diaria deja un ancla para verificar la cadena."
 msgstr ""
 
-#: templates/ajustes.php:254
+#: templates/ajustes.php:260
 msgid "Al desinstalar"
 msgstr ""
 
-#: templates/ajustes.php:258
+#: templates/ajustes.php:264
 msgid "Conservar cursos, matrículas y progreso al desinstalar el plugin."
 msgstr ""
 
@@ -2184,7 +2192,7 @@ msgid "Días de acceso"
 msgstr ""
 
 #: templates/metabox-curso.php:109
-msgid "Días contados desde la matrícula; 0 = sin caducidad. Al vencer, el curso queda en solo lectura: se ven el progreso, las notas y el certificado, pero no se avanza."
+msgid "Días contados desde la matrícula; por defecto 365 (12 meses), 0 = sin caducidad. Al vencer, el curso queda en solo lectura: se ven el progreso, las notas y el certificado, pero no se avanza."
 msgstr ""
 
 #: templates/metabox-curso.php:113
