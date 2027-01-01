@@ -331,7 +331,9 @@ class Matricula_Identidad {
 			? Enrollment::find_por_identidad( (int) $identidad_previa['id'], $course )
 			: 0;
 
-		if ( $matricula_previa > 0 ) {
+		// Una matrícula cancelada no cuenta como «ya matriculada»: el alta sigue y la reactiva
+		// (courses#105). Las que dan acceso o esperan cobro sí reenvían el enlace.
+		if ( $matricula_previa > 0 && 'cancelada' !== CPT_Matricula::status( $matricula_previa ) ) {
 			Identidad_Acceso::enviar( (int) $identidad_previa['id'] );
 
 			$destino = wp_get_referer();

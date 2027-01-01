@@ -171,4 +171,58 @@ final class MatriculaIdentidadTest extends TestCase {
 		$this->assertIsInt( $id );
 		$this->assertSame( 'activa', CPT_Matricula::status( (int) $id ) );
 	}
+
+	/**
+	 * Una identidad con la matrícula cancelada vuelve a matricularse: se reactiva la misma, no se queda
+	 * cancelada como si el alta hubiera funcionado (courses#105).
+	 */
+	public function test_una_matricula_de_identidad_cancelada_se_reactiva(): void {
+		$GLOBALS['convoca_test_posts'][10]                   = (object) array(
+			'ID'          => 10,
+			'post_type'   => CPT_Curso::TYPE,
+			'post_status' => 'publish',
+			'post_title'  => 'Curso',
+		);
+		$GLOBALS['convoca_test_post_types'][10]              = CPT_Curso::TYPE;
+		$GLOBALS['convoca_test_post_status'][10]             = 'publish';
+		$GLOBALS['convoca_test_meta'][10]['_convoca_precio'] = '0';
+
+		$id                                        = (int) Enrollment::enroll_por_identidad( 'ana@ejemplo.test', 'Ana', 10 );
+		$GLOBALS['convoca_test_post_types'][ $id ] = CPT_Matricula::TYPE;
+		$this->assertSame( 'activa', CPT_Matricula::status( $id ) );
+
+		Enrollment::cancel( $id );
+		$this->assertSame( 'cancelada', CPT_Matricula::status( $id ) );
+
+		$otra = Enrollment::enroll_por_identidad( 'ana@ejemplo.test', 'Ana', 10 );
+
+		$this->assertSame( $id, $otra, 'se reactiva la matrícula que había' );
+		$this->assertSame( 'activa', CPT_Matricula::status( $id ), 'y vuelve a dar acceso' );
+	}
+
+	/**
+	 * Una baja por desistimiento no se reabre desde el formulario: la decide la entidad.
+	 */
+	public function test_una_cancelada_por_desistimiento_no_se_reactiva(): void {
+		$GLOBALS['convoca_test_posts'][10]                   = (object) array(
+			'ID'          => 10,
+			'post_type'   => CPT_Curso::TYPE,
+			'post_status' => 'publish',
+			'post_title'  => 'Curso',
+		);
+		$GLOBALS['convoca_test_post_types'][10]              = CPT_Curso::TYPE;
+		$GLOBALS['convoca_test_post_status'][10]             = 'publish';
+		$GLOBALS['convoca_test_meta'][10]['_convoca_precio'] = '0';
+
+		$id                                        = (int) Enrollment::enroll_por_identidad( 'carla@ejemplo.test', 'Carla', 10 );
+		$GLOBALS['convoca_test_post_types'][ $id ] = CPT_Matricula::TYPE;
+		Enrollment::cancel( $id );
+		update_post_meta( $id, '_convoca_desistimiento', '2027-01-01 10:00:00' );
+
+		$resultado = Enrollment::enroll_por_identidad( 'carla@ejemplo.test', 'Carla', 10 );
+
+		$this->assertInstanceOf( \WP_Error::class, $resultado );
+		$this->assertSame( 'convoca_courses_withdrawn', $resultado->get_error_code() );
+		$this->assertSame( 'cancelada', CPT_Matricula::status( $id ) );
+	}
 }
