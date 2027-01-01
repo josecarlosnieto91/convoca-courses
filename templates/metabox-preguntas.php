@@ -68,7 +68,7 @@ $convoca_correctas = $convoca_editando ? (array) $editar['correctas'] : array();
 
 <hr />
 
-<h4><?php echo $convoca_editando ? esc_html__( 'Editar pregunta', 'convoca-courses' ) : esc_html__( 'Añadir pregunta', 'convoca-courses' ); ?></h4>
+<h3><?php echo $convoca_editando ? esc_html__( 'Editar pregunta', 'convoca-courses' ) : esc_html__( 'Añadir pregunta', 'convoca-courses' ); ?></h3>
 
 <form method="post" action="<?php echo esc_url( (string) $action_url ); ?>" class="convoca-courses-question-form">
 	<input type="hidden" name="action" value="<?php echo esc_attr( (string) $action ); ?>" />
@@ -95,13 +95,33 @@ $convoca_correctas = $convoca_editando ? (array) $editar['correctas'] : array();
 	<p><strong><?php esc_html_e( 'Opciones', 'convoca-courses' ); ?></strong></p>
 	<?php for ( $convoca_i = 0; $convoca_i < 4; $convoca_i++ ) : ?>
 		<p>
+			<label for="convoca_correcta_<?php echo esc_attr( (string) $convoca_i ); ?>">
+				<?php
+				printf(
+					/* translators: %d: option number. */
+					esc_html__( 'Correcta: opción %d', 'convoca-courses' ),
+					(int) $convoca_i + 1
+				);
+				?>
+			</label>
 			<input
 				type="checkbox"
+				id="convoca_correcta_<?php echo esc_attr( (string) $convoca_i ); ?>"
 				name="convoca_correcta[]"
 				value="<?php echo esc_attr( (string) $convoca_i ); ?>"
 				<?php checked( true, in_array( (string) $convoca_i, array_map( 'strval', $convoca_correctas ), true ) ); ?> />
+			<label for="convoca_opcion_<?php echo esc_attr( (string) $convoca_i ); ?>">
+				<?php
+				printf(
+					/* translators: %d: option number. */
+					esc_html__( 'Opción %d', 'convoca-courses' ),
+					(int) $convoca_i + 1
+				);
+				?>
+			</label>
 			<input
 				type="text"
+				id="convoca_opcion_<?php echo esc_attr( (string) $convoca_i ); ?>"
 				name="convoca_opcion[]"
 				value="<?php echo esc_attr( isset( $convoca_opciones[ $convoca_i ] ) ? (string) $convoca_opciones[ $convoca_i ] : '' ); ?>"
 				class="regular-text"
@@ -133,7 +153,7 @@ $convoca_correctas = $convoca_editando ? (array) $editar['correctas'] : array();
 
 <?php if ( ! empty( $bank ) ) : ?>
 	<hr />
-	<h4><?php esc_html_e( 'Banco compartido (PRO)', 'convoca-courses' ); ?></h4>
+	<h3><?php esc_html_e( 'Banco compartido (PRO)', 'convoca-courses' ); ?></h3>
 	<p>
 		<a class="button" href="<?php echo esc_url( (string) $bank_export ); ?>">
 			<?php esc_html_e( 'Exportar preguntas en CSV', 'convoca-courses' ); ?>

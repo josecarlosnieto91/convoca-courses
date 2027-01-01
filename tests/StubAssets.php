@@ -80,6 +80,17 @@ if ( ! function_exists( 'wp_enqueue_script' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_enqueue_media' ) ) {
+	/**
+	 * Encola la biblioteca de medios (doble que lo apunta).
+	 *
+	 * @return void
+	 */
+	function wp_enqueue_media() {
+		$GLOBALS['convoca_courses_medios'] = true;
+	}
+}
+
 if ( ! function_exists( 'wp_localize_script' ) ) {
 	/**
 	 * Pasa datos del servidor al guion.

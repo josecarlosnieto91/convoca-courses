@@ -86,6 +86,13 @@ El JavaScript solo mejora la experiencia.
 Cada certificado tiene un código único y una página pública de verificación. Un código inventado se
 rechaza.
 
+= ¿Se puede crear una matrícula desde el panel? =
+
+No: «Añadir Matrícula» está oculto a propósito para no saltarse plazas, pagos y avisos. Las
+matrículas se crean desde la ficha del curso (formulario público o matrícula sin cuenta) o por
+WP-CLI, y se consultan en *Cursos → Matrículas* con una caja de solo lectura (curso, persona,
+estado, importe, pago y certificado).
+
 = ¿Qué queda en la base de datos al desinstalar? =
 
 Se borran las entradas del módulo (cursos, módulos, lecciones, matrículas, exámenes, tareas y

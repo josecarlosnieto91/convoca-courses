@@ -42,6 +42,12 @@ Las matrículas anteriores siguen con su usuario de WordPress: **no se migran**.
 
 Ver `docs/alumnado-sin-cuenta.md` para el recorrido completo y qué hay que rellenar en Ajustes.
 
+## Matrículas en el panel
+
+El alta y los cambios de estado de una matrícula van por la ficha del curso o por WP-CLI; «Añadir
+Matrícula» está oculto para no saltarse plazas, pagos y avisos. En *Cursos → Matrículas* la caja de
+edición enseña en solo lectura curso, persona, estado, importe, pago y certificado.
+
 ## Desinstalación
 
 Al desinstalar el plugin se borran los cursos, módulos, lecciones, matrículas, exámenes, tareas y

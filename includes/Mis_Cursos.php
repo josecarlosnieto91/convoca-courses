@@ -259,9 +259,9 @@ class Mis_Cursos {
 	 * @return string
 	 */
 	private static function tarjeta( int $matricula_id, int $curso_id, int $identidad_id, int $user_id = 0 ): string {
-		$titulo   = (string) get_the_title( $curso_id );
-		$enlace   = (string) get_permalink( $curso_id );
-		$progreso = $identidad_id > 0
+		$titulo     = (string) get_the_title( $curso_id );
+		$enlace     = (string) get_permalink( $curso_id );
+		$progreso   = $identidad_id > 0
 			? Progress::for_course_identidad( $identidad_id, $curso_id )
 			: Progress::for_course( $user_id, $curso_id );
 		$hechas     = (int) ( $progreso['done'] ?? 0 );

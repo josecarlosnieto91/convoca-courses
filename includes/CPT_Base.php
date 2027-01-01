@@ -79,8 +79,7 @@ abstract class CPT_Base {
 			'name'               => $plural,
 			'singular_name'      => $singular,
 			'menu_name'          => $plural,
-			/* translators: %s: plural name of the post type. */
-			'all_items'          => sprintf( __( 'Todos: %s', 'convoca-courses' ), $plural ),
+			'all_items'          => $plural,
 			/* translators: %s: singular name of the post type. */
 			'add_new_item'       => sprintf( __( 'Añadir %s', 'convoca-courses' ), $singular ),
 			/* translators: %s: singular name of the post type. */

@@ -77,5 +77,14 @@ $convoca_courses_blog = (string) get_bloginfo( 'name' );
 			</div>
 		<?php endif; ?>
 	</main>
+	<footer class="convoca-courses-verify__pie">
+		<p>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( $convoca_courses_blog ); ?></a>
+			<?php $convoca_courses_archivo = (string) get_post_type_archive_link( \Convoca\Courses\CPT_Curso::TYPE ); ?>
+			<?php if ( '' !== $convoca_courses_archivo ) : ?>
+				· <a href="<?php echo esc_url( $convoca_courses_archivo ); ?>"><?php esc_html_e( 'Ver cursos', 'convoca-courses' ); ?></a>
+			<?php endif; ?>
+		</p>
+	</footer>
 </body>
 </html>

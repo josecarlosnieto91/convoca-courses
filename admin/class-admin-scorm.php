@@ -40,7 +40,7 @@ class Admin_SCORM {
 		add_submenu_page(
 			'edit.php?post_type=' . CPT_Curso::TYPE,
 			__( 'Paquetes SCORM', 'convoca-courses' ),
-			__( 'SCORM', 'convoca-courses' ),
+			__( 'Paquetes SCORM', 'convoca-courses' ),
 			'convoca_manage_courses',
 			self::PAGE,
 			array( $this, 'render' )
@@ -64,7 +64,8 @@ class Admin_SCORM {
 		echo '<h1>' . esc_html__( 'Paquetes SCORM', 'convoca-courses' ) . '</h1>';
 
 		if ( ! $pro ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'SCORM es una función PRO. Activa la licencia para subir paquetes.', 'convoca-courses' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'SCORM es una función PRO. Activa la licencia para subir paquetes.', 'convoca-courses' )
+				. ' <a href="' . esc_url( License::url_licencia() ) . '">' . esc_html__( 'Ir a Licencia', 'convoca-courses' ) . '</a></p></div>';
 			echo '</div>';
 			return;
 		}
