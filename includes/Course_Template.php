@@ -2,9 +2,10 @@
 /**
  * Plantilla propia de la ficha del curso.
  *
- * Por defecto **no se activa**: manda el tema, que es lo que ya funciona en los sitios en producción. Cuando un
- * tema pinta el curso como una entrada cualquiera —sin matrícula, sin programa y sin botón de empezar—, se
- * enciende desde Ajustes y el plugin usa su plantilla.
+ * Manda el tema que trae su propia plantilla de curso (`OVERRIDES`). Cuando el tema no trae ninguna
+ * —la ficha se queda en su `single` genérico, con el título y la entradilla pero sin matrícula, sin
+ * programa y sin lecciones—, el plugin pinta la suya (courses#111). La opción de Ajustes la impone
+ * también cuando el tema sí tiene plantilla.
  *
  * @package Convoca\Courses
  */
@@ -40,7 +41,7 @@ class Course_Template {
 	}
 
 	/**
-	 * ¿Está activada en este sitio?
+	 * ¿Está forzada en este sitio?
 	 *
 	 * @return bool
 	 */
@@ -55,17 +56,25 @@ class Course_Template {
 	 * @return string
 	 */
 	public static function template( string $template ): string {
-		if ( ! self::activa() || ! is_singular( CPT_Curso::TYPE ) ) {
+		if ( ! is_singular( CPT_Curso::TYPE ) ) {
 			return $template;
 		}
 
+		$propia = dirname( __DIR__ ) . '/templates/curso-completo.php';
+
+		// Con la opción marcada, la ficha la pinta el plugin aunque el tema traiga su plantilla.
+		if ( self::activa() ) {
+			return is_readable( $propia ) ? $propia : $template;
+		}
+
+		// Un tema con plantilla propia de curso manda.
 		$tema = locate_template( self::OVERRIDES );
 		if ( '' !== $tema ) {
 			return $tema;
 		}
 
-		$propia = dirname( __DIR__ ) . '/templates/curso-completo.php';
-
+		// Sin plantilla del tema, la ficha canónica sería el single genérico: título y entradilla,
+		// sin matrícula, programa ni lecciones (courses#111).
 		return is_readable( $propia ) ? $propia : $template;
 	}
 }

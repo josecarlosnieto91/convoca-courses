@@ -240,10 +240,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<td>
 					<label>
 						<input type="checkbox" name="<?php echo esc_attr( (string) $plantilla_option ); ?>" value="1" <?php checked( (bool) $plantilla_propia ); ?> />
-						<?php esc_html_e( 'Usar la plantilla del plugin para la ficha del curso.', 'convoca-courses' ); ?>
+						<?php esc_html_e( 'Imponer la plantilla del plugin para la ficha del curso.', 'convoca-courses' ); ?>
 					</label>
 					<p class="description">
-						<?php esc_html_e( 'Desmarcado (por defecto), la ficha la pinta el tema. Márcalo si el tema la muestra como una entrada cualquiera, sin matrícula ni programa. Un tema puede sustituirla con convoca-curso.php.', 'convoca-courses' ); ?>
+						<?php esc_html_e( 'Desmarcado (por defecto), la ficha usa la del tema solo si el tema trae una (convoca-curso.php o single-convoca_curso.php); si no la trae, el plugin pinta la suya con matrícula y programa. Márcalo para imponerla aunque el tema tenga la suya.', 'convoca-courses' ); ?>
 					</p>
 				</td>
 			</tr>

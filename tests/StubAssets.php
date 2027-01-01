@@ -139,3 +139,29 @@ if ( ! function_exists( 'is_admin' ) ) {
 		return (bool) ( $GLOBALS['convoca_courses_admin'] ?? false );
 	}
 }
+
+if ( ! function_exists( 'locate_template' ) ) {
+	/**
+	 * Busca una plantilla en el tema.
+	 *
+	 * La prueba decide si el tema trae plantilla propia de curso con `convoca_courses_plantilla_tema`:
+	 * un nombre de fichero, una lista de nombres o cadena vacía para «el tema no la trae».
+	 *
+	 * @param string|array $plantillas Ficheros a buscar.
+	 * @return string Ruta relativa de la plantilla o cadena vacía.
+	 */
+	function locate_template( $plantillas = array() ) {
+		$tema = $GLOBALS['convoca_courses_plantilla_tema'] ?? '';
+
+		foreach ( (array) $plantillas as $plantilla ) {
+			if ( is_string( $tema ) && $plantilla === $tema ) {
+				return 'tema/' . $plantilla;
+			}
+			if ( is_array( $tema ) && in_array( $plantilla, $tema, true ) ) {
+				return 'tema/' . $plantilla;
+			}
+		}
+
+		return '';
+	}
+}
