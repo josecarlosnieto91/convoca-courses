@@ -515,8 +515,10 @@ class Shortcodes {
 	 */
 	public static function modules_data( int $course_id, int $user_id ): array {
 		$modules = array();
-		$done    = Progress::completed_lesson_ids( $user_id, $course_id );
-		$index   = 0;
+		// Usuario primero, identidad después: el índice marca lo mismo que el resto del progreso
+		// (courses#107).
+		$done  = Access::lecciones_hechas( $user_id, $course_id );
+		$index = 0;
 
 		foreach ( CPT_Modulo::of_course( $course_id ) as $module ) {
 			$lessons = array();
