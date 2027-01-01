@@ -1,3 +1,9 @@
+## [0.26.24] — 2027-01-02
+
+### Corregido
+
+- **Correcciones del banco Convoca 2027 (fase 06)**
+
 ## [0.26.23] — 2026-12-22
 
 ### Corregido

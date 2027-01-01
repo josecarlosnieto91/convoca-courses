@@ -2,37 +2,36 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T13:06:20+00:00\n"
-"Project-Id-Version: Convoca Courses 0.26.23\n"
+"Project-Id-Version: Convoca Courses 0.26.24\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-01T23:35:46+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: convoca-courses\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: convoca-courses.php:3
+#: convoca-courses.php
 msgid "Convoca Courses"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: convoca-courses.php:4
-#: convoca-courses.php:11
+#: convoca-courses.php
 msgid "https://getconvoca.app"
 msgstr ""
 
 #. Description of the plugin
-#: convoca-courses.php:5
+#: convoca-courses.php
 msgid "Cursos online con módulos, lecciones, matrícula, progreso y certificado. Funciona solo con Convoca Core."
 msgstr ""
 
 #. Author of the plugin
-#: convoca-courses.php:10
+#: convoca-courses.php
 msgid "Jose Carlos Nieto Ramos"
 msgstr ""
 
@@ -40,13 +39,13 @@ msgstr ""
 msgid "Filtrar por curso"
 msgstr ""
 
-#: admin/class-admin-columns.php:141
+#: admin/class-admin-columns.php:152
 #: admin/class-admin-fields.php:119
 #: templates/verificar.php:52
 msgid "Persona"
 msgstr ""
 
-#: admin/class-admin-columns.php:142
+#: admin/class-admin-columns.php:153
 #: admin/class-admin-embudo.php:98
 #: admin/class-admin-fields.php:117
 #: admin/class-admin-registro.php:84
@@ -59,7 +58,7 @@ msgstr ""
 msgid "Curso"
 msgstr ""
 
-#: admin/class-admin-columns.php:143
+#: admin/class-admin-columns.php:154
 #: admin/class-admin-fields.php:120
 #: admin/class-admin-informes.php:113
 #: templates/acta.php:44
@@ -69,7 +68,7 @@ msgstr ""
 msgid "Estado"
 msgstr ""
 
-#: admin/class-admin-columns.php:144
+#: admin/class-admin-columns.php:155
 #: admin/class-admin-fields.php:126
 #: templates/ajustes.php:217
 #: templates/curso.php:67
@@ -77,13 +76,13 @@ msgstr ""
 msgid "Certificado"
 msgstr ""
 
-#: admin/class-admin-columns.php:212
+#: admin/class-admin-columns.php:244
 #: templates/leccion.php:22
 #: templates/metabox-preguntas.php:80
 msgid "Tipo"
 msgstr ""
 
-#: admin/class-admin-columns.php:213
+#: admin/class-admin-columns.php:245
 #: includes/CPT_Modulo.php:31
 #: templates/metabox-examen.php:30
 #: templates/metabox-leccion.php:16
@@ -91,19 +90,19 @@ msgstr ""
 msgid "Módulo"
 msgstr ""
 
-#: admin/class-admin-columns.php:251
+#: admin/class-admin-columns.php:283
 #: templates/curso.php:54
 #: templates/metabox-curso.php:16
 msgid "Precio"
 msgstr ""
 
-#: admin/class-admin-columns.php:252
+#: admin/class-admin-columns.php:284
 #: admin/class-admin-embudo.php:99
 #: includes/CPT_Matricula.php:38
 msgid "Matrículas"
 msgstr ""
 
-#: admin/class-admin-columns.php:268
+#: admin/class-admin-columns.php:300
 #: includes/Cursos_Para_Socio.php:86
 msgid "Gratis"
 msgstr ""
