@@ -73,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<?php endif; ?>
 						</td>
 						<td><?php echo esc_html( (string) get_the_title( (int) $convoca_entrega['task_id'] ) ); ?></td>
-						<td><?php echo esc_html( (string) $convoca_entrega['entregada_en'] ); ?></td>
+						<td><?php echo esc_html( \Convoca\Courses\Fechas::legible( (string) $convoca_entrega['entregada_en'] ) ); ?></td>
 						<td>
 							<?php echo esc_html( (string) $convoca_entrega['estado'] ); ?>
 							<?php if ( '' !== $convoca_adjunto ) : ?>

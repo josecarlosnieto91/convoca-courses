@@ -600,6 +600,51 @@ final class AdminPantallasPendientesTest extends TestCase {
 	}
 
 	/**
+	 * #129: la fecha de entrega sale en el formato del sitio, no en ISO.
+	 */
+	public function test_entregas_formatea_la_fecha_de_entrega(): void {
+		$GLOBALS['convoca_courses_opciones']['date_format'] = 'd/m/Y';
+		$GLOBALS['convoca_courses_opciones']['time_format'] = 'H:i';
+
+		$html = Certificate::render_template(
+			'entregas.php',
+			array(
+				'page'         => 'convoca-courses-entregas',
+				'course_id'    => 13,
+				'course_title' => 'Curso QA',
+				'cursos'       => array(),
+				'entregas'     => array(
+					array(
+						'id'           => 1,
+						'user_id'      => 29,
+						'identidad_id' => 0,
+						'task_id'      => 21,
+						'entregada_en' => '2027-01-01 13:26:16',
+						'estado'       => 'entregada',
+						'adjunto_id'   => 0,
+						'contenido'    => 'Mi tarea',
+						'nota'         => '',
+						'comentario'   => '',
+						'corregida_en' => '0000-00-00 00:00:00',
+					),
+				),
+				'notice'       => '',
+				'action_url'   => 'https://example.test/wp-admin/admin-post.php',
+				'action'       => 'convoca_courses_task_grade',
+				'bulk'         => false,
+				'group'        => false,
+				'group_action' => 'convoca_courses_group_email',
+				'group_nonce'  => 'n',
+				'alumnos'      => 0,
+			),
+			false
+		);
+
+		$this->assertStringContainsString( '01/01/2027 13:26', $html, 'la fecha de entrega va en el formato del sitio' );
+		$this->assertStringNotContainsString( '2027-01-01 13:26:16', $html, 'no se pinta la fecha ISO de la base de datos' );
+	}
+
+	/**
 	 * #131: la verificación pública tiene pie con enlace al sitio y al catálogo.
 	 */
 	public function test_verificacion_publica_con_vuelta_al_sitio(): void {
