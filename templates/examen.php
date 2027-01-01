@@ -23,6 +23,10 @@ if ( ! $logged_in ) {
 	$convoca_estado = 'caducado';
 } elseif ( null !== $open ) {
 	$convoca_estado = 'en_curso';
+} elseif ( $passed ) {
+	// Aprobar cierra el examen: no se sigue ofreciendo «Abrir examen» para gastar intentos
+	// (courses#114).
+	$convoca_estado = 'aprobado';
 } elseif ( ! $can_take ) {
 	$convoca_estado = 'bloqueado';
 } elseif ( 0 === $attempts_left ) {
@@ -88,6 +92,10 @@ if ( ! $logged_in ) {
 		<p class="convoca-courses-notice convoca-courses-notice--warning">
 			<?php esc_html_e( 'El examen se abre cuando completes las lecciones que pide el curso.', 'convoca-courses' ); ?>
 		</p>
+	<?php elseif ( 'aprobado' === $convoca_estado ) : ?>
+		<p class="convoca-courses-notice convoca-courses-notice--success">
+			<?php esc_html_e( 'Has aprobado este examen: ya no hace falta otro intento.', 'convoca-courses' ); ?>
+		</p>
 	<?php elseif ( 'agotado' === $convoca_estado ) : ?>
 		<p class="convoca-courses-notice convoca-courses-notice--warning">
 			<?php esc_html_e( 'Has usado todos los intentos de este examen.', 'convoca-courses' ); ?>
@@ -132,7 +140,7 @@ if ( ! $logged_in ) {
 							<input
 								type="<?php echo esc_attr( $convoca_multiple ? 'checkbox' : 'radio' ); ?>"
 								name="<?php echo esc_attr( $convoca_campo ); ?>"
-								value="<?php echo esc_attr( (string) $convoca_indice ); ?>" />
+								value="<?php echo esc_attr( (string) $convoca_indice ); ?>"<?php echo $convoca_multiple ? '' : ' required'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- atributo fijo. ?> />
 							<?php echo esc_html( (string) $convoca_opcion ); ?>
 						</label>
 					<?php endforeach; ?>
@@ -158,12 +166,12 @@ if ( ! $logged_in ) {
 		</form>
 	<?php endif; ?>
 
-	<?php if ( null !== $result ) : ?>
+	<?php if ( null !== $result && 'en_curso' !== $convoca_estado ) : ?>
 		<?php
 		$convoca_mostrar_detalle = 'tras_enviar' === $feedback;
 		$convoca_resultado       = (string) $result['estado'];
 		?>
-		<div class="convoca-courses-exam__result convoca-courses-exam__result--<?php echo esc_attr( $convoca_resultado ); ?>">
+		<div class="convoca-courses-exam__result convoca-courses-exam__result--<?php echo esc_attr( $convoca_resultado ); ?>" role="status">
 			<h4><?php esc_html_e( 'Resultado del intento', 'convoca-courses' ); ?></h4>
 			<?php if ( 'expirado' === $convoca_resultado ) : ?>
 				<p><?php esc_html_e( 'El intento se ha cerrado por tiempo: no se ha corregido.', 'convoca-courses' ); ?></p>
@@ -197,7 +205,8 @@ if ( ! $logged_in ) {
 	<?php endif; ?>
 
 	<?php if ( ! empty( $attempts ) ) : ?>
-		<table class="convoca-courses-table convoca-courses-exam__attempts">
+		<table class="convoca-courses-table convoca-courses-exam__attempts" tabindex="0">
+			<caption class="screen-reader-text"><?php esc_html_e( 'Intentos de este examen', 'convoca-courses' ); ?></caption>
 			<thead>
 				<tr>
 					<th><?php esc_html_e( 'Intento', 'convoca-courses' ); ?></th>
@@ -210,7 +219,7 @@ if ( ! $logged_in ) {
 				<?php foreach ( $attempts as $convoca_intento ) : ?>
 					<tr>
 						<td><?php echo esc_html( (string) $convoca_intento['intento'] ); ?></td>
-						<td><?php echo esc_html( (string) $convoca_intento['terminado_en'] ); ?></td>
+						<td><?php echo esc_html( \Convoca\Courses\Fechas::legible( (string) $convoca_intento['terminado_en'] ) ); ?></td>
 						<td><?php echo esc_html( number_format_i18n( (float) $convoca_intento['puntuacion'], 2 ) ); ?></td>
 						<td>
 							<?php
