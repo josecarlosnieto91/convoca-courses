@@ -85,4 +85,29 @@ final class DocumentacionCoherenteTest extends TestCase {
 		$this->assertStringContainsString( 'Access::can_take_exam', $guia );
 		$this->assertStringNotContainsString( 'la puerta es tener matrícula en el curso', $guia );
 	}
+
+	/**
+	 * La desinstalación conserva el registro de accesos y su ancla, y eso está documentado donde
+	 * `uninstall.php` dice que está (courses#110).
+	 */
+	public function test_la_conservacion_del_registro_de_accesos_esta_documentada(): void {
+		$readme    = (string) file_get_contents( $this->raiz() . '/README.md' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichero del repo.
+		$readme_tx = (string) file_get_contents( $this->raiz() . '/readme.txt' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichero del repo.
+
+		foreach ( array(
+			'README.md'  => $readme,
+			'readme.txt' => $readme_tx,
+		) as $nombre => $texto ) {
+			$this->assertStringContainsString(
+				'convoca_course_access_log',
+				$texto,
+				$nombre . ' cuenta que la tabla de accesos se conserva'
+			);
+			$this->assertStringContainsString(
+				'convoca_courses_access_log_anchor',
+				$texto,
+				$nombre . ' cuenta que el ancla se queda'
+			);
+		}
+	}
 }

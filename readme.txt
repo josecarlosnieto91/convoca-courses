@@ -86,6 +86,20 @@ El JavaScript solo mejora la experiencia.
 Cada certificado tiene un código único y una página pública de verificación. Un código inventado se
 rechaza.
 
+= ¿Qué queda en la base de datos al desinstalar? =
+
+Se borran las entradas del módulo (cursos, módulos, lecciones, matrículas, exámenes, tareas y
+convocatorias), sus diez tablas, sus opciones y sus capacidades. Se conservan a propósito:
+
+* La tabla `{prefijo}convoca_course_access_log`, que es la prueba de accesos (quién entró, cuándo y a
+  qué lección) y no debe destruirse al desinstalar.
+* La opción `convoca_courses_access_log_anchor`, porque sin el ancla la cadena que queda tras una
+  purga no se puede verificar.
+
+Para borrar también el registro de accesos, elimina a mano la tabla
+`{prefijo}convoca_course_access_log` y la opción `convoca_courses_access_log_anchor`. Si el sitio
+marcó «Conservar los datos al desinstalar», no se borra nada.
+
 == Screenshots ==
 
 1. Portada del curso con progreso y contenido.
