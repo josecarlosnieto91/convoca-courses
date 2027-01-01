@@ -91,4 +91,46 @@ final class DesinstalacionTest extends TestCase {
 			'el cron del registro de accesos (Access_Log::CRON) se programa en init y debe limpiarse al desinstalar'
 		);
 	}
+
+	/**
+	 * Desinstalar no deja ningún cron del módulo, tampoco el de recordatorios, que se programa solo con
+	 * la licencia PRO (courses#106).
+	 */
+	public function test_desinstalar_quita_los_tres_cron_del_modulo(): void {
+		$GLOBALS['convoca_courses_opciones']   = array();
+		$GLOBALS['wpdb']->cols                 = array( array() );
+		$GLOBALS['wpdb']->consultas            = array();
+		$GLOBALS['convoca_test_cron_quitados'] = array();
+
+		require_once dirname( __DIR__, 2 ) . '/includes/Installer.php';
+
+		include dirname( __DIR__, 2 ) . '/uninstall.php';
+
+		foreach ( \Convoca\Courses\Installer::CRON_HOOKS as $gancho ) {
+			$this->assertContains(
+				$gancho,
+				(array) ( $GLOBALS['convoca_test_cron_quitados'] ?? array() ),
+				'uninstall.php tiene que quitar ' . $gancho
+			);
+		}
+	}
+
+	/**
+	 * Desactivar también quita los tres cron: un plugin inactivo no deja tareas programadas.
+	 */
+	public function test_desactivar_quita_los_tres_cron_del_modulo(): void {
+		require_once dirname( __DIR__, 2 ) . '/includes/Installer.php';
+
+		$GLOBALS['convoca_test_cron_quitados'] = array();
+
+		\Convoca\Courses\Installer::deactivate();
+
+		foreach ( \Convoca\Courses\Installer::CRON_HOOKS as $gancho ) {
+			$this->assertContains(
+				$gancho,
+				(array) ( $GLOBALS['convoca_test_cron_quitados'] ?? array() ),
+				'al desactivar tiene que quitarse ' . $gancho
+			);
+		}
+	}
 }
