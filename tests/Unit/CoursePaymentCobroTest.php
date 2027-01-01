@@ -229,6 +229,27 @@ class CoursePaymentCobroTest extends TestCase {
 	}
 
 	/**
+	 * Gateway envía la moneda como código ISO numérico de Redsys («978»): también son euros y activa.
+	 */
+	public function test_un_pago_en_euros_con_codigo_978_activa(): void {
+		$this->matricula( 44, 3, 9, 'pendiente', 10.0 );
+
+		Course_Payment::on_payment_completed(
+			555,
+			'courses',
+			44,
+			array(
+				'order_id'     => 'PED-978',
+				'amount_cents' => 1000,
+				'currency'     => '978',
+			)
+		);
+
+		$this->assertSame( 'activa', $this->meta( 44, 'estado' ), 'el 978 de Redsys es EUR' );
+		$this->assertSame( 'PED-978', $this->meta( 44, 'referencia_pago' ) );
+	}
+
+	/**
 	 * Sin importe cobrado no se activa: el webhook tiene que traer amount_cents.
 	 */
 	public function test_un_pago_sin_importe_no_activa(): void {
@@ -294,6 +315,19 @@ class CoursePaymentCobroTest extends TestCase {
 				'order_id'     => 'X',
 				'amount_cents' => 1000,
 				'currency'     => 'USD',
+			)
+		);
+		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ) );
+
+		// Otro código ISO numérico (840 = USD) tampoco son euros.
+		Course_Payment::on_payment_completed(
+			557,
+			'courses',
+			44,
+			array(
+				'order_id'     => 'X',
+				'amount_cents' => 1000,
+				'currency'     => '840',
 			)
 		);
 		$this->assertSame( 'pendiente', $this->meta( 44, 'estado' ) );
