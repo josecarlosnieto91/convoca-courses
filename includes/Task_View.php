@@ -65,9 +65,6 @@ class Task_View {
 	 * @return string
 	 */
 	private static function notice(): string {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo lectura del aviso a pintar.
-		$key = isset( $_GET['convoca_msg'] ) ? sanitize_key( wp_unslash( (string) $_GET['convoca_msg'] ) ) : '';
-
-		return '' === $key ? '' : Handlers::message( $key );
+		return Handlers::notice_once();
 	}
 }

@@ -74,9 +74,6 @@ class Shortcodes {
 		$identidad = Access::identidad_actual();
 		$notas     = Gradebook::for_user( $user_id, $course_id, $identidad );
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo lectura del aviso a pintar.
-		$aviso = isset( $_GET['convoca_msg'] ) ? sanitize_key( wp_unslash( (string) $_GET['convoca_msg'] ) ) : '';
-
 		return Certificate::render_template(
 			'notas.php',
 			array(
@@ -89,7 +86,8 @@ class Shortcodes {
 				'minimum'   => $notas['minimo'],
 				'passed'    => $notas['aprobado'],
 				'complete'  => $notas['completo'],
-				'notice'    => '' === $aviso ? '' : Handlers::message( $aviso ),
+				// El aviso de la URL se pinta una sola vez en toda la página (courses#117).
+				'notice'    => Handlers::notice_once(),
 			),
 			false
 		);
@@ -204,7 +202,8 @@ class Shortcodes {
 
 		$atts = shortcode_atts(
 			array(
-				'id' => '0',
+				'id'      => '0',
+				'resumen' => 'si',
 			),
 			$atts,
 			'convoca_curso'
@@ -216,7 +215,7 @@ class Shortcodes {
 		}
 
 		self::$renderizando = true;
-		$html               = self::render_course( $course_id );
+		$html               = self::render_course( $course_id, 'no' !== strtolower( (string) $atts['resumen'] ) );
 		self::$renderizando = false;
 
 		return $html;
@@ -251,10 +250,12 @@ class Shortcodes {
 	/**
 	 * Pinta la portada de un curso ya resuelto.
 	 *
-	 * @param int $course_id Curso.
+	 * @param int  $course_id Curso.
+	 * @param bool $resumen   Si false, omite el temario estático y la barra de progreso: la ficha
+	 *                        completa ya pinta las dos cosas en el programa (courses#118).
 	 * @return string
 	 */
-	private static function render_course( int $course_id ): string {
+	private static function render_course( int $course_id, bool $resumen = true ): string {
 		$user_id = get_current_user_id();
 		$state   = Access::summary( $user_id, $course_id );
 		$free    = Enrollment::free_seats( $course_id );
@@ -293,6 +294,8 @@ class Shortcodes {
 				) : '',
 				'cert_verify_url'   => '' !== $cert_codigo ? add_query_arg( 'codigo', $cert_codigo, home_url( '/verificar-curso/' ) ) : '',
 				'modules'           => self::modules_data( $course_id, $user_id ),
+				'mostrar_temario'   => $resumen,
+				'mostrar_progreso'  => $resumen,
 				'logged_in'         => $user_id > 0,
 				'enroll_url'        => Handlers::enroll_form_action(),
 				'enroll_nonce'      => Handlers::enroll_nonce(),
@@ -354,7 +357,8 @@ class Shortcodes {
 	public static function lesson( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'id' => '0',
+				'id'         => '0',
+				'titulo_tag' => '',
 			),
 			$atts,
 			'convoca_curso_leccion'
@@ -365,6 +369,10 @@ class Shortcodes {
 			return self::error_box();
 		}
 
+		// El título de la lección incrustada en una página no puede ser un segundo H1: el de la
+		// página ya está ahí (courses#127). La URL propia de lección pide `h1` a propósito.
+		$titulo_tag = in_array( (string) $atts['titulo_tag'], array( 'h1', 'h2', 'h3' ), true ) ? (string) $atts['titulo_tag'] : 'h2';
+
 		$user_id   = get_current_user_id();
 		$course_id = Hierarchy::course_of_lesson( $lesson_id );
 
@@ -374,7 +382,7 @@ class Shortcodes {
 				array(
 					'course_id'  => $course_id,
 					'title'      => (string) get_the_title( $lesson_id ),
-					'titulo_tag' => 'h1',
+					'titulo_tag' => $titulo_tag,
 					'enrolled'   => Access::is_enrolled( $user_id, $course_id ),
 					'course_url' => $course_id > 0 ? (string) get_permalink( $course_id ) : '',
 				),
@@ -401,8 +409,10 @@ class Shortcodes {
 				'lesson_id'      => $lesson_id,
 				'course_id'      => $course_id,
 				'title'          => (string) get_the_title( $lesson_id ),
-				'titulo_tag'     => 'h1',
+				'titulo_tag'     => $titulo_tag,
 				'type'           => $type,
+				// Aviso de la URL («Lección marcada como completada.»), una vez por petición (courses#128).
+				'notice'         => Handlers::notice_once(),
 				'content'        => (string) apply_filters( 'the_content', (string) get_post_field( 'post_content', $lesson_id ) ),
 				'attachment_id'  => $attachment,
 				'attachment'     => $attachment > 0 ? Material::url( (int) $attachment, $lesson_id ) : '',

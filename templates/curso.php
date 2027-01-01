@@ -4,7 +4,7 @@
  *
  * @package Convoca\Courses
  *
- * @var array<string, mixed> $course_id, $title, $content, $price, $seats, $enrolled, $progress, $certificate, $cert_codigo, $cert_pdf_url, $cert_verify_url, $modules, $logged_in, $enroll_url, $enroll_nonce, $needs_payment, $enrollment_status, $payment_url, $receipt_url.
+ * @var array<string, mixed> $course_id, $title, $content, $price, $seats, $enrolled, $progress, $certificate, $cert_codigo, $cert_pdf_url, $cert_verify_url, $modules, $logged_in, $enroll_url, $enroll_nonce, $needs_payment, $enrollment_status, $payment_url, $receipt_url, $mostrar_temario, $mostrar_progreso.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,27 +12,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- variables inyectadas por \Convoca\Courses\Certificate::render_template().
-$convoca_courses_message = '';
-// Aviso de solo lectura: no cambia estado, así que no lleva nonce.
+// Aviso de la URL, una sola vez por petición: la misma página suele llevar varios shortcodes (courses#117).
+$convoca_courses_message = \Convoca\Courses\Handlers::notice_once();
+
+// Por qué no se abrió la lección: la URL propia de lección redirige aquí con `convoca_aviso`
+// (courses#112). Solo lectura: no cambia estado, así que no lleva nonce.
 // phpcs:disable WordPress.Security.NonceVerification.Recommended
-if ( isset( $_GET['convoca_msg'] ) ) {
-	$convoca_courses_message = \Convoca\Courses\Handlers::message( sanitize_key( wp_unslash( (string) $_GET['convoca_msg'] ) ) );
-}
+$convoca_courses_aviso_clave = isset( $_GET['convoca_aviso'] )
+	? sanitize_key( wp_unslash( (string) $_GET['convoca_aviso'] ) )
+	: '';
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
+$convoca_courses_aviso = '';
+if ( 'sin_matricula' === $convoca_courses_aviso_clave ) {
+	$convoca_courses_aviso = __( 'Para abrir esta lección necesitas matricularte en el curso. La matrícula está en esta misma página.', 'convoca-courses' );
+} elseif ( 'bloqueada' === $convoca_courses_aviso_clave ) {
+	$convoca_courses_aviso = __( 'Esta lección se abre cuando completes las anteriores.', 'convoca-courses' );
+}
 ?>
 <div class="convoca-courses convoca-courses--course">
 
 	<?php if ( '' !== $convoca_courses_message ) : ?>
-		<div class="convoca-courses-notice"><?php echo esc_html( $convoca_courses_message ); ?></div>
+		<div class="convoca-courses-notice" role="status"><?php echo esc_html( $convoca_courses_message ); ?></div>
+	<?php endif; ?>
+
+	<?php if ( '' !== $convoca_courses_aviso ) : ?>
+		<div class="convoca-courses-notice convoca-courses-notice--warning" role="alert"><?php echo esc_html( $convoca_courses_aviso ); ?></div>
 	<?php endif; ?>
 
 	<header class="convoca-courses__header">
 		<?php
 		// En la ficha del curso el título lo pinta el tema; repetirlo aquí daba dos títulos
-		// seguidos (courses#37). Fuera de la ficha (un shortcode en una página) sí hace falta.
+		// seguidos (courses#37). Fuera de la ficha (un shortcode en una página) sí hace falta, y con
+		// encabezado de verdad: el título del curso no es un párrafo (courses#127).
 		if ( ! is_singular() ) :
 			?>
-			<p class="convoca-courses__title"><?php echo esc_html( (string) $title ); ?></p>
+			<h2 class="convoca-courses__title"><?php echo esc_html( (string) $title ); ?></h2>
 		<?php endif; ?>
 
 		<ul class="convoca-courses__facts">
@@ -76,33 +90,41 @@ if ( isset( $_GET['convoca_msg'] ) ) {
 			<?php endif; ?>
 		</div>
 	<?php elseif ( $enrolled ) : ?>
-		<div class="convoca-courses__progress" role="status">
-			<div class="convoca-courses__bar">
-				<span style="width:<?php echo esc_attr( (string) (float) $progress['percent'] ); ?>%"></span>
-			</div>
-			<p>
-				<?php
-				printf(
-					/* translators: 1: completed lessons, 2: total lessons, 3: percentage. */
-					esc_html__( '%1$d de %2$d lecciones completadas (%3$s %%).', 'convoca-courses' ),
-					(int) $progress['done'],
-					(int) $progress['total'],
-					esc_html( (string) $progress['percent'] )
-				);
-				?>
-			</p>
-			<?php if ( '' !== (string) $receipt_url ) : ?>
+		<?php
+		// En la ficha completa el programa ya pinta la barra de progreso: dos barras idénticas en la
+		// misma página sobran (courses#118).
+		$convoca_courses_mostrar_progreso = ! isset( $mostrar_progreso ) || $mostrar_progreso;
+		?>
+		<?php if ( $convoca_courses_mostrar_progreso ) : ?>
+			<div class="convoca-courses__progress" role="status">
+				<div class="convoca-courses__bar">
+					<span style="width:<?php echo esc_attr( (string) (float) $progress['percent'] ); ?>%"></span>
+				</div>
 				<p>
-					<a href="<?php echo esc_url( (string) $receipt_url ); ?>" target="_blank" rel="noopener">
-						<?php esc_html_e( 'Ver el recibo del pago', 'convoca-courses' ); ?>
-					</a>
+					<?php
+					printf(
+						/* translators: 1: completed lessons, 2: total lessons, 3: percentage. */
+						esc_html__( '%1$d de %2$d lecciones completadas (%3$s %%).', 'convoca-courses' ),
+						(int) $progress['done'],
+						(int) $progress['total'],
+						esc_html( (string) $progress['percent'] )
+					);
+					?>
 				</p>
-			<?php endif; ?>
-		</div>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( '' !== (string) $receipt_url ) : ?>
+			<p class="convoca-courses__receipt">
+				<a href="<?php echo esc_url( (string) $receipt_url ); ?>" target="_blank" rel="noopener">
+					<?php esc_html_e( 'Ver el recibo del pago', 'convoca-courses' ); ?>
+				</a>
+			</p>
+		<?php endif; ?>
 
 		<?php if ( isset( $cert_codigo ) && '' !== (string) $cert_codigo ) : ?>
 			<div class="convoca-courses__certificate">
-				<h3 class="convoca-courses__subtitle"><?php esc_html_e( 'Tu certificado', 'convoca-courses' ); ?></h3>
+				<h2 class="convoca-courses__subtitle"><?php esc_html_e( 'Tu certificado', 'convoca-courses' ); ?></h2>
 				<p>
 					<?php esc_html_e( 'Código de verificación:', 'convoca-courses' ); ?>
 					<code><?php echo esc_html( (string) $cert_codigo ); ?></code>
@@ -147,7 +169,7 @@ if ( isset( $_GET['convoca_msg'] ) ) {
 			<?php echo $convoca_courses_matricula; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML propio, ya escapado en su plantilla. ?>
 			<p class="convoca-courses__login">
 				<a href="<?php echo esc_url( wp_login_url( (string) get_permalink( (int) $course_id ) ) ); ?>">
-					<?php esc_html_e( 'Si ya tienes cuenta en la web, entra por aquí.', 'convoca-courses' ); ?>
+					<?php esc_html_e( '¿Tienes cuenta de usuario en esta web? Inicia sesión para matricularte con ella.', 'convoca-courses' ); ?>
 				</a>
 			</p>
 		<?php else : ?>
@@ -159,19 +181,27 @@ if ( isset( $_GET['convoca_msg'] ) ) {
 		<?php endif; ?>
 	<?php endif; ?>
 
-	<?php if ( ! empty( $modules ) ) : ?>
-		<h3 class="convoca-courses__subtitle"><?php esc_html_e( 'Contenido del curso', 'convoca-courses' ); ?></h3>
+	<?php if ( ! empty( $modules ) && ( ! isset( $mostrar_temario ) || $mostrar_temario ) ) : ?>
+		<h2 class="convoca-courses__subtitle"><?php esc_html_e( 'Contenido del curso', 'convoca-courses' ); ?></h2>
 		<ol class="convoca-courses__modules">
 			<?php foreach ( $modules as $convoca_courses_module ) : ?>
 				<li class="convoca-courses__module">
-					<h4><?php echo esc_html( (string) $convoca_courses_module['title'] ); ?></h4>
+					<h3><?php echo esc_html( (string) $convoca_courses_module['title'] ); ?></h3>
 					<?php if ( ! empty( $convoca_courses_module['lessons'] ) ) : ?>
 						<ul class="convoca-courses__lessons">
 							<?php foreach ( $convoca_courses_module['lessons'] as $convoca_courses_lesson ) : ?>
+								<?php $convoca_courses_url = (string) ( $convoca_courses_lesson['url'] ?? '' ); ?>
 								<li class="convoca-courses__lesson<?php echo $convoca_courses_lesson['completed'] ? ' is-completed' : ''; ?><?php echo $convoca_courses_lesson['locked'] ? ' is-locked' : ''; ?>">
-									<span class="convoca-courses__lesson-number"><?php echo esc_html( (string) $convoca_courses_lesson['number'] ); ?></span>
-									<span class="convoca-courses__lesson-title"><?php echo esc_html( (string) $convoca_courses_lesson['title'] ); ?></span>
-									<span class="convoca-courses__lesson-type"><?php echo esc_html( (string) $convoca_courses_lesson['type'] ); ?></span>
+									<?php if ( '' !== $convoca_courses_url && empty( $convoca_courses_lesson['locked'] ) ) : ?>
+										<a class="convoca-courses__lesson-link" href="<?php echo esc_url( $convoca_courses_url ); ?>">
+											<span class="convoca-courses__lesson-number"><?php echo esc_html( (string) $convoca_courses_lesson['number'] ); ?></span>
+											<span class="convoca-courses__lesson-title"><?php echo esc_html( (string) $convoca_courses_lesson['title'] ); ?></span>
+										</a>
+									<?php else : ?>
+										<span class="convoca-courses__lesson-number"><?php echo esc_html( (string) $convoca_courses_lesson['number'] ); ?></span>
+										<span class="convoca-courses__lesson-title"><?php echo esc_html( (string) $convoca_courses_lesson['title'] ); ?></span>
+									<?php endif; ?>
+									<span class="convoca-courses__lesson-type"><?php echo esc_html( \Convoca\Courses\CPT_Leccion::type_label( (string) $convoca_courses_lesson['type'] ) ); ?></span>
 								</li>
 							<?php endforeach; ?>
 						</ul>

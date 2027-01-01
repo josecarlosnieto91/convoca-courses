@@ -25,11 +25,15 @@ final class FichaSinDuplicadoTest extends TestCase {
 	}
 
 	/**
-	 * No hay un encabezado propio que compita con el del tema.
+	 * No hay un encabezado de nivel de título de página que compita con el del tema.
+	 *
+	 * Los subtítulos de bloque («Contenido del curso», «Tu certificado») sí son encabezados de nivel 2
+	 * —la página ya tiene su H1—, y los módulos cuelgan de ellos como H3 (courses#127).
 	 */
 	public function test_no_pinta_un_encabezado_propio(): void {
 		$this->assertStringNotContainsString( '<h1', $this->plantilla() );
-		$this->assertStringNotContainsString( '<h2', $this->plantilla() );
+		$this->assertStringContainsString( '<h2 class="convoca-courses__subtitle">', $this->plantilla() );
+		$this->assertStringNotContainsString( '<h4', $this->plantilla() );
 	}
 
 	/**

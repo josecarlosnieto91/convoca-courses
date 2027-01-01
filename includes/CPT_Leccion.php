@@ -123,6 +123,29 @@ class CPT_Leccion extends CPT_Base {
 	}
 
 	/**
+	 * Nombre legible del tipo de lección.
+	 *
+	 * El slug interno («pdf», «adjunto»…) no se enseña: en la ficha y en la lección salía en crudo
+	 * (courses#116).
+	 *
+	 * @param string $type Tipo interno.
+	 * @return string
+	 */
+	public static function type_label( string $type ): string {
+		switch ( $type ) {
+			case 'pdf':
+				return __( 'PDF', 'convoca-courses' );
+			case 'adjunto':
+				return __( 'Adjunto', 'convoca-courses' );
+			case 'video':
+				return __( 'Vídeo', 'convoca-courses' );
+			case 'texto':
+			default:
+				return __( 'Texto', 'convoca-courses' );
+		}
+	}
+
+	/**
 	 * Lecciones de un módulo, ordenadas.
 	 *
 	 * @param int $module_id Identificador del módulo.

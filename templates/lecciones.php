@@ -13,7 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="convoca-courses convoca-courses--index">
 	<?php if ( ! isset( $mostrar_titulo ) || $mostrar_titulo ) : ?>
-		<h3 class="convoca-courses__subtitle"><?php echo esc_html( (string) $title ); ?></h3>
+		<?php $convoca_courses_subtitle_tag = 'h2'; ?>
+		<<?php echo esc_html( $convoca_courses_subtitle_tag ); ?> class="convoca-courses__subtitle"><?php echo esc_html( (string) $title ); ?></<?php echo esc_html( $convoca_courses_subtitle_tag ); ?>>
 	<?php endif; ?>
 
 	<?php if ( $enrolled ) : ?>
@@ -41,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<ol class="convoca-courses__modules">
 			<?php foreach ( $modules as $convoca_courses_module ) : ?>
 				<li class="convoca-courses__module">
-					<h4><?php echo esc_html( (string) $convoca_courses_module['title'] ); ?></h4>
+					<h3><?php echo esc_html( (string) $convoca_courses_module['title'] ); ?></h3>
 					<ul class="convoca-courses__lessons">
 						<?php foreach ( $convoca_courses_module['lessons'] as $convoca_courses_lesson ) : ?>
 							<li id="leccion-<?php echo esc_attr( (string) $convoca_courses_lesson['id'] ); ?>" class="convoca-courses__lesson<?php echo $convoca_courses_lesson['completed'] ? ' is-completed' : ''; ?><?php echo $convoca_courses_lesson['locked'] ? ' is-locked' : ''; ?>">
