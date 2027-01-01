@@ -7,6 +7,7 @@
 
 namespace Convoca\Courses\Tests;
 
+use Convoca\Courses\CPT_Base;
 use Convoca\Courses\CPT_Curso;
 use Convoca\Courses\CPT_Matricula;
 use Convoca\Courses\Identidad;
@@ -40,6 +41,7 @@ final class MisCursosTest extends \PHPUnit\Framework\TestCase {
 			'cookie'  => $_COOKIE,
 			'opcion'  => $GLOBALS['convoca_test_options'] ?? array(),
 			'posts'   => $GLOBALS['convoca_test_posts'] ?? array(),
+			'usuario' => $GLOBALS['convoca_courses_user_id'] ?? null,
 		);
 	}
 
@@ -56,6 +58,12 @@ final class MisCursosTest extends \PHPUnit\Framework\TestCase {
 		$GLOBALS['convoca_test_options']     = $this->previo['opcion'];
 		$GLOBALS['convoca_test_posts']       = $this->previo['posts'];
 		$_COOKIE                             = $this->previo['cookie'];
+
+		if ( null === $this->previo['usuario'] ) {
+			unset( $GLOBALS['convoca_courses_user_id'] );
+		} else {
+			$GLOBALS['convoca_courses_user_id'] = $this->previo['usuario'];
+		}
 
 		parent::tearDown();
 	}
@@ -132,6 +140,49 @@ final class MisCursosTest extends \PHPUnit\Framework\TestCase {
 		$this->assertStringNotContainsString( 'Curso que no es suyo', $html, 'los de los demás no salen' );
 		$this->assertStringContainsString( 'Continuar', $html );
 		$this->assertStringContainsString( '?p=500', $html, 'el enlace es al curso, no al catálogo' );
+	}
+
+	/**
+	 * Con sesión de WordPress, sus matrículas salen aunque no haya identidad (courses#113).
+	 */
+	public function test_con_usuario_de_wordpress_ensena_sus_matriculas(): void {
+		unset( $_COOKIE[ Identidad::COOKIE ] );
+		$GLOBALS['convoca_courses_user_id'] = 29;
+
+		$GLOBALS['convoca_test_post_types']  = array(
+			500 => CPT_Curso::TYPE,
+			900 => CPT_Matricula::TYPE,
+		);
+		$GLOBALS['convoca_test_post_status'] = array(
+			500 => 'publish',
+			900 => 'publish',
+		);
+		$GLOBALS['convoca_test_meta']        = array(
+			900 => array(
+				CPT_Base::META_PREFIX . 'curso_id' => 500,
+				CPT_Base::META_PREFIX . 'user_id'  => 29,
+				CPT_Base::META_PREFIX . 'estado'   => 'completada',
+			),
+		);
+		$GLOBALS['convoca_courses_titulos']  = array( 500 => 'Curso con matrícula de usuario' );
+		$GLOBALS['convoca_test_posts']       = array(
+			500 => (object) array(
+				'ID'          => 500,
+				'post_type'   => CPT_Curso::TYPE,
+				'post_status' => 'publish',
+			),
+			900 => (object) array(
+				'ID'          => 900,
+				'post_type'   => CPT_Matricula::TYPE,
+				'post_status' => 'publish',
+			),
+		);
+
+		$html = Mis_Cursos::render();
+
+		$this->assertStringContainsString( 'Curso con matrícula de usuario', $html );
+		$this->assertStringContainsString( 'Continuar', $html );
+		$this->assertStringNotContainsString( 'Entra con tu correo', $html, 'con sesión de WordPress no se le manda al acceso por correo' );
 	}
 
 	/**

@@ -70,13 +70,75 @@ class Admin_Fields {
 			__( 'Evaluación de la tarea', 'convoca-courses' ),
 			array( $this, 'render_task_box' ),
 			CPT_Tarea::TYPE,
-			'side',
-			'default'
+			'normal',
+			'high'
+		);
+
+		add_meta_box(
+			'convoca_courses_matricula',
+			__( 'Datos de la matrícula', 'convoca-courses' ),
+			array( $this, 'render_matricula_box' ),
+			CPT_Matricula::TYPE,
+			'normal',
+			'high'
 		);
 	}
 
 	/**
-	 * Caja de la tarea: si se corrige con un examen, la nota es automática.
+	 * Caja de solo lectura de la matrícula: curso, persona, estado, importe, pago y certificado.
+	 *
+	 * El alta y los cambios de estado van por la ficha del curso o por WP-CLI; aquí se consulta.
+	 *
+	 * @param \WP_Post $post Entrada actual.
+	 * @return void
+	 */
+	public function render_matricula_box( \WP_Post $post ): void {
+		$post_id      = (int) $post->ID;
+		$course_id    = CPT_Matricula::course_id( $post_id );
+		$user_id      = CPT_Matricula::user_id( $post_id );
+		$identidad_id = (int) get_post_meta( $post_id, Identidad::META_MATRICULA, true );
+		$persona      = '—';
+		$usuario      = $user_id > 0 ? get_userdata( $user_id ) : false;
+
+		if ( $usuario ) {
+			$persona = (string) $usuario->display_name . ' <' . (string) $usuario->user_email . '>';
+		} elseif ( $identidad_id > 0 ) {
+			$identidad = Identidad::por_id( $identidad_id );
+			$persona   = null !== $identidad
+				? trim( (string) ( $identidad['nombre'] ?? '' ) . ' <' . (string) ( $identidad['email'] ?? '' ) . '>' )
+				: '#' . $identidad_id;
+		}
+
+		$importe     = (float) CPT_Matricula::get_float( $post_id, 'importe', 0.0 );
+		$moneda      = CPT_Matricula::get_string( $post_id, 'moneda', 'EUR' );
+		$certificado = CPT_Matricula::get_string( $post_id, 'cert_codigo', '' );
+
+		echo '<table class="form-table"><tbody>';
+		echo '<tr><th scope="row">' . esc_html__( 'Curso', 'convoca-courses' ) . '</th><td>'
+			. esc_html( $course_id > 0 ? (string) get_the_title( $course_id ) : '—' ) . '</td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Persona', 'convoca-courses' ) . '</th><td>' . esc_html( $persona ) . '</td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Estado', 'convoca-courses' ) . '</th><td>'
+			. esc_html( CPT_Matricula::status_label( CPT_Matricula::status( $post_id ) ) ) . '</td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Importe', 'convoca-courses' ) . '</th><td>'
+			. esc_html( number_format_i18n( $importe, 2 ) . ' ' . $moneda ) . '</td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Pago', 'convoca-courses' ) . '</th><td>'
+			. esc_html( Course_Payment::label( $post_id ) ) . '</td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Certificado', 'convoca-courses' ) . '</th><td>';
+
+		if ( '' !== $certificado ) {
+			echo '<a href="' . esc_url( Certificate::verify_url( $certificado ) ) . '">' . esc_html( $certificado ) . '</a>';
+		} else {
+			echo '—';
+		}
+
+		echo '</td></tr></tbody></table>';
+		echo '<p class="description">'
+			. esc_html__( 'Las matrículas se crean y se cambian desde la ficha del curso o por WP-CLI; «Añadir Matrícula» está oculto para no saltarse plazas, pagos y avisos.', 'convoca-courses' )
+			. '</p>';
+	}
+
+	/**
+	 * Caja de la tarea: curso, módulo, plazo, peso, adjunto y examen que la corrige.
 	 *
 	 * @param \WP_Post $post Entrada actual.
 	 * @return void
@@ -84,29 +146,24 @@ class Admin_Fields {
 	public function render_task_box( \WP_Post $post ): void {
 		wp_nonce_field( self::NONCE, self::NONCE );
 
-		$course_id = CPT_Tarea::course_id( (int) $post->ID );
-		$examen_id = CPT_Tarea::exam_id( (int) $post->ID );
-		$examenes  = $course_id > 0 ? CPT_Examen::of_course( $course_id ) : array();
+		$post_id   = (int) $post->ID;
+		$course_id = CPT_Tarea::course_id( $post_id );
 
-		echo '<p><label for="convoca-task-exam"><strong>' . esc_html__( 'Examen que la corrige', 'convoca-courses' ) . '</strong></label></p>';
-		echo '<select name="convoca_task_exam" id="convoca-task-exam" style="width:100%">';
-		echo '<option value="0">' . esc_html__( '— Corrección manual —', 'convoca-courses' ) . '</option>';
-
-		foreach ( $examenes as $examen ) {
-			printf(
-				'<option value="%1$d" %2$s>%3$s</option>',
-				(int) $examen->ID,
-				selected( $examen_id, (int) $examen->ID, false ),
-				esc_html( (string) $examen->post_title )
-			);
-		}
-
-		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Si eliges un examen, la tarea es tipo test y la nota sale del examen: nadie tiene que corregirla a mano.', 'convoca-courses' ) . '</p>';
-
-		if ( $course_id <= 0 ) {
-			echo '<p class="description">' . esc_html__( 'Guarda primero la tarea con su curso para poder elegir examen.', 'convoca-courses' ) . '</p>';
-		}
+		Certificate::render_template(
+			'metabox-tarea.php',
+			array(
+				'post_id'   => $post_id,
+				'curso_id'  => $course_id,
+				'modulo_id' => CPT_Tarea::module_id( $post_id ),
+				'plazo'     => CPT_Tarea::deadline( $post_id ),
+				'peso'      => CPT_Tarea::weight( $post_id ),
+				'adjunto'   => CPT_Tarea::allows_file( $post_id ),
+				'examen_id' => CPT_Tarea::exam_id( $post_id ),
+				'examenes'  => $course_id > 0 ? CPT_Examen::of_course( $course_id ) : array(),
+				'cursos'    => CPT_Curso::opciones(),
+				'modulos'   => $this->modules_options(),
+			)
+		);
 	}
 
 	/**
@@ -255,19 +312,55 @@ class Admin_Fields {
 	 */
 	private function save_task( int $post_id ): void {
 		// El nonce y los permisos se comprueban en save(), antes de llegar aquí.
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verificado en save().
+		$prefix = CPT_Base::META_PREFIX;
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verificado en save().
+		$course_id = isset( $_POST['convoca_curso_id'] ) ? self::entero_no_negativo( 'convoca_curso_id' ) : CPT_Tarea::course_id( $post_id );
+
+		if ( $course_id > 0 && CPT_Curso::TYPE !== get_post_type( $course_id ) ) {
+			$course_id = 0;
+		}
+
+		if ( isset( $_POST['convoca_curso_id'] ) ) {
+			update_post_meta( $post_id, $prefix . 'curso_id', $course_id );
+		}
+
+		if ( isset( $_POST['convoca_modulo_id'] ) ) {
+			$module_id = self::entero_no_negativo( 'convoca_modulo_id' );
+
+			if ( $module_id > 0 && ( CPT_Modulo::TYPE !== get_post_type( $module_id ) || CPT_Modulo::course_id( $module_id ) !== $course_id ) ) {
+				$module_id = 0;
+			}
+
+			update_post_meta( $post_id, $prefix . 'modulo_id', $module_id );
+		}
+
+		if ( isset( $_POST['convoca_plazo'] ) ) {
+			$plazo = sanitize_text_field( wp_unslash( (string) $_POST['convoca_plazo'] ) );
+			update_post_meta( $post_id, $prefix . 'plazo', CPT_Curso::normalize_date( $plazo ) );
+		}
+
+		if ( isset( $_POST['convoca_peso'] ) ) {
+			$peso = (float) sanitize_text_field( wp_unslash( (string) $_POST['convoca_peso'] ) );
+			update_post_meta( $post_id, $prefix . 'peso', round( max( 0.0, min( 100.0, $peso ) ), 2 ) );
+		}
+
+		if ( isset( $_POST['convoca_curso_id'] ) ) {
+			update_post_meta( $post_id, $prefix . 'adjunto', ! empty( $_POST['convoca_adjunto'] ) ? '1' : '0' );
+		}
+
 		if ( ! isset( $_POST['convoca_task_exam'] ) ) {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verificado en save().
 		$examen_id = (int) sanitize_text_field( wp_unslash( (string) $_POST['convoca_task_exam'] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( $examen_id > 0 && CPT_Examen::TYPE !== get_post_type( $examen_id ) ) {
 			$examen_id = 0;
 		}
 
-		update_post_meta( $post_id, CPT_Base::META_PREFIX . 'examen_id', $examen_id );
+		update_post_meta( $post_id, $prefix . 'examen_id', $examen_id );
 	}
 
 	/**

@@ -75,6 +75,22 @@ class Course_Payment {
 	}
 
 	/**
+	 * ¿La moneda que llega en el webhook es euro?
+	 *
+	 * Convoca Gateway guarda la moneda con el código ISO numérico de Redsys («978») y la devuelve
+	 * tal cual en `get_meta()`; el nombre alfabético «EUR» también vale. Las dos formas son euros y
+	 * cualquier otra divisa no activa la matrícula (H-170, courses#104).
+	 *
+	 * @param string $currency Moneda tal cual llega del pago.
+	 * @return bool
+	 */
+	public static function is_eur( string $currency ): bool {
+		$currency = strtoupper( trim( $currency ) );
+
+		return 'EUR' === $currency || '978' === $currency;
+	}
+
+	/**
 	 * ¿Se cobra este curso concreto a esta persona?
 	 *
 	 * @param int $course_id Curso.
@@ -304,7 +320,7 @@ class Course_Payment {
 			return;
 		}
 
-		if ( 'EUR' !== strtoupper( (string) $meta['currency'] ) ) {
+		if ( ! self::is_eur( (string) $meta['currency'] ) ) {
 			if ( class_exists( '\Convoca\Core\Logger' ) ) {
 				\Convoca\Core\Logger::error(
 					sprintf( 'Pago en moneda «%s» sobre una matrícula en euros: #%d. No se activa.', (string) $meta['currency'], $enrollment_id ),

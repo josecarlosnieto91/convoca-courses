@@ -22,7 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<?php if ( ! $pro ) : ?>
 		<div class="notice notice-info">
-			<p><?php esc_html_e( 'Las lecciones de vídeo son una función PRO. Sin licencia, los cursos funcionan con texto, adjuntos y PDF.', 'convoca-courses' ); ?></p>
+			<p><?php esc_html_e( 'Las lecciones de vídeo son una función PRO. Sin licencia, los cursos funcionan con texto, adjuntos y PDF.', 'convoca-courses' ); ?>
+				<a href="<?php echo esc_url( \Convoca\Courses\License::url_licencia() ); ?>"><?php esc_html_e( 'Ir a Licencia', 'convoca-courses' ); ?></a>
+			</p>
 		</div>
 	<?php endif; ?>
 
@@ -33,6 +35,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p class="description">
 			<?php esc_html_e( 'El vídeo no se aloja en este plugin: se firma una URL de corta duración contra un almacenamiento compatible con S3 (R2, B2, Wasabi, MinIO).', 'convoca-courses' ); ?>
 		</p>
+		<?php if ( ! $pro ) : ?>
+			<p class="description convoca-courses-admin__aviso" id="convoca-video-sin-licencia">
+				<?php esc_html_e( 'Sección no activa sin licencia PRO: estos campos se guardan, pero no se usan hasta activarla.', 'convoca-courses' ); ?>
+				<a href="<?php echo esc_url( \Convoca\Courses\License::url_licencia() ); ?>"><?php esc_html_e( 'Ir a Licencia', 'convoca-courses' ); ?></a>
+			</p>
+		<?php endif; ?>
 
 		<table class="form-table" role="presentation">
 			<tr>
@@ -131,29 +139,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endforeach; ?>
 		</table>
 
-		<h3><?php esc_html_e( 'Texto de las condiciones', 'convoca-courses' ); ?></h3>
+		<h3 id="convoca-condiciones-titulo"><?php esc_html_e( 'Texto de las condiciones', 'convoca-courses' ); ?></h3>
 		<p class="description">
 			<?php esc_html_e( 'Déjalo vacío para usar el texto de fábrica. Si escribes el tuyo, sustituye al de fábrica: cada instalación pone el que le corresponda. Puedes usar los marcadores {{nombre}}, {{nif}}, {{email_desistimiento}}, {{direccion}} y {{telefono}}.', 'convoca-courses' ); ?>
 		</p>
 		<textarea
 			name="<?php echo esc_attr( (string) $condiciones_option ); ?>"
 			id="convoca-condiciones-texto"
+			aria-labelledby="convoca-condiciones-titulo"
 			rows="14"
 			class="large-text code"
 			placeholder="<?php echo esc_attr( (string) $condiciones_plantilla ); ?>"
-		><?php echo esc_textarea( (string) $condiciones_texto ); ?></textarea>
+			><?php echo esc_textarea( (string) $condiciones_texto ); ?></textarea>
 
-		<h3><?php esc_html_e( 'Casilla de consentimiento', 'convoca-courses' ); ?></h3>
+		<h3 id="convoca-consentimiento-titulo"><?php esc_html_e( 'Casilla de consentimiento', 'convoca-courses' ); ?></h3>
 		<p class="description">
 			<?php esc_html_e( 'Es la casilla que hay que marcar para matricularse. Sin ella no se puede invocar la excepción del artículo 103.m: los 14 días de desistimiento se respetan completos.', 'convoca-courses' ); ?>
 		</p>
 		<textarea
 			name="<?php echo esc_attr( (string) $consentimiento_option ); ?>"
 			id="convoca-consentimiento-texto"
+			aria-labelledby="convoca-consentimiento-titulo"
 			rows="3"
 			class="large-text"
 			placeholder="<?php echo esc_attr( (string) $consentimiento_defecto ); ?>"
-		><?php echo esc_textarea( (string) $consentimiento_texto ); ?></textarea>
+			><?php echo esc_textarea( (string) $consentimiento_texto ); ?></textarea>
 
 		<p>
 			<label>
@@ -167,13 +177,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p class="description">
 			<?php esc_html_e( 'Solo se ofrece en los cursos marcados como «100 % digital»: si el curso tiene sesiones en directo, tutorías o material físico, esa parte queda fuera de la excepción y la casilla no aparece.', 'convoca-courses' ); ?>
 		</p>
+		<h3 id="convoca-renuncia-titulo"><?php esc_html_e( 'Texto de la casilla de renuncia', 'convoca-courses' ); ?></h3>
 		<textarea
 			name="<?php echo esc_attr( (string) $renuncia_texto_option ); ?>"
 			id="convoca-renuncia-texto"
+			aria-labelledby="convoca-renuncia-titulo"
 			rows="4"
 			class="large-text"
 			placeholder="<?php echo esc_attr( (string) $renuncia_defecto ); ?>"
-		><?php echo esc_textarea( (string) $renuncia_texto ); ?></textarea>
+			><?php echo esc_textarea( (string) $renuncia_texto ); ?></textarea>
 		<p class="description">
 			<?php esc_html_e( 'Texto de la casilla de renuncia. Debe decir con claridad que se pierde el derecho al empezar a consumir el contenido, que la casilla es opcional y que el alcance es solo el contenido digital. Si se deja vacío, se usa la redacción de fábrica.', 'convoca-courses' ); ?>
 		</p>
@@ -211,9 +223,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<th scope="row"><label for="convoca-cert-logo"><?php esc_html_e( 'Logo', 'convoca-courses' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="convoca-cert-logo" name="<?php echo esc_attr( (string) $cert_logo_option ); ?>" value="<?php echo esc_attr( (string) $cert_logo ); ?>" class="small-text" />
-					<a class="button" href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>"><?php esc_html_e( 'Ver biblioteca de medios', 'convoca-courses' ); ?></a>
+					<button type="button" class="button" id="convoca-cert-logo-elegir"><?php esc_html_e( 'Elegir logo', 'convoca-courses' ); ?></button>
 					<p class="description">
-						<?php esc_html_e( 'Identificador del adjunto (PNG o JPEG). Déjalo en 0 para usar el logo del tema. Se incrusta en el PDF: tiene que ser un fichero de este sitio.', 'convoca-courses' ); ?>
+						<?php esc_html_e( 'Pulsa «Elegir logo» para escoger la imagen (PNG o JPEG) de la biblioteca de medios; el número es su identificador. Déjalo en 0 para usar el logo del tema. Se incrusta en el PDF: tiene que ser un fichero de este sitio.', 'convoca-courses' ); ?>
 					</p>
 				</td>
 			</tr>
@@ -233,17 +245,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</tr>
 		</table>
 
-		<h2><?php esc_html_e( 'Datos', 'convoca-courses' ); ?></h2>
+		<h2><?php esc_html_e( 'Datos del sitio y desinstalación', 'convoca-courses' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Ficha del curso', 'convoca-courses' ); ?></th>
 				<td>
 					<label>
 						<input type="checkbox" name="<?php echo esc_attr( (string) $plantilla_option ); ?>" value="1" <?php checked( (bool) $plantilla_propia ); ?> />
-						<?php esc_html_e( 'Usar la plantilla del plugin para la ficha del curso.', 'convoca-courses' ); ?>
+						<?php esc_html_e( 'Imponer la plantilla del plugin para la ficha del curso.', 'convoca-courses' ); ?>
 					</label>
 					<p class="description">
-						<?php esc_html_e( 'Desmarcado (por defecto), la ficha la pinta el tema. Márcalo si el tema la muestra como una entrada cualquiera, sin matrícula ni programa. Un tema puede sustituirla con convoca-curso.php.', 'convoca-courses' ); ?>
+						<?php esc_html_e( 'Desmarcado (por defecto), la ficha usa la del tema solo si el tema trae una (convoca-curso.php o single-convoca_curso.php); si no la trae, el plugin pinta la suya con matrícula y programa. Márcalo para imponerla aunque el tema tenga la suya.', 'convoca-courses' ); ?>
 					</p>
 				</td>
 			</tr>

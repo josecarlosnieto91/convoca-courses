@@ -42,7 +42,9 @@ class CPT_Matricula extends CPT_Base {
 			'show_in_rest'        => false,
 			'supports'            => array( 'title' ),
 			'capability_type'     => 'post',
-			'capabilities'        => self::capabilities(),
+			// «Añadir Matrícula» desde el panel creaba matrículas huérfanas (sin curso ni persona) y se
+			// saltaba plazas, pagos y avisos. Se oculta: la vía es la ficha del curso o WP-CLI (courses#123).
+			'capabilities'        => array_merge( self::capabilities(), array( 'create_posts' => 'do_not_allow' ) ),
 			'map_meta_cap'        => true,
 			'publicly_queryable'  => false,
 			'has_archive'         => false,
@@ -126,6 +128,26 @@ class CPT_Matricula extends CPT_Base {
 				},
 			),
 		);
+	}
+
+	/**
+	 * Nombre legible de un estado de matrícula.
+	 *
+	 * @param string $status Estado interno.
+	 * @return string
+	 */
+	public static function status_label( string $status ): string {
+		switch ( $status ) {
+			case 'activa':
+				return __( 'Activa', 'convoca-courses' );
+			case 'completada':
+				return __( 'Completada', 'convoca-courses' );
+			case 'cancelada':
+				return __( 'Cancelada', 'convoca-courses' );
+			case 'pendiente':
+			default:
+				return __( 'Pendiente', 'convoca-courses' );
+		}
 	}
 
 	/**

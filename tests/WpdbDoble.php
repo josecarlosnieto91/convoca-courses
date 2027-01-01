@@ -23,6 +23,20 @@ class WpdbDoble {
 	public $prefix = 'wp_';
 
 	/**
+	 * Nombres de las tablas de entradas y metadatos, como en `$wpdb` de verdad.
+	 *
+	 * @var string
+	 */
+	public $posts = 'wp_posts';
+
+	/**
+	 * Tabla de metadatos.
+	 *
+	 * @var string
+	 */
+	public $postmeta = 'wp_postmeta';
+
+	/**
 	 * Último id insertado.
 	 *
 	 * @var int

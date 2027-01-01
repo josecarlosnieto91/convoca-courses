@@ -66,7 +66,7 @@ class Access {
 	 * @param int $course_id Curso.
 	 * @return int[]
 	 */
-	private static function lecciones_hechas( int $user_id, int $course_id ): array {
+	public static function lecciones_hechas( int $user_id, int $course_id ): array {
 		// Con una persona concreta, se responde por esa persona (courses#87). Antes la cookie de identidad
 		// se miraba primero, así que pedir el progreso de un usuario devolvía el de quien tuviera la cookie
 		// en el navegador — y en el panel de administración eso es el progreso del administrador, no el del

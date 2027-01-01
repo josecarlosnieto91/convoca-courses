@@ -106,6 +106,8 @@ if ( ! $convoca_courses_keep ) {
 	// sin el ancla, la cadena que queda tras una purga no se puede verificar (H-055).
 	wp_clear_scheduled_hook( 'convoca_courses_purgar_pruebas' );
 	wp_clear_scheduled_hook( 'convoca_courses_access_log_purge' );
+	// El de recordatorios se programa solo con la licencia PRO; sin esto quedaba huérfano (courses#106).
+	wp_clear_scheduled_hook( 'convoca_courses_reminders' );
 
 	// Transients del módulo (fallos de código, avisos del editor...). `LIKE` cubre los que llevan
 	// identificador al final.

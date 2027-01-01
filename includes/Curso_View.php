@@ -66,7 +66,8 @@ class Curso_View {
 	 * @return string
 	 */
 	private static function portada( int $course_id ): string {
-		return (string) do_shortcode( '[convoca_curso id="' . (int) $course_id . '"]' );
+		// `resumen="no"`: el programa que va debajo ya pinta el temario y el progreso (courses#118).
+		return (string) do_shortcode( '[convoca_curso id="' . (int) $course_id . '" resumen="no"]' );
 	}
 
 	/**

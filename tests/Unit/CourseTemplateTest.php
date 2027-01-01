@@ -7,11 +7,12 @@
 
 namespace Convoca\Courses\Tests;
 
+use Convoca\Courses\CPT_Curso;
 use Convoca\Courses\Course_Template;
 use PHPUnit\Framework\TestCase;
 
 /**
- * La plantilla no se impone: se enciende.
+ * Plantilla de la ficha del curso: manda el tema que la trae; si no la trae, la del plugin.
  */
 final class CourseTemplateTest extends TestCase {
 
@@ -19,7 +20,18 @@ final class CourseTemplateTest extends TestCase {
 	 * Opciones limpias.
 	 */
 	protected function setUp(): void {
-		$GLOBALS['convoca_courses_opciones'] = array();
+		$GLOBALS['convoca_courses_opciones']       = array();
+		$GLOBALS['convoca_courses_singular']       = '';
+		$GLOBALS['convoca_courses_plantilla_tema'] = '';
+	}
+
+	/**
+	 * Deja el arnés como estaba.
+	 */
+	protected function tearDown(): void {
+		$GLOBALS['convoca_courses_opciones']       = array();
+		$GLOBALS['convoca_courses_singular']       = '';
+		$GLOBALS['convoca_courses_plantilla_tema'] = '';
 	}
 
 	/**
@@ -69,5 +81,38 @@ final class CourseTemplateTest extends TestCase {
 	public function test_el_tema_puede_sustituirla(): void {
 		$this->assertContains( 'convoca-curso.php', Course_Template::OVERRIDES );
 		$this->assertContains( 'single-convoca_curso.php', Course_Template::OVERRIDES );
+	}
+
+	/**
+	 * Con los ajustes de fábrica y un tema que no trae plantilla de curso, la ficha usa la del plugin:
+	 * si no, la URL canónica del curso se queda en el single genérico (courses#111).
+	 */
+	public function test_sin_plantilla_del_tema_la_ficha_usa_la_del_plugin(): void {
+		$GLOBALS['convoca_courses_singular'] = CPT_Curso::TYPE;
+
+		$ruta = Course_Template::template( 'tema/single.php' );
+
+		$this->assertStringEndsWith( 'templates/curso-completo.php', $ruta );
+	}
+
+	/**
+	 * Si el tema trae su propia plantilla de curso, manda ella.
+	 */
+	public function test_con_plantilla_del_tema_manda_el_tema(): void {
+		$GLOBALS['convoca_courses_singular']       = CPT_Curso::TYPE;
+		$GLOBALS['convoca_courses_plantilla_tema'] = 'single-convoca_curso.php';
+
+		$this->assertSame( 'tema/single-convoca_curso.php', Course_Template::template( 'tema/single.php' ) );
+	}
+
+	/**
+	 * Con la opción marcada, la plantilla del plugin se impone aunque el tema tenga la suya.
+	 */
+	public function test_la_opcion_impone_la_plantilla_del_plugin(): void {
+		$GLOBALS['convoca_courses_opciones'][ Course_Template::OPTION ] = true;
+		$GLOBALS['convoca_courses_singular']                            = CPT_Curso::TYPE;
+		$GLOBALS['convoca_courses_plantilla_tema']                      = 'single-convoca_curso.php';
+
+		$this->assertStringEndsWith( 'templates/curso-completo.php', Course_Template::template( 'tema/single.php' ) );
 	}
 }

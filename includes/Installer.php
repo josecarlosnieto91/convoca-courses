@@ -22,6 +22,18 @@ class Installer {
 	public const DB_OPTION = 'convoca_courses_db_version';
 
 	/**
+	 * Ganchos de cron que programa el módulo.
+	 *
+	 * Lista única para la desactivación. `uninstall.php` no carga el plugin y repite los tres nombres;
+	 * la prueba de desinstalación comprueba que no se le olvide ninguno (courses#106).
+	 */
+	public const CRON_HOOKS = array(
+		'convoca_courses_access_log_purge',
+		'convoca_courses_purgar_pruebas',
+		'convoca_courses_reminders',
+	);
+
+	/**
 	 * Opción que decide si al desinstalar se conservan los datos.
 	 */
 	public const KEEP_DATA_OPTION = 'convoca_courses_keep_data';
@@ -125,13 +137,25 @@ class Installer {
 	}
 
 	/**
-	 * Desactivación: solo se limpian las reglas de reescritura. Los datos se quedan.
+	 * Desactivación: se quitan los cron del módulo y se limpian las reglas de reescritura. Los datos
+	 * se quedan.
 	 *
 	 * @return void
 	 */
 	public static function deactivate(): void {
-		Access_Log::unschedule();
+		self::unschedule_crons();
 		flush_rewrite_rules();
+	}
+
+	/**
+	 * Desprograma todos los cron del módulo (courses#106).
+	 *
+	 * @return void
+	 */
+	public static function unschedule_crons(): void {
+		foreach ( self::CRON_HOOKS as $gancho ) {
+			wp_clear_scheduled_hook( $gancho );
+		}
 	}
 
 	/**

@@ -120,7 +120,7 @@ class CursoViewTest extends TestCase {
 
 		$html = Curso_View::render( 100 );
 
-		$this->assertStringContainsString( '[convoca_curso id="100"]', $html, 'la portada la sigue pintando el shortcode de siempre' );
+		$this->assertStringContainsString( '[convoca_curso id="100" resumen="no"]', $html, 'la portada la sigue pintando el shortcode de siempre, sin repetir temario ni progreso' );
 		$this->assertStringContainsString( 'Programa del curso', $html );
 		$this->assertStringContainsString( 'Módulo 1. Empieza aquí', $html );
 		$this->assertStringContainsString( 'Módulo 2. Sigue', $html );

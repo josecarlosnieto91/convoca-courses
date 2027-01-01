@@ -193,6 +193,19 @@ if ( ! function_exists( 'do_action' ) ) {
 	}
 }
 
+if ( ! function_exists( 'post_type_exists' ) ) {
+	/**
+	 * Si un tipo de contenido está registrado (doble que lee `convoca_test_cpt_registrados`).
+	 *
+	 * @param string $post_type Tipo de contenido.
+	 * @return bool
+	 */
+	function post_type_exists( $post_type ) {
+		$tipos = isset( $GLOBALS['convoca_test_cpt_registrados'] ) ? (array) $GLOBALS['convoca_test_cpt_registrados'] : array();
+		return in_array( (string) $post_type, $tipos, true );
+	}
+}
+
 if ( ! function_exists( 'get_post_type' ) ) {
 	/**
 	 * Tipo de contenido desde un mapa que fija la prueba.
@@ -717,5 +730,26 @@ if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
 	function wp_clear_scheduled_hook( $hook ) {
 		$GLOBALS['convoca_test_cron_quitados'][] = (string) $hook;
 		return 1;
+	}
+}
+
+if ( ! function_exists( 'wp_date' ) ) {
+	/**
+	 * Formatea una marca de tiempo en la zona que se le pase, como `wp_date()`.
+	 *
+	 * @param string             $format    Formato de PHP.
+	 * @param int|null           $timestamp Marca de tiempo.
+	 * @param DateTimeZone|mixed $timezone  Zona.
+	 * @return string
+	 */
+	function wp_date( $format, $timestamp = null, $timezone = null ) {
+		$ts = null === $timestamp ? time() : (int) $timestamp;
+
+		if ( $timezone instanceof DateTimeZone ) {
+			$momento = new DateTimeImmutable( '@' . $ts );
+			return $momento->setTimezone( $timezone )->format( (string) $format );
+		}
+
+		return gmdate( (string) $format, $ts );
 	}
 }

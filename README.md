@@ -42,6 +42,28 @@ Las matrículas anteriores siguen con su usuario de WordPress: **no se migran**.
 
 Ver `docs/alumnado-sin-cuenta.md` para el recorrido completo y qué hay que rellenar en Ajustes.
 
+## Matrículas en el panel
+
+El alta y los cambios de estado de una matrícula van por la ficha del curso o por WP-CLI; «Añadir
+Matrícula» está oculto para no saltarse plazas, pagos y avisos. En *Cursos → Matrículas* la caja de
+edición enseña en solo lectura curso, persona, estado, importe, pago y certificado.
+
+## Desinstalación
+
+Al desinstalar el plugin se borran los cursos, módulos, lecciones, matrículas, exámenes, tareas y
+convocatorias, las diez tablas propias, sus opciones y las cuatro capacidades del módulo. **Se
+conservan a propósito dos cosas:**
+
+* La tabla `{prefijo}convoca_course_access_log`: es la prueba de accesos —quién entró, cuándo y a qué
+  lección—, y una desinstalación que la tira destruye evidencia que una entidad puede necesitar para
+  justificar una formación ante un tercero.
+* La opción `convoca_courses_access_log_anchor`: sin el ancla, la cadena del registro que queda tras
+  una purga no se puede verificar.
+
+Para borrar también el registro de accesos hay que hacerlo a mano: `DROP TABLE {prefijo}convoca_course_access_log`
+y borrar la opción `convoca_courses_access_log_anchor`. Si el sitio marcó «Conservar los datos al
+desinstalar» (`convoca_courses_keep_data`), no se borra nada más.
+
 ## Desarrollo
 
 ```bash

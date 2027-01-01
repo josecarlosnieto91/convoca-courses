@@ -154,7 +154,7 @@ class Identidad_Acceso {
 
 		if ( ! wp_verify_nonce( $nonce, $accion ) ) {
 			wp_die(
-				esc_html__( 'La petición ha caducado. Vuelve a intentarlo.', 'convoca-courses' ),
+				esc_html__( 'La petición ha caducado. Vuelve a intentarlo.', 'convoca-courses' ) . self::enlace_vuelta(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texto escapado y enlace escapado en enlace_vuelta().
 				'',
 				array( 'response' => 403 )
 			);
@@ -162,15 +162,12 @@ class Identidad_Acceso {
 
 		// Honeypot y trampa de tiempo: corta el primer envío de un bot sin servicios externos. Va
 		// después del nonce y antes del limitador; sin sello no bloquea (página cacheada).
+		// Vuelve a la página de acceso con el aviso, no a una pantalla sin salida (courses#126).
 		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
 			$motivo_bot = \Convoca\Core\Anti_Bot::motivo( $_POST );
 
 			if ( null !== $motivo_bot ) {
-				wp_die(
-					esc_html__( 'No hemos podido validar el formulario. Vuelve a intentarlo.', 'convoca-courses' ),
-					'',
-					array( 'response' => 400 )
-				);
+				self::volver_con_aviso( 'bot' );
 			}
 		}
 
@@ -178,7 +175,7 @@ class Identidad_Acceso {
 		// correos a una dirección. 20 intentos cada 10 minutos por IP y acción.
 		if ( class_exists( '\\Convoca\\Core\\Utils' ) && ! \Convoca\Core\Utils::check_rate_limit( 'convoca_courses_acceso_' . $accion, 20, 600 ) ) {
 			wp_die(
-				esc_html__( 'Demasiados intentos. Espera unos minutos y vuelve a probar.', 'convoca-courses' ),
+				esc_html__( 'Demasiados intentos. Espera unos minutos y vuelve a probar.', 'convoca-courses' ) . self::enlace_vuelta(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texto escapado y enlace escapado en enlace_vuelta().
 				'',
 				array( 'response' => 429 )
 			);
@@ -187,7 +184,7 @@ class Identidad_Acceso {
 		// Y por correo, no solo por IP: 5 intentos cada 15 minutos para una dirección concreta.
 		if ( class_exists( '\\Convoca\\Core\\Utils' ) && '' !== $email && ! \Convoca\Core\Utils::check_rate_limit( 'convoca_courses_acceso_email_' . md5( strtolower( $email ) ), 5, 900 ) ) {
 			wp_die(
-				esc_html__( 'Demasiados intentos para este correo. Espera unos minutos.', 'convoca-courses' ),
+				esc_html__( 'Demasiados intentos para este correo. Espera unos minutos.', 'convoca-courses' ) . self::enlace_vuelta(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texto escapado y enlace escapado en enlace_vuelta().
 				'',
 				array( 'response' => 429 )
 			);
@@ -201,20 +198,14 @@ class Identidad_Acceso {
 		}
 
 		if ( $id <= 0 ) {
-			wp_die(
-				esc_html__( 'Ese correo no vale.', 'convoca-courses' ),
-				'',
-				array( 'response' => 400 )
-			);
+			self::volver_con_aviso( 'correo' );
 		}
 
 		if ( self::ACCION . '_codigo' === $accion ) {
 			if ( ! Identidad::codigo_valido( $id, $codigo ) ) {
-				wp_die(
-					esc_html__( 'El código no es válido o ha caducado. Pide otro.', 'convoca-courses' ),
-					'',
-					array( 'response' => 400 )
-				);
+				// Vuelve a la página de acceso con el aviso y los dos formularios a mano: pedir otro
+				// código o entrar con el enlace (courses#126).
+				self::volver_con_aviso( 'codigo' );
 			}
 
 			Identidad::consumir( $id );
@@ -470,7 +461,59 @@ class Identidad_Acceso {
 				. '</div>';
 		}
 
+		if ( 'codigo' === $aviso_param ) {
+			$aviso = '<div class="convoca-alert convoca-alert--warning" role="alert">'
+				. esc_html__( 'El código no es válido o ha caducado. Pide otro con tu correo aquí abajo o entra con el enlace que te llegó.', 'convoca-courses' )
+				. '</div>';
+		}
+
+		if ( 'correo' === $aviso_param ) {
+			$aviso = '<div class="convoca-alert convoca-alert--warning" role="alert">'
+				. esc_html__( 'Ese correo no vale. Revisa cómo lo has escrito y vuelve a intentarlo.', 'convoca-courses' )
+				. '</div>';
+		}
+
+		if ( 'bot' === $aviso_param ) {
+			$aviso = '<div class="convoca-alert convoca-alert--warning" role="alert">'
+				. esc_html__( 'El formulario se ha enviado demasiado rápido o sin los campos de seguridad. Espera unos segundos y vuelve a enviarlo.', 'convoca-courses' )
+				. '</div>';
+		}
+
 		return $aviso . self::formulario();
+	}
+
+	/**
+	 * Vuelve a la página de acceso con un aviso, sin morir en una pantalla sin salida.
+	 *
+	 * @param string $clave Clave del aviso (bot, correo, codigo).
+	 * @return void
+	 */
+	private static function volver_con_aviso( string $clave ): void {
+		$destino = self::url_acceso();
+
+		if ( '' === $destino ) {
+			$referer = wp_get_referer();
+			$destino = $referer ? (string) $referer : home_url( '/' );
+		}
+
+		wp_safe_redirect( add_query_arg( self::PARAM_AVISO, $clave, $destino ) );
+		exit;
+	}
+
+	/**
+	 * Enlace de vuelta a la página de acceso para los avisos que se quedan en `wp_die`.
+	 *
+	 * @return string HTML.
+	 */
+	private static function enlace_vuelta(): string {
+		$destino = self::url_acceso();
+
+		if ( '' === $destino ) {
+			$referer = wp_get_referer();
+			$destino = $referer ? (string) $referer : home_url( '/' );
+		}
+
+		return '<p><a href="' . esc_url( $destino ) . '">' . esc_html__( 'Volver a la página de acceso', 'convoca-courses' ) . '</a></p>';
 	}
 
 	/**

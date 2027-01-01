@@ -4,7 +4,7 @@
  *
  * @package Convoca\Courses
  *
- * @var array<string, mixed> $lesson_id, $course_id, $title, $type, $content, $attachment_id, $attachment, $video, $video_allowed, $completed, $complete_url, $complete_nonce, $duration.
+ * @var array<string, mixed> $lesson_id, $course_id, $title, $titulo_tag, $type, $notice, $content, $attachment_id, $attachment, $video, $video_allowed, $completed, $complete_url, $complete_nonce, $duration.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,11 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <article class="convoca-courses convoca-courses--lesson" data-lesson="<?php echo esc_attr( (string) (int) $lesson_id ); ?>">
+	<?php if ( isset( $notice ) && '' !== (string) $notice ) : ?>
+		<div class="convoca-courses-notice" role="status"><?php echo esc_html( (string) $notice ); ?></div>
+	<?php endif; ?>
 	<header class="convoca-courses__header">
-		<?php $titulo_tag = isset( $titulo_tag ) && in_array( $titulo_tag, array( 'h1', 'h2' ), true ) ? $titulo_tag : 'h2'; ?>
-		<<?php echo esc_html( $titulo_tag ); ?> class="convoca-courses__title"><?php echo esc_html( (string) $title ); ?></<?php echo esc_html( $titulo_tag ); ?>>
+		<?php $convoca_courses_titulo_tag = isset( $titulo_tag ) && in_array( $titulo_tag, array( 'h1', 'h2', 'h3' ), true ) ? $titulo_tag : 'h2'; ?>
+		<<?php echo esc_html( $convoca_courses_titulo_tag ); ?> class="convoca-courses__title"><?php echo esc_html( (string) $title ); ?></<?php echo esc_html( $convoca_courses_titulo_tag ); ?>>
 		<ul class="convoca-courses__facts">
-			<li><span class="convoca-courses__label"><?php esc_html_e( 'Tipo', 'convoca-courses' ); ?></span> <?php echo esc_html( (string) $type ); ?></li>
+			<li><span class="convoca-courses__label"><?php esc_html_e( 'Tipo', 'convoca-courses' ); ?></span> <?php echo esc_html( \Convoca\Courses\CPT_Leccion::type_label( (string) $type ) ); ?></li>
 			<?php if ( (int) $duration > 0 ) : ?>
 				<li>
 					<span class="convoca-courses__label"><?php esc_html_e( 'Duración', 'convoca-courses' ); ?></span>

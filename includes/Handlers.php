@@ -398,6 +398,13 @@ class Handlers {
 			$respuestas[ (int) $question_id ] = sanitize_text_field( (string) $valor );
 		}
 
+		// Enviar sin responder a ninguna pregunta no gasta el intento: se vuelve al examen con un
+		// aviso y el intento sigue abierto (courses#114).
+		if ( self::sin_respuestas( $respuestas ) ) {
+			self::redirect_back( 0, 'exam_blank' );
+			return;
+		}
+
 		$result = Attempts::submit( $attempt_id, get_current_user_id(), $respuestas, Access::identidad_actual() );
 
 		if ( is_wp_error( $result ) ) {
@@ -731,6 +738,31 @@ class Handlers {
 	}
 
 	/**
+	 * ¿No ha respondido nada?
+	 *
+	 * @param array<int|string, mixed> $respuestas Respuestas recibidas, ya saneadas.
+	 * @return bool
+	 */
+	private static function sin_respuestas( array $respuestas ): bool {
+		foreach ( $respuestas as $valor ) {
+			if ( is_array( $valor ) ) {
+				foreach ( $valor as $opcion ) {
+					if ( '' !== trim( (string) $opcion ) ) {
+						return false;
+					}
+				}
+				continue;
+			}
+
+			if ( '' !== trim( (string) $valor ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Clave de aviso para un error del examen.
 	 *
 	 * @param string $code Código de error.
@@ -817,6 +849,43 @@ class Handlers {
 	}
 
 	/**
+	 * Aviso de URL ya pintado en esta petición («examen enviado», «tarea entregada»…).
+	 *
+	 * Una página con varios shortcodes pinta cada uno su plantilla: sin esta marca el mismo aviso
+	 * salía una vez por shortcode (courses#117).
+	 *
+	 * @var string
+	 */
+	private static string $aviso_pintado = '';
+
+	/**
+	 * Aviso pedido en la URL (`convoca_msg`), una sola vez por petición.
+	 *
+	 * @return string Texto del aviso, o cadena vacía si no hay o ya se pintó.
+	 */
+	public static function notice_once(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo lectura del aviso a pintar.
+		$key = isset( $_GET['convoca_msg'] ) ? sanitize_key( wp_unslash( (string) $_GET['convoca_msg'] ) ) : '';
+
+		if ( '' === $key || $key === self::$aviso_pintado ) {
+			return '';
+		}
+
+		self::$aviso_pintado = $key;
+
+		return self::message( $key );
+	}
+
+	/**
+	 * Olvida el aviso ya pintado.
+	 *
+	 * @return void
+	 */
+	public static function reset_notice_once(): void {
+		self::$aviso_pintado = '';
+	}
+
+	/**
 	 * Mensaje legible para un aviso de la URL.
 	 *
 	 * @param string $key Clave del aviso.
@@ -840,6 +909,8 @@ class Handlers {
 				return __( 'Has agotado los intentos de este examen.', 'convoca-courses' );
 			case 'exam_empty':
 				return __( 'El examen no tiene preguntas todavía.', 'convoca-courses' );
+			case 'exam_blank':
+				return __( 'No has respondido ninguna pregunta: el examen no se ha enviado y no se ha gastado el intento.', 'convoca-courses' );
 			case 'exam_error':
 				return __( 'No se ha podido completar la operación con el examen.', 'convoca-courses' );
 			case 'task_sent':

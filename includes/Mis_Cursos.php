@@ -164,15 +164,52 @@ class Mis_Cursos {
 	}
 
 	/**
+	 * Matrículas ligadas a un usuario de WordPress.
+	 *
+	 * Las matrículas anteriores al acceso sin cuenta guardan `_convoca_user_id` y no la identidad: sin esta
+	 * consulta, el alumnado con sesión de WordPress veía «Entra con tu correo» (courses#113).
+	 *
+	 * @param int $user_id Usuario de WordPress.
+	 * @return array<int,int> Identificadores de matrícula.
+	 */
+	public static function matriculas_usuario( int $user_id ): array {
+		if ( $user_id <= 0 ) {
+			return array();
+		}
+
+		return array_map(
+			'intval',
+			get_posts(
+				array(
+					'post_type'      => CPT_Matricula::TYPE,
+					'post_status'    => array( 'publish', 'pending', 'private' ),
+					'posts_per_page' => 50,
+					'fields'         => 'ids',
+					'orderby'        => 'date',
+					'order'          => 'DESC',
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- las matrículas de una persona, por su usuario.
+					'meta_query'     => array(
+						array(
+							'key'   => CPT_Base::META_PREFIX . 'user_id',
+							'value' => $user_id,
+						),
+					),
+				)
+			)
+		);
+	}
+
+	/**
 	 * Pinta la página.
 	 *
 	 * @return string
 	 */
 	public static function render(): string {
 		$identidad_id = Identidad::actual();
+		$user_id      = get_current_user_id();
 		$catalogo     = (string) get_post_type_archive_link( CPT_Curso::TYPE );
 
-		if ( $identidad_id <= 0 ) {
+		if ( $identidad_id <= 0 && $user_id <= 0 ) {
 			$acceso = Identidad_Acceso::url_acceso();
 
 			return '<div class="convoca-mis-cursos"><p class="convoca-mis-cursos__aviso">'
@@ -181,16 +218,21 @@ class Mis_Cursos {
 				. esc_html__( 'Acceder', 'convoca-courses' ) . '</a></p></div>';
 		}
 
-		$tarjetas = '';
+		$matriculas = $identidad_id > 0 ? self::matriculas( $identidad_id ) : array();
+		$de_usuario = $user_id > 0 ? self::matriculas_usuario( $user_id ) : array();
+		$tarjetas   = '';
 
-		foreach ( self::matriculas( $identidad_id ) as $matricula_id ) {
+		foreach ( array_values( array_unique( array_merge( $matriculas, $de_usuario ) ) ) as $matricula_id ) {
 			$curso_id = CPT_Matricula::course_id( $matricula_id );
 
 			if ( $curso_id <= 0 || 'publish' !== get_post_status( $curso_id ) ) {
 				continue;
 			}
 
-			$tarjetas .= self::tarjeta( $matricula_id, $curso_id, $identidad_id );
+			$por_identidad = $identidad_id > 0
+				&& (int) get_post_meta( $matricula_id, Identidad::META_MATRICULA, true ) === $identidad_id;
+
+			$tarjetas .= self::tarjeta( $matricula_id, $curso_id, $por_identidad ? $identidad_id : 0, $por_identidad ? 0 : $user_id );
 		}
 
 		if ( '' === $tarjetas ) {
@@ -212,13 +254,16 @@ class Mis_Cursos {
 	 *
 	 * @param int $matricula_id Matrícula.
 	 * @param int $curso_id     Curso.
-	 * @param int $identidad_id Identidad.
+	 * @param int $identidad_id Identidad (0 si el progreso va por usuario de WordPress).
+	 * @param int $user_id      Usuario de WordPress (0 si va por identidad).
 	 * @return string
 	 */
-	private static function tarjeta( int $matricula_id, int $curso_id, int $identidad_id ): string {
+	private static function tarjeta( int $matricula_id, int $curso_id, int $identidad_id, int $user_id = 0 ): string {
 		$titulo     = (string) get_the_title( $curso_id );
 		$enlace     = (string) get_permalink( $curso_id );
-		$progreso   = Progress::for_course_identidad( $identidad_id, $curso_id );
+		$progreso   = $identidad_id > 0
+			? Progress::for_course_identidad( $identidad_id, $curso_id )
+			: Progress::for_course( $user_id, $curso_id );
 		$hechas     = (int) ( $progreso['done'] ?? 0 );
 		$total      = (int) ( $progreso['total'] ?? 0 );
 		$porcentaje = (float) ( $progreso['percent'] ?? 0 );

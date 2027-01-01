@@ -144,7 +144,7 @@ class Enrollment {
 		}
 
 		$previa = self::find_por_identidad( $identidad_id, $course_id );
-		if ( $previa > 0 ) {
+		if ( $previa > 0 && 'cancelada' !== CPT_Matricula::status( $previa ) ) {
 			return $previa;
 		}
 
@@ -260,44 +260,8 @@ class Enrollment {
 
 		$existing = self::find( $user_id, $course_id );
 		if ( $existing > 0 ) {
-			$status = CPT_Matricula::status( $existing );
-			if ( 'cancelada' === $status ) {
-				// Una baja por desistimiento no se reabre desde el formulario: la decide la entidad.
-				if ( '' !== (string) get_post_meta( $existing, Desistimiento::META_ESTADO, true ) ) {
-					\Convoca\Core\Utils::release_lock( $lock_key );
-					return new \WP_Error( 'convoca_courses_withdrawn', __( 'Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte.', 'convoca-courses' ) );
-				}
-
-				// Volver a matricularse es matricularse otra vez: plazas y convocatoria se
-				// comprueban igual que en un alta, dentro del mismo cerrojo.
-				$nueva_convocatoria = 0;
-				if ( $con_cohortes ) {
-					$nueva_convocatoria = Cohorts::open_for( $course_id );
-					if ( 0 === $nueva_convocatoria ) {
-						\Convoca\Core\Utils::release_lock( $lock_key );
-						return new \WP_Error( 'convoca_courses_no_cohort', __( 'No hay ninguna convocatoria abierta con plazas para este curso.', 'convoca-courses' ) );
-					}
-				}
-
-				if ( CPT_Curso::seats( $course_id ) > 0 && self::free_seats( $course_id ) <= 0 ) {
-					\Convoca\Core\Utils::release_lock( $lock_key );
-					return new \WP_Error( 'convoca_courses_full', __( 'No quedan plazas en este curso.', 'convoca-courses' ) );
-				}
-
-				// El estado lo decide quien llama: `pendiente` cuando hay que pagar, no un
-				// `activa` fijo que daba acceso antes de cobrar.
-				$nuevo_estado = isset( $args['estado'] ) ? (string) $args['estado'] : 'activa';
-				self::set_status( $existing, $nuevo_estado );
-				update_post_meta( $existing, CPT_Base::META_PREFIX . 'convocatoria_id', $nueva_convocatoria );
-				if ( isset( $args['importe'] ) ) {
-					update_post_meta( $existing, CPT_Base::META_PREFIX . 'importe', (float) $args['importe'] );
-				}
-				if ( isset( $args['motivo_precio'] ) ) {
-					update_post_meta( $existing, CPT_Base::META_PREFIX . 'motivo_precio', (string) $args['motivo_precio'] );
-				}
-
-				\Convoca\Core\Utils::release_lock( $lock_key );
-				return $existing;
+			if ( 'cancelada' === CPT_Matricula::status( $existing ) ) {
+				return self::reactivar_cancelada( $existing, $course_id, $con_cohortes, $args, $lock_key );
 			}
 			\Convoca\Core\Utils::release_lock( $lock_key );
 			return new \WP_Error( 'convoca_courses_already', __( 'Ya estás matriculado en este curso.', 'convoca-courses' ) );
@@ -309,6 +273,11 @@ class Enrollment {
 		if ( $identidad_id > 0 ) {
 			$previa = self::find_por_identidad( $identidad_id, $course_id );
 			if ( $previa > 0 ) {
+				// Mismo trato que a la matrícula de un usuario de WordPress: una cancelada se
+				// reactiva en vez de devolverse tal cual (courses#105).
+				if ( 'cancelada' === CPT_Matricula::status( $previa ) ) {
+					return self::reactivar_cancelada( $previa, $course_id, $con_cohortes, $args, $lock_key );
+				}
 				\Convoca\Core\Utils::release_lock( $lock_key );
 				return $previa;
 			}
@@ -409,6 +378,59 @@ class Enrollment {
 		do_action( 'convoca_courses_enrolled', $enrollment_id, $course_id, $user_id );
 
 		return $enrollment_id;
+	}
+
+	/**
+	 * Reactiva una matrícula cancelada al volver a matricularse.
+	 *
+	 * Sirve igual para una matrícula de usuario de WordPress que para una de identidad. Si la baja fue
+	 * por desistimiento no se reabre desde el formulario: la decide la entidad. Plazas y convocatoria se
+	 * comprueban como en un alta, dentro del mismo cerrojo. Suelta el cerrojo por todos los caminos.
+	 *
+	 * @param int                  $existing     Matrícula cancelada.
+	 * @param int                  $course_id    Curso.
+	 * @param bool                 $con_cohortes Si el curso va por convocatorias (PRO).
+	 * @param array<string, mixed> $args         Opciones del alta (estado, importe, motivo_precio).
+	 * @param string               $lock_key     Cerrojo tomado por quien llama.
+	 * @return int|\WP_Error
+	 */
+	private static function reactivar_cancelada( int $existing, int $course_id, bool $con_cohortes, array $args, string $lock_key ) {
+		// Una baja por desistimiento no se reabre desde el formulario: la decide la entidad.
+		if ( '' !== (string) get_post_meta( $existing, Desistimiento::META_ESTADO, true ) ) {
+			\Convoca\Core\Utils::release_lock( $lock_key );
+			return new \WP_Error( 'convoca_courses_withdrawn', __( 'Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte.', 'convoca-courses' ) );
+		}
+
+		// Volver a matricularse es matricularse otra vez: plazas y convocatoria se
+		// comprueban igual que en un alta, dentro del mismo cerrojo.
+		$nueva_convocatoria = 0;
+		if ( $con_cohortes ) {
+			$nueva_convocatoria = Cohorts::open_for( $course_id );
+			if ( 0 === $nueva_convocatoria ) {
+				\Convoca\Core\Utils::release_lock( $lock_key );
+				return new \WP_Error( 'convoca_courses_no_cohort', __( 'No hay ninguna convocatoria abierta con plazas para este curso.', 'convoca-courses' ) );
+			}
+		}
+
+		if ( CPT_Curso::seats( $course_id ) > 0 && self::free_seats( $course_id ) <= 0 ) {
+			\Convoca\Core\Utils::release_lock( $lock_key );
+			return new \WP_Error( 'convoca_courses_full', __( 'No quedan plazas en este curso.', 'convoca-courses' ) );
+		}
+
+		// El estado lo decide quien llama: `pendiente` cuando hay que pagar, no un
+		// `activa` fijo que daba acceso antes de cobrar.
+		$nuevo_estado = isset( $args['estado'] ) ? (string) $args['estado'] : 'activa';
+		self::set_status( $existing, $nuevo_estado );
+		update_post_meta( $existing, CPT_Base::META_PREFIX . 'convocatoria_id', $nueva_convocatoria );
+		if ( isset( $args['importe'] ) ) {
+			update_post_meta( $existing, CPT_Base::META_PREFIX . 'importe', (float) $args['importe'] );
+		}
+		if ( isset( $args['motivo_precio'] ) ) {
+			update_post_meta( $existing, CPT_Base::META_PREFIX . 'motivo_precio', (string) $args['motivo_precio'] );
+		}
+
+		\Convoca\Core\Utils::release_lock( $lock_key );
+		return $existing;
 	}
 
 	/**

@@ -392,7 +392,12 @@ class Lesson_Links {
 			exit;
 		}
 
-		$html = Shortcodes::lesson( array( 'id' => (string) $lesson_id ) );
+		$html = Shortcodes::lesson(
+			array(
+				'id'         => (string) $lesson_id,
+				'titulo_tag' => 'h1',
+			)
+		);
 
 		status_header( 200 );
 

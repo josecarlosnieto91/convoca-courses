@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Jose Carlos Nieto Ramos
+# Copyright (C) 2027 Jose Carlos Nieto Ramos
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T22:54:58+00:00\n"
+"POT-Creation-Date: 2027-01-01T13:06:20+00:00\n"
 "Project-Id-Version: Convoca Courses 0.26.23\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/convoca-courses\n"
 "X-Domain: convoca-courses\n"
@@ -36,64 +36,74 @@ msgstr ""
 msgid "Jose Carlos Nieto Ramos"
 msgstr ""
 
-#: admin/class-admin-columns.php:46
+#: admin/class-admin-columns.php:53
+msgid "Filtrar por curso"
+msgstr ""
+
+#: admin/class-admin-columns.php:141
+#: admin/class-admin-fields.php:119
 #: templates/verificar.php:52
 msgid "Persona"
 msgstr ""
 
-#: admin/class-admin-columns.php:47
+#: admin/class-admin-columns.php:142
 #: admin/class-admin-embudo.php:98
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-fields.php:117
+#: admin/class-admin-registro.php:84
 #: includes/CPT_Curso.php:58
 #: templates/entregas.php:24
 #: templates/metabox-examen.php:17
 #: templates/metabox-modulo.php:16
+#: templates/metabox-tarea.php:16
 #: templates/verificar.php:51
 msgid "Curso"
 msgstr ""
 
-#: admin/class-admin-columns.php:48
-#: admin/class-admin-informes.php:112
-#: templates/acta.php:43
-#: templates/entregas.php:47
-#: templates/examen.php:206
+#: admin/class-admin-columns.php:143
+#: admin/class-admin-fields.php:120
+#: admin/class-admin-informes.php:113
+#: templates/acta.php:44
+#: templates/entregas.php:49
+#: templates/examen.php:215
 #: templates/informe-alumno.php:64
 msgid "Estado"
 msgstr ""
 
-#: admin/class-admin-columns.php:49
-#: templates/ajustes.php:199
-#: templates/curso.php:53
+#: admin/class-admin-columns.php:144
+#: admin/class-admin-fields.php:126
+#: templates/ajustes.php:217
+#: templates/curso.php:67
 #: templates/metabox-curso.php:60
 msgid "Certificado"
 msgstr ""
 
-#: admin/class-admin-columns.php:96
-#: templates/leccion.php:19
+#: admin/class-admin-columns.php:212
+#: templates/leccion.php:22
 #: templates/metabox-preguntas.php:80
 msgid "Tipo"
 msgstr ""
 
-#: admin/class-admin-columns.php:97
+#: admin/class-admin-columns.php:213
 #: includes/CPT_Modulo.php:31
 #: templates/metabox-examen.php:30
 #: templates/metabox-leccion.php:16
+#: templates/metabox-tarea.php:30
 msgid "Módulo"
 msgstr ""
 
-#: admin/class-admin-columns.php:128
-#: templates/curso.php:40
+#: admin/class-admin-columns.php:251
+#: templates/curso.php:54
 #: templates/metabox-curso.php:16
 msgid "Precio"
 msgstr ""
 
-#: admin/class-admin-columns.php:129
+#: admin/class-admin-columns.php:252
 #: admin/class-admin-embudo.php:99
 #: includes/CPT_Matricula.php:38
 msgid "Matrículas"
 msgstr ""
 
-#: admin/class-admin-columns.php:145
+#: admin/class-admin-columns.php:268
 #: includes/Cursos_Para_Socio.php:86
 msgid "Gratis"
 msgstr ""
@@ -149,7 +159,7 @@ msgid "Entregas"
 msgstr ""
 
 #: admin/class-admin-entregas.php:59
-#: includes/Handlers.php:545
+#: includes/Handlers.php:552
 msgid "No tienes permiso para corregir entregas."
 msgstr ""
 
@@ -163,12 +173,12 @@ msgstr ""
 
 #: admin/class-admin-examen.php:221
 #: admin/class-admin-examen.php:266
-#: includes/Handlers.php:541
-#: includes/Handlers.php:596
-#: includes/Handlers.php:628
-#: includes/Handlers.php:653
-#: includes/Handlers.php:689
-#: includes/Handlers.php:866
+#: includes/Handlers.php:548
+#: includes/Handlers.php:603
+#: includes/Handlers.php:635
+#: includes/Handlers.php:660
+#: includes/Handlers.php:696
+#: includes/Handlers.php:937
 msgid "La sesión ha caducado. Vuelve a intentarlo."
 msgstr ""
 
@@ -195,6 +205,7 @@ msgid "No se ha podido guardar la pregunta."
 msgstr ""
 
 #: admin/class-admin-examen.php:350
+#: templates/metabox-tarea.php:33
 msgid "— Todo el curso —"
 msgstr ""
 
@@ -214,31 +225,31 @@ msgstr ""
 msgid "Evaluación de la tarea"
 msgstr ""
 
-#: admin/class-admin-fields.php:91
-msgid "Examen que la corrige"
+#: admin/class-admin-fields.php:79
+msgid "Datos de la matrícula"
 msgstr ""
 
-#: admin/class-admin-fields.php:93
-msgid "— Corrección manual —"
+#: admin/class-admin-fields.php:122
+msgid "Importe"
 msgstr ""
 
-#: admin/class-admin-fields.php:105
-msgid "Si eliges un examen, la tarea es tipo test y la nota sale del examen: nadie tiene que corregirla a mano."
+#: admin/class-admin-fields.php:124
+msgid "Pago"
 msgstr ""
 
-#: admin/class-admin-fields.php:108
-msgid "Guarda primero la tarea con su curso para poder elegir examen."
+#: admin/class-admin-fields.php:136
+msgid "Las matrículas se crean y se cambian desde la ficha del curso o por WP-CLI; «Añadir Matrícula» está oculto para no saltarse plazas, pagos y avisos."
 msgstr ""
 
-#: admin/class-admin-fields.php:414
+#: admin/class-admin-fields.php:507
 msgid "Falta la relación de jerarquía: un módulo tiene que colgar de un curso y una lección de un módulo. La entrada se ha guardado sin relación."
 msgstr ""
 
-#: admin/class-admin-fields.php:459
+#: admin/class-admin-fields.php:552
 msgid "El módulo no cuelga de ningún curso."
 msgstr ""
 
-#: admin/class-admin-fields.php:510
+#: admin/class-admin-fields.php:603
 msgid "Módulos sin curso"
 msgstr ""
 
@@ -259,93 +270,100 @@ msgstr ""
 msgid "Los informes son una función PRO."
 msgstr ""
 
-#: admin/class-admin-informes.php:80
+#: admin/class-admin-informes.php:76
+#: admin/class-admin-registro.php:64
+#: admin/class-admin-scorm.php:68
+#: templates/ajustes.php:26
+#: templates/ajustes.php:41
+msgid "Ir a Licencia"
+msgstr ""
+
+#: admin/class-admin-informes.php:81
 msgid "Elige un curso"
 msgstr ""
 
-#: admin/class-admin-informes.php:85
+#: admin/class-admin-informes.php:86
 msgid "Ver informe"
 msgstr ""
 
-#: admin/class-admin-informes.php:103
+#: admin/class-admin-informes.php:104
 msgid "Descargar CSV del curso"
 msgstr ""
 
-#: admin/class-admin-informes.php:104
+#: admin/class-admin-informes.php:105
 msgid "Ver registro de conexiones"
 msgstr ""
 
-#: admin/class-admin-informes.php:107
+#: admin/class-admin-informes.php:108
 msgid "Este curso no tiene alumnado."
 msgstr ""
 
-#: admin/class-admin-informes.php:112
-#: templates/acta.php:40
-#: templates/entregas.php:44
+#: admin/class-admin-informes.php:113
+#: templates/acta.php:41
+#: templates/entregas.php:46
 #: templates/informe-alumno.php:37
 msgid "Alumno"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
+#: admin/class-admin-informes.php:113
 #: templates/informe-alumno.php:38
 msgid "Correo"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
-#: templates/acta.php:41
+#: admin/class-admin-informes.php:113
+#: templates/acta.php:42
 #: templates/informe-alumno.php:40
 msgid "Progreso"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
-#: templates/entregas.php:104
-#: templates/examen.php:205
+#: admin/class-admin-informes.php:113
+#: templates/entregas.php:106
+#: templates/examen.php:214
 #: templates/informe-alumno.php:64
-#: templates/notas.php:35
+#: templates/notas.php:36
 msgid "Nota"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
-#: admin/class-admin-registro.php:42
+#: admin/class-admin-informes.php:113
 #: templates/informe-alumno.php:44
 msgid "Conexiones"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
+#: admin/class-admin-informes.php:113
 msgid "Última"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
-#: admin/class-admin-scorm.php:43
+#: admin/class-admin-informes.php:113
 #: templates/informe-alumno.php:59
 msgid "SCORM"
 msgstr ""
 
-#: admin/class-admin-informes.php:112
+#: admin/class-admin-informes.php:113
 msgid "Encuesta"
 msgstr ""
 
-#: admin/class-admin-informes.php:154
+#: admin/class-admin-informes.php:155
 #: includes/Survey.php:72
 #: templates/informe-alumno.php:78
 msgid "Encuesta de calidad"
 msgstr ""
 
 #. translators: %d: respuestas.
-#: admin/class-admin-informes.php:155
+#: admin/class-admin-informes.php:156
 #, php-format
 msgid "%d respuestas."
 msgstr ""
 
-#: admin/class-admin-informes.php:158
+#: admin/class-admin-informes.php:159
 msgid "Pregunta"
 msgstr ""
 
-#: admin/class-admin-informes.php:158
+#: admin/class-admin-informes.php:159
 msgid "Media"
 msgstr ""
 
 #: admin/class-admin-registro.php:41
+#: admin/class-admin-registro.php:42
 #: admin/class-admin-registro.php:60
 msgid "Registro de conexiones"
 msgstr ""
@@ -358,50 +376,51 @@ msgstr ""
 msgid "El registro inalterable es una función PRO."
 msgstr ""
 
-#: admin/class-admin-registro.php:69
+#: admin/class-admin-registro.php:70
 msgid "Cadena verificada: no se ha detectado ninguna alteración."
 msgstr ""
 
-#: admin/class-admin-registro.php:69
+#: admin/class-admin-registro.php:70
 msgid "La cadena NO se puede verificar. Revisa la base de datos y el secreto del sitio."
 msgstr ""
 
-#: admin/class-admin-registro.php:78
+#: admin/class-admin-registro.php:79
 msgid "Todavía no hay eventos."
 msgstr ""
 
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-registro.php:84
 msgid "Fecha (UTC)"
 msgstr ""
 
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-registro.php:84
 msgid "Evento"
 msgstr ""
 
-#: admin/class-admin-registro.php:83
-#: admin/class-admin-scorm.php:82
+#: admin/class-admin-registro.php:84
+#: admin/class-admin-scorm.php:83
 #: includes/CPT_Leccion.php:36
 #: templates/informe-alumno.php:64
 msgid "Lección"
 msgstr ""
 
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-registro.php:84
 msgid "Usuario"
 msgstr ""
 
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-registro.php:84
 msgid "Identidad"
 msgstr ""
 
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-registro.php:84
 msgid "IP"
 msgstr ""
 
-#: admin/class-admin-registro.php:83
+#: admin/class-admin-registro.php:84
 msgid "Hash"
 msgstr ""
 
 #: admin/class-admin-scorm.php:42
+#: admin/class-admin-scorm.php:43
 #: admin/class-admin-scorm.php:64
 msgid "Paquetes SCORM"
 msgstr ""
@@ -414,57 +433,57 @@ msgstr ""
 msgid "SCORM es una función PRO. Activa la licencia para subir paquetes."
 msgstr ""
 
-#: admin/class-admin-scorm.php:73
+#: admin/class-admin-scorm.php:74
 msgid "Paquete instalado en la lección."
 msgstr ""
 
-#: admin/class-admin-scorm.php:78
+#: admin/class-admin-scorm.php:79
 msgid "Sube un ZIP con imsmanifest.xml (SCORM 1.2 o SCORM 2004 4ª edición). Se sirve desde este sitio; no se ejecuta código del paquete."
 msgstr ""
 
-#: admin/class-admin-scorm.php:83
+#: admin/class-admin-scorm.php:84
 msgid "Elige una lección"
 msgstr ""
 
-#: admin/class-admin-scorm.php:91
+#: admin/class-admin-scorm.php:92
 msgid "Paquete ZIP"
 msgstr ""
 
-#: admin/class-admin-scorm.php:93
+#: admin/class-admin-scorm.php:94
 msgid "Subir e instalar"
 msgstr ""
 
-#: admin/class-admin-scorm.php:124
+#: admin/class-admin-scorm.php:125
 msgid "No tienes permiso para subir paquetes SCORM."
 msgstr ""
 
-#: admin/class-admin-scorm.php:180
+#: admin/class-admin-scorm.php:181
 msgid "No has elegido un ZIP."
 msgstr ""
 
-#: admin/class-admin-scorm.php:181
+#: admin/class-admin-scorm.php:182
 msgid "No se ha podido subir el ZIP."
 msgstr ""
 
-#: admin/class-admin-scorm.php:182
+#: admin/class-admin-scorm.php:183
 #: includes/SCORM.php:182
 msgid "El paquete está vacío."
 msgstr ""
 
-#: admin/class-admin-scorm.php:183
+#: admin/class-admin-scorm.php:184
 #: includes/SCORM.php:191
 msgid "El paquete contiene una ruta no permitida."
 msgstr ""
 
-#: admin/class-admin-scorm.php:184
+#: admin/class-admin-scorm.php:185
 msgid "El paquete contiene un fichero ejecutable y se ha rechazado."
 msgstr ""
 
-#: admin/class-admin-scorm.php:185
+#: admin/class-admin-scorm.php:186
 msgid "El paquete no contiene un imsmanifest.xml válido."
 msgstr ""
 
-#: admin/class-admin-scorm.php:188
+#: admin/class-admin-scorm.php:189
 msgid "No se ha podido instalar el paquete."
 msgstr ""
 
@@ -490,12 +509,12 @@ msgid "Todavía no puedes abrir este examen."
 msgstr ""
 
 #: includes/Attempts.php:109
-#: includes/Handlers.php:840
+#: includes/Handlers.php:909
 msgid "Has agotado los intentos de este examen."
 msgstr ""
 
 #: includes/Attempts.php:114
-#: includes/Handlers.php:842
+#: includes/Handlers.php:911
 msgid "El examen no tiene preguntas todavía."
 msgstr ""
 
@@ -614,78 +633,72 @@ msgstr ""
 msgid "Confirmación de tu matrícula en «%s»"
 msgstr ""
 
-#: includes/Condiciones.php:394
+#: includes/Condiciones.php:423
 msgid "Faltan el nombre, el NIF o el correo de desistimiento de la entidad. Rellénalos en Cursos → Ajustes antes de publicar esta página."
 msgstr ""
 
-#: includes/Course_Payment.php:100
+#: includes/Course_Payment.php:116
 msgid "El cobro no está disponible en este sitio."
 msgstr ""
 
-#: includes/Course_Payment.php:109
+#: includes/Course_Payment.php:125
 msgid "El curso no tiene importe que cobrar."
 msgstr ""
 
-#: includes/Course_Payment.php:115
+#: includes/Course_Payment.php:131
 msgid "Este curso está en una moneda que la pasarela no cobra."
 msgstr ""
 
 #. translators: 1: site name, 2: course title.
-#: includes/Course_Payment.php:142
+#: includes/Course_Payment.php:158
 #, php-format
 msgid "%1$s — Matrícula del curso %2$s"
 msgstr ""
 
 #. translators: %d: payment identifier.
-#: includes/Course_Payment.php:359
+#: includes/Course_Payment.php:387
 #, php-format
 msgid "pago #%d"
 msgstr ""
 
-#. translators: %s: plural name of the post type.
-#: includes/CPT_Base.php:83
-#, php-format
-msgid "Todos: %s"
-msgstr ""
-
 #. translators: %s: singular name of the post type.
-#: includes/CPT_Base.php:85
+#: includes/CPT_Base.php:84
 #, php-format
 msgid "Añadir %s"
 msgstr ""
 
 #. translators: %s: singular name of the post type.
-#: includes/CPT_Base.php:87
+#: includes/CPT_Base.php:86
 #, php-format
 msgid "Editar %s"
 msgstr ""
 
 #. translators: %s: singular name of the post type.
-#: includes/CPT_Base.php:89
+#: includes/CPT_Base.php:88
 #, php-format
 msgid "Nuevo %s"
 msgstr ""
 
 #. translators: %s: singular name of the post type.
-#: includes/CPT_Base.php:91
+#: includes/CPT_Base.php:90
 #, php-format
 msgid "Ver %s"
 msgstr ""
 
 #. translators: %s: plural name of the post type.
-#: includes/CPT_Base.php:93
+#: includes/CPT_Base.php:92
 #, php-format
 msgid "Buscar %s"
 msgstr ""
 
 #. translators: %s: plural name of the post type.
-#: includes/CPT_Base.php:95
+#: includes/CPT_Base.php:94
 #, php-format
 msgid "No hay %s"
 msgstr ""
 
 #. translators: %s: plural name of the post type.
-#: includes/CPT_Base.php:97
+#: includes/CPT_Base.php:96
 #, php-format
 msgid "No hay %s en la papelera"
 msgstr ""
@@ -696,6 +709,7 @@ msgstr ""
 
 #: includes/CPT_Curso.php:203
 #: templates/entregas.php:26
+#: templates/metabox-tarea.php:19
 msgid "— Selecciona un curso —"
 msgstr ""
 
@@ -711,9 +725,42 @@ msgstr ""
 msgid "Lecciones"
 msgstr ""
 
+#: includes/CPT_Leccion.php:137
+msgid "PDF"
+msgstr ""
+
+#: includes/CPT_Leccion.php:139
+#: templates/metabox-tarea.php:62
+msgid "Adjunto"
+msgstr ""
+
+#: includes/CPT_Leccion.php:141
+msgid "Vídeo"
+msgstr ""
+
+#: includes/CPT_Leccion.php:144
+msgid "Texto"
+msgstr ""
+
 #: includes/CPT_Matricula.php:38
 #: templates/metabox-curso.php:89
 msgid "Matrícula"
+msgstr ""
+
+#: includes/CPT_Matricula.php:142
+msgid "Activa"
+msgstr ""
+
+#: includes/CPT_Matricula.php:144
+msgid "Completada"
+msgstr ""
+
+#: includes/CPT_Matricula.php:146
+msgid "Cancelada"
+msgstr ""
+
+#: includes/CPT_Matricula.php:149
+msgid "Pendiente"
 msgstr ""
 
 #: includes/CPT_Modulo.php:31
@@ -721,7 +768,7 @@ msgid "Módulos"
 msgstr ""
 
 #: includes/CPT_Tarea.php:46
-#: templates/entregas.php:45
+#: templates/entregas.php:47
 msgid "Tarea"
 msgstr ""
 
@@ -733,16 +780,16 @@ msgstr ""
 msgid "Este curso no existe."
 msgstr ""
 
-#: includes/Curso_View.php:82
-#: templates/lecciones.php:39
+#: includes/Curso_View.php:83
+#: templates/lecciones.php:40
 msgid "Este curso todavía no tiene lecciones publicadas."
 msgstr ""
 
-#: includes/Curso_View.php:129
+#: includes/Curso_View.php:130
 msgid "Actividades de práctica"
 msgstr ""
 
-#: includes/Curso_View.php:144
+#: includes/Curso_View.php:145
 msgid "Evaluación final"
 msgstr ""
 
@@ -774,7 +821,7 @@ msgid "Desistimiento registrado. Has perdido el acceso al curso y la entidad tra
 msgstr ""
 
 #. translators: 1: curso, 2: matrícula, 3: fecha, 4: importe
-#: includes/Desistimiento.php:305
+#: includes/Desistimiento.php:306
 #, php-format
 msgid ""
 "Curso: %1$s\n"
@@ -783,24 +830,23 @@ msgid ""
 "Importe a devolver: %4$s"
 msgstr ""
 
-#: includes/Desistimiento.php:316
+#: includes/Desistimiento.php:317
 msgid "Desistimiento solicitado"
 msgstr ""
 
-#: includes/Desistimiento.php:317
+#: includes/Desistimiento.php:318
 msgid "El acceso al curso ya está cortado. La devolución se ejecuta desde el gateway."
 msgstr ""
 
-#: includes/Desistimiento.php:325
+#: includes/Desistimiento.php:326
 msgid "Tu desistimiento ha quedado registrado"
 msgstr ""
 
-#: includes/Desistimiento.php:326
+#: includes/Desistimiento.php:327
 msgid "Conserva este correo como prueba de tu solicitud."
 msgstr ""
 
 #: includes/Enrollment.php:143
-#: includes/Identidad_Acceso.php:205
 msgid "Ese correo no vale."
 msgstr ""
 
@@ -820,28 +866,28 @@ msgstr ""
 msgid "El plazo de matrícula de este curso no está abierto."
 msgstr ""
 
-#: includes/Enrollment.php:268
-msgid "Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte."
-msgstr ""
-
-#: includes/Enrollment.php:278
-#: includes/Enrollment.php:324
-msgid "No hay ninguna convocatoria abierta con plazas para este curso."
-msgstr ""
-
-#: includes/Enrollment.php:284
-#: includes/Enrollment.php:330
-msgid "No quedan plazas en este curso."
-msgstr ""
-
-#: includes/Enrollment.php:303
+#: includes/Enrollment.php:267
 msgid "Ya estás matriculado en este curso."
 msgstr ""
 
+#: includes/Enrollment.php:293
+#: includes/Enrollment.php:411
+msgid "No hay ninguna convocatoria abierta con plazas para este curso."
+msgstr ""
+
+#: includes/Enrollment.php:299
+#: includes/Enrollment.php:417
+msgid "No quedan plazas en este curso."
+msgstr ""
+
 #. translators: 1: course title, 2: user display name.
-#: includes/Enrollment.php:346
+#: includes/Enrollment.php:315
 #, php-format
 msgid "%1$s — %2$s"
+msgstr ""
+
+#: includes/Enrollment.php:401
+msgid "Esta matrícula se canceló por desistimiento. Contacta con la entidad para volver a matricularte."
 msgstr ""
 
 #: includes/Entidad.php:34
@@ -849,7 +895,6 @@ msgid "Nombre o razón social"
 msgstr ""
 
 #: includes/Entidad.php:35
-#: includes/Matricula_Identidad.php:197
 msgid "NIF / CIF"
 msgstr ""
 
@@ -893,92 +938,96 @@ msgstr ""
 msgid "El vídeo no está configurado."
 msgstr ""
 
-#: includes/Handlers.php:600
-#: includes/Shortcodes.php:120
+#: includes/Handlers.php:607
+#: includes/Shortcodes.php:118
 msgid "El acta de notas solo la ve quien gestiona el curso."
 msgstr ""
 
-#: includes/Handlers.php:632
+#: includes/Handlers.php:639
 msgid "No tienes permiso para escribir al alumnado."
 msgstr ""
 
-#: includes/Handlers.php:657
+#: includes/Handlers.php:664
 msgid "No tienes permiso para exportar el banco de preguntas."
 msgstr ""
 
-#: includes/Handlers.php:693
+#: includes/Handlers.php:700
 msgid "No tienes permiso para importar preguntas."
 msgstr ""
 
-#: includes/Handlers.php:828
+#: includes/Handlers.php:897
 msgid "Matrícula realizada. Ya puedes empezar el curso."
 msgstr ""
 
-#: includes/Handlers.php:830
+#: includes/Handlers.php:899
 msgid "Matrícula cancelada."
 msgstr ""
 
-#: includes/Handlers.php:832
+#: includes/Handlers.php:901
 msgid "Lección marcada como completada."
 msgstr ""
 
-#: includes/Handlers.php:834
+#: includes/Handlers.php:903
 msgid "Examen enviado y corregido."
 msgstr ""
 
-#: includes/Handlers.php:836
+#: includes/Handlers.php:905
 msgid "Se ha pasado el tiempo del examen: el intento se ha cerrado sin corregir."
 msgstr ""
 
-#: includes/Handlers.php:838
+#: includes/Handlers.php:907
 msgid "El examen todavía no está abierto: completa antes las lecciones que pide el curso."
 msgstr ""
 
-#: includes/Handlers.php:844
+#: includes/Handlers.php:913
+msgid "No has respondido ninguna pregunta: el examen no se ha enviado y no se ha gastado el intento."
+msgstr ""
+
+#: includes/Handlers.php:915
 msgid "No se ha podido completar la operación con el examen."
 msgstr ""
 
-#: includes/Handlers.php:846
+#: includes/Handlers.php:917
 msgid "Tarea entregada."
 msgstr ""
 
-#: includes/Handlers.php:848
+#: includes/Handlers.php:919
 msgid "Entrega corregida y alumno avisado."
 msgstr ""
 
-#: includes/Handlers.php:850
+#: includes/Handlers.php:921
 msgid "No se ha podido subir el fichero: revisa el tipo y el tamaño que admite el sitio."
 msgstr ""
 
-#: includes/Handlers.php:852
+#: includes/Handlers.php:923
 msgid "No se ha podido completar la operación con la tarea."
 msgstr ""
 
-#: includes/Handlers.php:854
+#: includes/Handlers.php:925
 msgid "Mensaje enviado al alumnado del curso."
 msgstr ""
 
-#: includes/Handlers.php:856
+#: includes/Handlers.php:927
 msgid "No se ha podido enviar el mensaje al alumnado."
 msgstr ""
 
-#: includes/Handlers.php:858
+#: includes/Handlers.php:929
 msgid "Preguntas importadas."
 msgstr ""
 
-#: includes/Handlers.php:860
+#: includes/Handlers.php:931
 msgid "No se ha podido importar el banco de preguntas."
 msgstr ""
 
-#: includes/Handlers.php:862
+#: includes/Handlers.php:933
 msgid "Matrícula reservada. Completa el pago para activarla."
 msgstr ""
 
-#: includes/Handlers.php:864
+#: includes/Handlers.php:935
 msgid "No se ha podido preparar el pago. La matrícula queda pendiente: inténtalo de nuevo o contacta con el centro."
 msgstr ""
 
-#: includes/Handlers.php:868
+#: includes/Handlers.php:939
 msgid "No se ha podido completar la operación."
 msgstr ""
 
@@ -996,118 +1045,126 @@ msgstr ""
 
 #: includes/Identidad_Acceso.php:120
 #: includes/Identidad_Acceso.php:157
-#: includes/Matricula_Identidad.php:270
+#: includes/Matricula_Identidad.php:303
 msgid "La petición ha caducado. Vuelve a intentarlo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:170
-#: includes/Matricula_Identidad.php:283
-msgid "No hemos podido validar el formulario. Vuelve a intentarlo."
-msgstr ""
-
-#: includes/Identidad_Acceso.php:181
+#: includes/Identidad_Acceso.php:178
 msgid "Demasiados intentos. Espera unos minutos y vuelve a probar."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:190
+#: includes/Identidad_Acceso.php:187
 msgid "Demasiados intentos para este correo. Espera unos minutos."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:214
-msgid "El código no es válido o ha caducado. Pide otro."
-msgstr ""
-
-#: includes/Identidad_Acceso.php:251
+#: includes/Identidad_Acceso.php:242
 msgid "Tu acceso al curso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:255
-msgid "Entra con este enlace (caduca en 24 horas):"
+#: includes/Identidad_Acceso.php:246
+msgid "Entra con este enlace (caduca en 15 minutos):"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:263
+#: includes/Identidad_Acceso.php:254
 msgid "O usa este código:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:265
+#: includes/Identidad_Acceso.php:256
 msgid "Si el enlace ha caducado, pide otro aquí:"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:383
+#: includes/Identidad_Acceso.php:374
 msgid "Acceso al alumnado"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:419
+#: includes/Identidad_Acceso.php:410
 msgid "Ir a mis cursos"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:423
+#: includes/Identidad_Acceso.php:414
 msgid "Mi área"
 msgstr ""
 
 #. translators: %s: correo.
-#: includes/Identidad_Acceso.php:427
+#: includes/Identidad_Acceso.php:418
 #, php-format
 msgid "Has entrado como %s."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:433
+#: includes/Identidad_Acceso.php:424
 msgid "Cerrar sesión"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:457
+#: includes/Identidad_Acceso.php:448
 msgid "Ese enlace ha caducado. Pide uno nuevo con tu correo aquí abajo, o entra con el código de 6 cifras."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:463
+#: includes/Identidad_Acceso.php:454
 msgid "Has cerrado la sesión. Puedes entrar de nuevo con tu correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:469
+#: includes/Identidad_Acceso.php:460
 msgid "Te hemos enviado un enlace y un código. Revisa el correo."
 msgstr ""
 
-#: includes/Identidad_Acceso.php:487
-#: includes/Identidad_Acceso.php:500
-#: includes/Matricula_Identidad.php:173
+#: includes/Identidad_Acceso.php:466
+msgid "El código no es válido o ha caducado. Pide otro con tu correo aquí abajo o entra con el enlace que te llegó."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:472
+msgid "Ese correo no vale. Revisa cómo lo has escrito y vuelve a intentarlo."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:478
+#: includes/Matricula_Identidad.php:106
+msgid "El formulario se ha enviado demasiado rápido o sin los campos de seguridad. Espera unos segundos y vuelve a enviarlo."
+msgstr ""
+
+#: includes/Identidad_Acceso.php:516
+msgid "Volver a la página de acceso"
+msgstr ""
+
+#: includes/Identidad_Acceso.php:530
+#: includes/Identidad_Acceso.php:543
+#: includes/Matricula_Identidad.php:177
 msgid "Tu correo"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:489
+#: includes/Identidad_Acceso.php:532
 msgid "Enviarme el acceso"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:499
+#: includes/Identidad_Acceso.php:542
 msgid "¿Ya tienes un código?"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:502
+#: includes/Identidad_Acceso.php:545
 #: templates/verificar.php:50
 msgid "Código"
 msgstr ""
 
-#: includes/Identidad_Acceso.php:504
+#: includes/Identidad_Acceso.php:547
 msgid "Entrar con el código"
 msgstr ""
 
-#: includes/Material.php:215
+#: includes/Material.php:341
 msgid "El material no corresponde a esa lección."
 msgstr ""
 
-#: includes/Material.php:216
-#: includes/Material.php:237
+#: includes/Material.php:342
+#: includes/Material.php:363
 msgid "No encontrado"
 msgstr ""
 
-#: includes/Material.php:226
+#: includes/Material.php:352
 msgid "Este material es para el alumnado matriculado."
 msgstr ""
 
-#: includes/Material.php:227
+#: includes/Material.php:353
 msgid "Acceso restringido"
 msgstr ""
 
-#: includes/Material.php:236
+#: includes/Material.php:362
 msgid "El fichero no está disponible."
 msgstr ""
 
@@ -1145,44 +1202,60 @@ msgstr ""
 msgid "Ese correo no es válido."
 msgstr ""
 
-#: includes/Matricula_Identidad.php:107
+#: includes/Matricula_Identidad.php:108
 msgid "No se ha podido completar la matrícula. Revisa los datos."
 msgstr ""
 
-#: includes/Matricula_Identidad.php:169
+#: includes/Matricula_Identidad.php:173
 msgid "Te matriculas como"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:175
+#: includes/Matricula_Identidad.php:179
 msgid "Tu nombre"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:192
-msgid "Tengo 14 años o más."
-msgstr ""
-
-#: includes/Matricula_Identidad.php:196
-msgid "Necesito factura"
-msgstr ""
-
-#: includes/Matricula_Identidad.php:199
-msgid "Razón social"
-msgstr ""
-
-#: includes/Matricula_Identidad.php:201
-msgid "Dirección fiscal"
+#: includes/Matricula_Identidad.php:190
+msgid "Leer las condiciones de venta"
 msgstr ""
 
 #: includes/Matricula_Identidad.php:204
-#: templates/curso.php:134
+msgid "Tengo 14 años o más."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:210
+msgid "Necesito factura"
+msgstr ""
+
+#: includes/Matricula_Identidad.php:212
+msgid "Los tres campos siguientes solo hacen falta si has marcado «Necesito factura»."
+msgstr ""
+
+#: includes/Matricula_Identidad.php:214
+msgid "NIF / CIF (solo con factura)"
+msgstr ""
+
+#: includes/Matricula_Identidad.php:216
+msgid "Razón social (solo con factura)"
+msgstr ""
+
+#: includes/Matricula_Identidad.php:218
+msgid "Dirección fiscal (solo con factura)"
+msgstr ""
+
+#: includes/Matricula_Identidad.php:221
+#: templates/curso.php:156
 msgid "Matricularme"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:211
-msgid "¿Ya te has matriculado? Entra aquí"
+#: includes/Matricula_Identidad.php:228
+msgid "¿Ya te matriculaste con tu correo? Entra con el enlace o el código que te enviamos"
 msgstr ""
 
-#: includes/Matricula_Identidad.php:293
+#: includes/Matricula_Identidad.php:248
+msgid "Volver al formulario de matrícula"
+msgstr ""
+
+#: includes/Matricula_Identidad.php:323
 msgid "Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar."
 msgstr ""
 
@@ -1190,33 +1263,33 @@ msgstr ""
 msgid "Mis cursos"
 msgstr ""
 
-#: includes/Mis_Cursos.php:179
+#: includes/Mis_Cursos.php:216
 msgid "Entra con tu correo para ver tus cursos."
 msgstr ""
 
-#: includes/Mis_Cursos.php:181
+#: includes/Mis_Cursos.php:218
 msgid "Acceder"
 msgstr ""
 
-#: includes/Mis_Cursos.php:197
+#: includes/Mis_Cursos.php:239
 msgid "Todavía no estás matriculado en ningún curso."
 msgstr ""
 
-#: includes/Mis_Cursos.php:201
+#: includes/Mis_Cursos.php:243
 msgid "Ver los cursos disponibles"
 msgstr ""
 
 #. translators: 1: lecciones terminadas, 2: lecciones totales, 3: porcentaje.
-#: includes/Mis_Cursos.php:235
+#: includes/Mis_Cursos.php:280
 #, php-format
 msgid "%1$d de %2$d lecciones · %3$d %%"
 msgstr ""
 
-#: includes/Mis_Cursos.php:246
+#: includes/Mis_Cursos.php:291
 msgid "Continuar"
 msgstr ""
 
-#: includes/Mis_Cursos.php:250
+#: includes/Mis_Cursos.php:295
 msgid "Ver certificado"
 msgstr ""
 
@@ -1275,7 +1348,7 @@ msgid "Has completado las lecciones y el examen sigue pendiente. Puedes hacerlo 
 msgstr ""
 
 #. translators: 1: curso, 2: alumno, 3: correo, 4: código
-#: includes/Notifications.php:336
+#: includes/Notifications.php:346
 #, php-format
 msgid ""
 "Curso terminado: %1$s\n"
@@ -1284,7 +1357,7 @@ msgid ""
 "Certificado: %4$s"
 msgstr ""
 
-#: includes/Notifications.php:345
+#: includes/Notifications.php:355
 msgid "Curso terminado"
 msgstr ""
 
@@ -1401,7 +1474,7 @@ msgid "Contenido SCORM"
 msgstr ""
 
 #: includes/SCORM.php:368
-#: templates/curso.php:163
+#: templates/curso.php:185
 msgid "Contenido del curso"
 msgstr ""
 
@@ -1413,16 +1486,20 @@ msgstr ""
 msgid "Estado no válido."
 msgstr ""
 
-#: includes/Settings.php:47
+#: includes/Settings.php:83
+msgid "Convoca Courses: falta la librería Dompdf que aporta Convoca Core. Los certificados e informes en PDF no se generarán hasta que esté disponible; el CSV y el resto del curso funcionan."
+msgstr ""
+
+#: includes/Settings.php:95
 #: templates/ajustes.php:15
 msgid "Ajustes de Convoca Courses"
 msgstr ""
 
-#: includes/Settings.php:48
+#: includes/Settings.php:96
 msgid "Ajustes"
 msgstr ""
 
-#: includes/Settings.php:249
+#: includes/Settings.php:297
 msgid "No tienes permisos para ver esta página."
 msgstr ""
 
@@ -1439,7 +1516,7 @@ msgstr ""
 msgid "El CSV no tiene preguntas legibles."
 msgstr ""
 
-#: includes/Shortcodes.php:575
+#: includes/Shortcodes.php:589
 msgid "No se ha encontrado el curso o la lección indicados."
 msgstr ""
 
@@ -1538,211 +1615,227 @@ msgstr ""
 msgid "Este curso no tiene alumnado matriculado."
 msgstr ""
 
-#: templates/acta.php:42
+#: templates/acta.php:38
+msgid "Acta de notas del curso"
+msgstr ""
+
+#: templates/acta.php:43
 #: templates/certificado.php:145
 #: templates/informe-alumno.php:41
-#: templates/notas.php:58
+#: templates/notas.php:59
 msgid "Nota final"
 msgstr ""
 
 #. translators: %s: percentage.
-#: templates/acta.php:54
+#: templates/acta.php:55
 #, php-format
 msgid "%s %%"
 msgstr ""
 
-#: templates/acta.php:61
+#: templates/acta.php:62
 msgid "sin nota"
 msgstr ""
 
-#: templates/acta.php:67
-#: templates/examen.php:179
-#: templates/examen.php:220
+#: templates/acta.php:68
+#: templates/examen.php:187
+#: templates/examen.php:229
 #: templates/informe-alumno.php:41
 msgid "aprobado"
 msgstr ""
 
-#: templates/acta.php:67
-#: templates/examen.php:179
-#: templates/examen.php:220
+#: templates/acta.php:68
+#: templates/examen.php:187
+#: templates/examen.php:229
 msgid "no aprobado"
 msgstr ""
 
-#: templates/acta.php:69
+#: templates/acta.php:70
 msgid "(provisional)"
 msgstr ""
 
 #: templates/ajustes.php:19
+msgid "La migración del material de los cursos de pago está pendiente: hay adjuntos que todavía pueden descargarse por URL directa. Se procesan por lotes al cargar el sitio."
+msgstr ""
+
+#: templates/ajustes.php:25
 msgid "Las lecciones de vídeo son una función PRO. Sin licencia, los cursos funcionan con texto, adjuntos y PDF."
 msgstr ""
 
-#: templates/ajustes.php:26
+#: templates/ajustes.php:34
 msgid "Vídeo (PRO)"
 msgstr ""
 
-#: templates/ajustes.php:28
+#: templates/ajustes.php:36
 msgid "El vídeo no se aloja en este plugin: se firma una URL de corta duración contra un almacenamiento compatible con S3 (R2, B2, Wasabi, MinIO)."
 msgstr ""
 
-#: templates/ajustes.php:33
+#: templates/ajustes.php:40
+msgid "Sección no activa sin licencia PRO: estos campos se guardan, pero no se usan hasta activarla."
+msgstr ""
+
+#: templates/ajustes.php:47
 msgid "Endpoint"
 msgstr ""
 
-#: templates/ajustes.php:42
+#: templates/ajustes.php:56
 msgid "Bucket"
 msgstr ""
 
-#: templates/ajustes.php:50
+#: templates/ajustes.php:64
 msgid "Región"
 msgstr ""
 
-#: templates/ajustes.php:58
+#: templates/ajustes.php:72
 msgid "Clave de acceso"
 msgstr ""
 
-#: templates/ajustes.php:66
+#: templates/ajustes.php:80
 msgid "Secreto"
 msgstr ""
 
-#: templates/ajustes.php:70
+#: templates/ajustes.php:84
 msgid "Se guarda cifrado. Déjalo vacío para conservar el actual."
 msgstr ""
 
-#: templates/ajustes.php:74
+#: templates/ajustes.php:88
 msgid "Prefijo de objetos"
 msgstr ""
 
-#: templates/ajustes.php:82
+#: templates/ajustes.php:96
 msgid "Estilo de ruta"
 msgstr ""
 
-#: templates/ajustes.php:86
+#: templates/ajustes.php:100
 msgid "Usar estilo de ruta (bucket en la ruta). Desmarca para estilo virtual-host."
 msgstr ""
 
-#: templates/ajustes.php:92
+#: templates/ajustes.php:106
 msgid "Datos de la entidad"
 msgstr ""
 
-#: templates/ajustes.php:94
+#: templates/ajustes.php:108
 msgid "Los usan las condiciones de venta y el recibo. Cada organización rellena los suyos; no vienen escritos en el código."
 msgstr ""
 
 #. translators: %s: lista de campos que faltan.
-#: templates/ajustes.php:102
+#: templates/ajustes.php:116
 #, php-format
 msgid "Faltan datos para publicar las condiciones de venta: %s."
 msgstr ""
 
-#: templates/ajustes.php:128
+#: templates/ajustes.php:142
 msgid "Texto de las condiciones"
 msgstr ""
 
-#: templates/ajustes.php:130
+#: templates/ajustes.php:144
 msgid "Déjalo vacío para usar el texto de fábrica. Si escribes el tuyo, sustituye al de fábrica: cada instalación pone el que le corresponda. Puedes usar los marcadores {{nombre}}, {{nif}}, {{email_desistimiento}}, {{direccion}} y {{telefono}}."
 msgstr ""
 
-#: templates/ajustes.php:140
+#: templates/ajustes.php:155
 msgid "Casilla de consentimiento"
 msgstr ""
 
-#: templates/ajustes.php:142
+#: templates/ajustes.php:157
 msgid "Es la casilla que hay que marcar para matricularse. Sin ella no se puede invocar la excepción del artículo 103.m: los 14 días de desistimiento se respetan completos."
 msgstr ""
 
-#: templates/ajustes.php:155
+#: templates/ajustes.php:171
 msgid "Ofrecer también la renuncia expresa al desistimiento (solo si la entidad lo tiene autorizado)."
 msgstr ""
 
-#: templates/ajustes.php:159
+#: templates/ajustes.php:175
 msgid "La casilla es opcional y solo alcanza al contenido digital: quien no la marque conserva los 14 días completos. Al guardar la matrícula se archiva el texto exacto que se mostró, con la fecha, la IP y el navegador, para poder demostrar el consentimiento."
 msgstr ""
 
-#: templates/ajustes.php:162
+#: templates/ajustes.php:178
 msgid "Solo se ofrece en los cursos marcados como «100 % digital»: si el curso tiene sesiones en directo, tutorías o material físico, esa parte queda fuera de la excepción y la casilla no aparece."
 msgstr ""
 
-#: templates/ajustes.php:172
+#: templates/ajustes.php:180
+msgid "Texto de la casilla de renuncia"
+msgstr ""
+
+#: templates/ajustes.php:190
 msgid "Texto de la casilla de renuncia. Debe decir con claridad que se pierde el derecho al empezar a consumir el contenido, que la casilla es opcional y que el alcance es solo el contenido digital. Si se deja vacío, se usa la redacción de fábrica."
 msgstr ""
 
 #. translators: 1: versión de fábrica, 2: fecha del cambio.
-#: templates/ajustes.php:180
+#: templates/ajustes.php:198
 #, php-format
 msgid "Estás usando un texto propio, no el de fábrica (versión %1$s). Desde el cambio, la responsabilidad del redactado es de la entidad. Fecha del último cambio: %2$s."
 msgstr ""
 
-#: templates/ajustes.php:182
+#: templates/ajustes.php:200
 msgid "sin registrar"
 msgstr ""
 
 #. translators: %s: versión del texto de fábrica.
-#: templates/ajustes.php:192
+#: templates/ajustes.php:210
 #, php-format
 msgid "El texto de fábrica está revisado contra el TRLGDCU (versión %s). Si lo cambias, la revisión deja de aplicar y el redactado pasa a ser responsabilidad de la entidad."
 msgstr ""
 
-#: templates/ajustes.php:201
+#: templates/ajustes.php:219
 msgid "Cada organización firma con su propia identidad. Sin logo configurado se usa el del tema; sin firma, el nombre del sitio."
 msgstr ""
 
-#: templates/ajustes.php:205
+#: templates/ajustes.php:223
 msgid "Logo"
 msgstr ""
 
-#: templates/ajustes.php:208
-msgid "Ver biblioteca de medios"
+#: templates/ajustes.php:226
+msgid "Elegir logo"
 msgstr ""
 
-#: templates/ajustes.php:210
-msgid "Identificador del adjunto (PNG o JPEG). Déjalo en 0 para usar el logo del tema. Se incrusta en el PDF: tiene que ser un fichero de este sitio."
-msgstr ""
-
-#: templates/ajustes.php:215
-msgid "Firma"
-msgstr ""
-
-#: templates/ajustes.php:218
-msgid "Nombre de quien expide el certificado. Vacío: el nombre del sitio."
-msgstr ""
-
-#: templates/ajustes.php:222
-msgid "Cargo"
-msgstr ""
-
-#: templates/ajustes.php:225
-msgid "Aparece bajo la firma. Opcional."
-msgstr ""
-
-#: templates/ajustes.php:230
-msgid "Datos"
+#: templates/ajustes.php:228
+msgid "Pulsa «Elegir logo» para escoger la imagen (PNG o JPEG) de la biblioteca de medios; el número es su identificador. Déjalo en 0 para usar el logo del tema. Se incrusta en el PDF: tiene que ser un fichero de este sitio."
 msgstr ""
 
 #: templates/ajustes.php:233
-msgid "Ficha del curso"
+msgid "Firma"
 msgstr ""
 
-#: templates/ajustes.php:237
-msgid "Usar la plantilla del plugin para la ficha del curso."
+#: templates/ajustes.php:236
+msgid "Nombre de quien expide el certificado. Vacío: el nombre del sitio."
 msgstr ""
 
 #: templates/ajustes.php:240
-msgid "Desmarcado (por defecto), la ficha la pinta el tema. Márcalo si el tema la muestra como una entrada cualquiera, sin matrícula ni programa. Un tema puede sustituirla con convoca-curso.php."
+msgid "Cargo"
 msgstr ""
 
-#: templates/ajustes.php:245
-msgid "Retención del registro"
+#: templates/ajustes.php:243
+msgid "Aparece bajo la firma. Opcional."
 msgstr ""
 
-#: templates/ajustes.php:250
-msgid "Días que se conservan las conexiones. La purga diaria deja un ancla para verificar la cadena."
+#: templates/ajustes.php:248
+msgid "Datos del sitio y desinstalación"
 msgstr ""
 
-#: templates/ajustes.php:254
-msgid "Al desinstalar"
+#: templates/ajustes.php:251
+msgid "Ficha del curso"
+msgstr ""
+
+#: templates/ajustes.php:255
+msgid "Imponer la plantilla del plugin para la ficha del curso."
 msgstr ""
 
 #: templates/ajustes.php:258
+msgid "Desmarcado (por defecto), la ficha usa la del tema solo si el tema trae una (convoca-curso.php o single-convoca_curso.php); si no la trae, el plugin pinta la suya con matrícula y programa. Márcalo para imponerla aunque el tema tenga la suya."
+msgstr ""
+
+#: templates/ajustes.php:263
+msgid "Retención del registro"
+msgstr ""
+
+#: templates/ajustes.php:268
+msgid "Días que se conservan las conexiones. La purga diaria deja un ancla para verificar la cadena."
+msgstr ""
+
+#: templates/ajustes.php:272
+msgid "Al desinstalar"
+msgstr ""
+
+#: templates/ajustes.php:276
 msgid "Conservar cursos, matrículas y progreso al desinstalar el plugin."
 msgstr ""
 
@@ -1754,67 +1847,76 @@ msgstr ""
 msgid "Código de verificación"
 msgstr ""
 
-#: templates/curso.php:43
+#: templates/curso.php:27
+msgid "Para abrir esta lección necesitas matricularte en el curso. La matrícula está en esta misma página."
+msgstr ""
+
+#: templates/curso.php:29
+#: templates/leccion-bloqueada.php:20
+msgid "Esta lección se abre cuando completes las anteriores."
+msgstr ""
+
+#: templates/curso.php:57
 #: templates/metabox-curso.php:26
 msgid "Plazas"
 msgstr ""
 
-#: templates/curso.php:46
+#: templates/curso.php:60
 msgid "sin límite"
 msgstr ""
 
-#: templates/curso.php:53
+#: templates/curso.php:67
 msgid "sí"
 msgstr ""
 
-#: templates/curso.php:69
+#: templates/curso.php:83
 msgid "Tu matrícula está pendiente de pago."
 msgstr ""
 
-#: templates/curso.php:73
+#: templates/curso.php:87
 msgid "Completar el pago"
 msgstr ""
 
 #. translators: 1: completed lessons, 2: total lessons, 3: percentage.
-#: templates/curso.php:87
+#: templates/curso.php:107
 #: templates/lecciones-acordeon.php:29
-#: templates/lecciones.php:28
+#: templates/lecciones.php:29
 #, php-format
 msgid "%1$d de %2$d lecciones completadas (%3$s %%)."
 msgstr ""
 
-#: templates/curso.php:97
+#: templates/curso.php:120
 msgid "Ver el recibo del pago"
 msgstr ""
 
-#: templates/curso.php:105
+#: templates/curso.php:127
 msgid "Tu certificado"
 msgstr ""
 
-#: templates/curso.php:107
+#: templates/curso.php:129
 msgid "Código de verificación:"
 msgstr ""
 
-#: templates/curso.php:112
+#: templates/curso.php:134
 msgid "Descargar el certificado (PDF)"
 msgstr ""
 
-#: templates/curso.php:115
+#: templates/curso.php:137
 #: templates/verificar.php:41
 msgid "Verificar"
 msgstr ""
 
 #. translators: %s: course price.
-#: templates/curso.php:130
+#: templates/curso.php:152
 #, php-format
 msgid "Comprar plaza — %s"
 msgstr ""
 
-#: templates/curso.php:150
-msgid "Si ya tienes cuenta en la web, entra por aquí."
+#: templates/curso.php:172
+msgid "¿Tienes cuenta de usuario en esta web? Inicia sesión para matricularte con ella."
 msgstr ""
 
-#: templates/curso.php:156
+#: templates/curso.php:178
 msgid "Inicia sesión para matricularte"
 msgstr ""
 
@@ -1827,156 +1929,170 @@ msgid "Ver entregas"
 msgstr ""
 
 #: templates/entregas.php:37
-msgid "Este curso no tiene entregas todavía."
+msgid "Elige un curso para ver sus entregas."
 msgstr ""
 
-#: templates/entregas.php:46
-msgid "Entregada"
+#: templates/entregas.php:39
+msgid "Este curso todavía no tiene tareas ni entregas."
 msgstr ""
 
 #: templates/entregas.php:48
+msgid "Entregada"
+msgstr ""
+
+#: templates/entregas.php:50
 msgid "Nota y comentario"
 msgstr ""
 
-#: templates/entregas.php:49
+#: templates/entregas.php:51
 msgid "Corregir"
 msgstr ""
 
-#: templates/entregas.php:78
+#: templates/entregas.php:80
 msgid "fichero"
 msgstr ""
 
-#: templates/entregas.php:82
+#: templates/entregas.php:84
 msgid "ver texto"
 msgstr ""
 
-#: templates/entregas.php:94
+#: templates/entregas.php:96
 msgid "sin corregir"
 msgstr ""
 
-#: templates/entregas.php:115
+#: templates/entregas.php:117
+#: templates/entregas.php:118
 msgid "Comentario para el alumno"
 msgstr ""
 
-#: templates/entregas.php:118
+#: templates/entregas.php:121
 msgid "Guardar corrección"
 msgstr ""
 
-#: templates/entregas.php:128
+#: templates/entregas.php:131
 msgid "Escribir a todo el alumnado"
 msgstr ""
 
-#: templates/entregas.php:134
+#: templates/entregas.php:137
 msgid "Asunto"
 msgstr ""
 
-#: templates/entregas.php:138
+#: templates/entregas.php:141
+#: templates/entregas.php:142
 msgid "Mensaje para el alumnado"
 msgstr ""
 
 #. translators: %d: number of students.
-#: templates/entregas.php:144
+#: templates/entregas.php:148
 #, php-format
 msgid "Se manda a %d personas, una a una, por la cola de correo del ecosistema."
 msgstr ""
 
-#: templates/entregas.php:150
+#: templates/entregas.php:154
 msgid "Enviar mensaje"
 msgstr ""
 
-#: templates/entregas.php:157
+#: templates/entregas.php:161
 msgid "Corrección en lote disponible con licencia PRO: cada entrega se guarda por separado, así que no se pisa la corrección de otro tutor."
 msgstr ""
 
 #. translators: %s: minimum score, 0-100.
-#: templates/examen.php:47
+#: templates/examen.php:51
 #, php-format
 msgid "Nota mínima para aprobar: %s sobre 100."
 msgstr ""
 
 #. translators: %d: minutes.
-#: templates/examen.php:55
+#: templates/examen.php:59
 #, php-format
 msgid " Tiempo máximo: %d minutos; al pasarse, el intento se cierra sin corregir."
 msgstr ""
 
 #. translators: 1: attempts used, 2: attempts allowed.
-#: templates/examen.php:64
+#: templates/examen.php:68
 #, php-format
 msgid " Intentos: %1$d de %2$d usados."
 msgstr ""
 
-#: templates/examen.php:74
+#: templates/examen.php:78
 msgid "Inicia sesión para hacer el examen."
 msgstr ""
 
-#: templates/examen.php:78
+#: templates/examen.php:82
 msgid "Necesitas estar matriculado en el curso para hacer el examen."
 msgstr ""
 
-#: templates/examen.php:80
+#: templates/examen.php:84
 msgid "Ver el curso"
 msgstr ""
 
-#: templates/examen.php:85
+#: templates/examen.php:89
 msgid "Tu acceso a este curso ha caducado: puedes consultar tus notas, pero ya no abrir exámenes."
 msgstr ""
 
-#: templates/examen.php:89
+#: templates/examen.php:93
 msgid "El examen se abre cuando completes las lecciones que pide el curso."
 msgstr ""
 
-#: templates/examen.php:93
+#: templates/examen.php:97
+msgid "Has aprobado este examen: ya no hace falta otro intento."
+msgstr ""
+
+#: templates/examen.php:101
 msgid "Has usado todos los intentos de este examen."
 msgstr ""
 
 #. translators: %s: points.
-#: templates/examen.php:116
+#: templates/examen.php:124
 #, php-format
 msgid "(%s puntos)"
 msgstr ""
 
-#: templates/examen.php:144
+#: templates/examen.php:152
 msgid "Enviar examen"
 msgstr ""
 
-#: templates/examen.php:155
+#: templates/examen.php:163
 msgid "Abrir examen"
 msgstr ""
 
-#: templates/examen.php:167
+#: templates/examen.php:175
 msgid "Resultado del intento"
 msgstr ""
 
-#: templates/examen.php:169
+#: templates/examen.php:177
 msgid "El intento se ha cerrado por tiempo: no se ha corregido."
 msgstr ""
 
 #. translators: %s: score, 0-100.
-#: templates/examen.php:175
+#: templates/examen.php:183
 #: templates/tareas.php:100
 #, php-format
 msgid "Nota: %s"
 msgstr ""
 
-#: templates/examen.php:188
+#: templates/examen.php:196
 msgid "correcta"
 msgstr ""
 
-#: templates/examen.php:188
+#: templates/examen.php:196
 msgid "incorrecta"
 msgstr ""
 
-#: templates/examen.php:203
+#: templates/examen.php:209
+msgid "Intentos de este examen"
+msgstr ""
+
+#: templates/examen.php:212
 msgid "Intento"
 msgstr ""
 
-#: templates/examen.php:204
+#: templates/examen.php:213
 #: templates/verificar.php:53
 msgid "Fecha"
 msgstr ""
 
-#: templates/examen.php:218
+#: templates/examen.php:227
 msgid "cerrado por tiempo"
 msgstr ""
 
@@ -2012,10 +2128,6 @@ msgstr ""
 msgid "Sin respuesta."
 msgstr ""
 
-#: templates/leccion-bloqueada.php:20
-msgid "Esta lección se abre cuando completes las anteriores."
-msgstr ""
-
 #: templates/leccion-bloqueada.php:22
 msgid "Necesitas matricularte en el curso para ver esta lección."
 msgstr ""
@@ -2024,54 +2136,54 @@ msgstr ""
 msgid "Ir a la portada del curso"
 msgstr ""
 
-#: templates/leccion.php:22
+#: templates/leccion.php:25
 msgid "Duración"
 msgstr ""
 
 #. translators: %d: minutes.
-#: templates/leccion.php:26
+#: templates/leccion.php:29
 #: templates/lecciones-acordeon.php:95
 #, php-format
 msgid "%d min"
 msgstr ""
 
-#: templates/leccion.php:38
+#: templates/leccion.php:41
 msgid "El vídeo de esta lección requiere una licencia PRO activa. El resto del curso sigue disponible."
 msgstr ""
 
-#: templates/leccion.php:44
+#: templates/leccion.php:47
 msgid "Tu navegador no puede reproducir este vídeo."
 msgstr ""
 
-#: templates/leccion.php:45
+#: templates/leccion.php:48
 msgid "Descargar el vídeo"
 msgstr ""
 
-#: templates/leccion.php:49
+#: templates/leccion.php:52
 msgid "El vídeo de esta lección todavía no está configurado."
 msgstr ""
 
-#: templates/leccion.php:63
+#: templates/leccion.php:66
 msgid "Abrir el PDF de la lección"
 msgstr ""
 
-#: templates/leccion.php:64
+#: templates/leccion.php:67
 msgid "Descargar el adjunto"
 msgstr ""
 
-#: templates/leccion.php:69
+#: templates/leccion.php:72
 msgid "Esta lección todavía no tiene el fichero adjunto."
 msgstr ""
 
-#: templates/leccion.php:75
+#: templates/leccion.php:78
 msgid "Lección completada"
 msgstr ""
 
-#: templates/leccion.php:81
+#: templates/leccion.php:84
 msgid "Marcar como completada"
 msgstr ""
 
-#: templates/leccion.php:86
+#: templates/leccion.php:89
 msgid "Volver al curso"
 msgstr ""
 
@@ -2090,16 +2202,16 @@ msgid "Este módulo todavía no tiene lecciones."
 msgstr ""
 
 #: templates/lecciones-acordeon.php:102
-#: templates/lecciones.php:64
+#: templates/lecciones.php:65
 msgid "completada"
 msgstr ""
 
 #: templates/lecciones-acordeon.php:104
-#: templates/lecciones.php:66
+#: templates/lecciones.php:67
 msgid "bloqueada"
 msgstr ""
 
-#: templates/lecciones.php:60
+#: templates/lecciones.php:61
 msgid "sin página"
 msgstr ""
 
@@ -2184,7 +2296,7 @@ msgid "Días de acceso"
 msgstr ""
 
 #: templates/metabox-curso.php:109
-msgid "Días contados desde la matrícula; 0 = sin caducidad. Al vencer, el curso queda en solo lectura: se ven el progreso, las notas y el certificado, pero no se avanza."
+msgid "Días contados desde la matrícula; por defecto 365 (12 meses), 0 = sin caducidad. Al vencer, el curso queda en solo lectura: se ven el progreso, las notas y el certificado, pero no se avanza."
 msgstr ""
 
 #: templates/metabox-curso.php:113
@@ -2298,7 +2410,7 @@ msgstr ""
 
 #: templates/metabox-leccion.php:51
 #: templates/metabox-modulo.php:31
-#: templates/metabox-preguntas.php:118
+#: templates/metabox-preguntas.php:138
 msgid "Orden"
 msgstr ""
 
@@ -2359,7 +2471,7 @@ msgid "Editar pregunta"
 msgstr ""
 
 #: templates/metabox-preguntas.php:71
-#: templates/metabox-preguntas.php:129
+#: templates/metabox-preguntas.php:149
 msgid "Añadir pregunta"
 msgstr ""
 
@@ -2372,45 +2484,92 @@ msgid "Opciones"
 msgstr ""
 
 #. translators: %d: option number.
-#: templates/metabox-preguntas.php:108
+#: templates/metabox-preguntas.php:102
+#, php-format
+msgid "Correcta: opción %d"
+msgstr ""
+
+#. translators: %d: option number.
+#: templates/metabox-preguntas.php:117
+#: templates/metabox-preguntas.php:128
 #, php-format
 msgid "Opción %d"
 msgstr ""
 
-#: templates/metabox-preguntas.php:112
+#: templates/metabox-preguntas.php:132
 msgid "Marca la casilla de la respuesta correcta. En las de respuesta múltiple, marca todas: una de más anula la pregunta. En verdadero/falso, las opciones son siempre Verdadero y Falso."
 msgstr ""
 
-#: templates/metabox-preguntas.php:116
+#: templates/metabox-preguntas.php:136
 msgid "Puntos"
 msgstr ""
 
-#: templates/metabox-preguntas.php:123
+#: templates/metabox-preguntas.php:143
 msgid "Explicación (se enseña al corregir)"
 msgstr ""
 
-#: templates/metabox-preguntas.php:129
+#: templates/metabox-preguntas.php:149
 msgid "Guardar pregunta"
 msgstr ""
 
-#: templates/metabox-preguntas.php:136
+#: templates/metabox-preguntas.php:156
 msgid "Banco compartido (PRO)"
 msgstr ""
 
-#: templates/metabox-preguntas.php:139
+#: templates/metabox-preguntas.php:159
 msgid "Exportar preguntas en CSV"
 msgstr ""
 
-#: templates/metabox-preguntas.php:148
+#: templates/metabox-preguntas.php:168
 msgid "Importar preguntas (CSV con cabecera)"
 msgstr ""
 
-#: templates/metabox-preguntas.php:152
+#: templates/metabox-preguntas.php:172
 msgid "Columnas: tipo;enunciado;opcion1;opcion2;opcion3;opcion4;correctas;puntos;explicacion. En «correctas», los números de opción empezando en 1."
 msgstr ""
 
-#: templates/metabox-preguntas.php:155
+#: templates/metabox-preguntas.php:175
 msgid "Importar"
+msgstr ""
+
+#: templates/metabox-tarea.php:26
+msgid "Una tarea sin curso no aparece en ninguna ficha ni se puede entregar."
+msgstr ""
+
+#: templates/metabox-tarea.php:47
+msgid "Plazo de entrega"
+msgstr ""
+
+#: templates/metabox-tarea.php:51
+msgid "Vacío si la tarea no tiene fecha límite."
+msgstr ""
+
+#: templates/metabox-tarea.php:55
+msgid "Peso en la nota final (%)"
+msgstr ""
+
+#: templates/metabox-tarea.php:66
+msgid "Permitir que la entrega lleve un fichero adjunto."
+msgstr ""
+
+#: templates/metabox-tarea.php:71
+msgid "Examen que la corrige"
+msgstr ""
+
+#: templates/metabox-tarea.php:74
+msgid "— Corrección manual —"
+msgstr ""
+
+#: templates/metabox-tarea.php:81
+msgid "Si eliges un examen, la tarea es tipo test y la nota sale del examen: nadie tiene que corregirla a mano."
+msgstr ""
+
+#: templates/metabox-tarea.php:83
+msgid "Elige el curso y guarda la tarea para poder seleccionar un examen suyo."
+msgstr ""
+
+#: templates/metabox-tarea.php:85
+msgid "Este curso todavía no tiene exámenes: la tarea se corrige a mano."
 msgstr ""
 
 #: templates/notas.php:21
@@ -2425,45 +2584,55 @@ msgstr ""
 msgid "Este curso no tiene exámenes ni tareas: no hay nota que calcular."
 msgstr ""
 
-#: templates/notas.php:33
-msgid "Pieza"
+#: templates/notas.php:31
+msgid "Tus notas en este curso"
 msgstr ""
 
 #: templates/notas.php:34
+msgid "Pieza"
+msgstr ""
+
+#: templates/notas.php:35
 msgid "Peso"
 msgstr ""
 
-#: templates/notas.php:43
+#: templates/notas.php:44
 msgid "examen"
 msgstr ""
 
-#: templates/notas.php:43
+#: templates/notas.php:44
 msgid "tarea"
 msgstr ""
 
-#: templates/notas.php:48
+#: templates/notas.php:49
 msgid "pendiente"
 msgstr ""
 
-#: templates/notas.php:62
+#. translators: %s: weight evaluated so far, 0-100.
+#: templates/notas.php:66
+#, php-format
+msgid "%s de 100"
+msgstr ""
+
+#: templates/notas.php:73
 msgid "sin nota todavía"
 msgstr ""
 
 #. translators: %s: minimum score.
-#: templates/notas.php:75
+#: templates/notas.php:86
 #, php-format
 msgid "Mínimo para aprobar: %s sobre 100."
 msgstr ""
 
-#: templates/notas.php:80
+#: templates/notas.php:91
 msgid "Aprobado."
 msgstr ""
 
-#: templates/notas.php:82
+#: templates/notas.php:93
 msgid "Todavía no aprobado."
 msgstr ""
 
-#: templates/notas.php:85
+#: templates/notas.php:96
 msgid "La nota es provisional: faltan piezas sin corregir."
 msgstr ""
 
@@ -2565,4 +2734,8 @@ msgstr ""
 
 #: templates/verificar.php:76
 msgid "No existe ningún certificado con ese código."
+msgstr ""
+
+#: templates/verificar.php:85
+msgid "Ver cursos"
 msgstr ""

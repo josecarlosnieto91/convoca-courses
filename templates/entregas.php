@@ -33,9 +33,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php submit_button( __( 'Ver entregas', 'convoca-courses' ), 'secondary', 'submit', false ); ?>
 	</form>
 
-	<?php if ( $course_id > 0 && empty( $entregas ) ) : ?>
-		<p><?php esc_html_e( 'Este curso no tiene entregas todavía.', 'convoca-courses' ); ?></p>
-	<?php elseif ( $course_id > 0 ) : ?>
+	<?php if ( $course_id <= 0 ) : ?>
+		<p><?php esc_html_e( 'Elige un curso para ver sus entregas.', 'convoca-courses' ); ?></p>
+	<?php elseif ( empty( $entregas ) ) : ?>
+		<p><?php esc_html_e( 'Este curso todavía no tiene tareas ni entregas.', 'convoca-courses' ); ?></p>
+	<?php else : ?>
 		<h2><?php echo esc_html( (string) $course_title ); ?></h2>
 
 		<table class="widefat striped convoca-courses-entregas">
@@ -71,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<?php endif; ?>
 						</td>
 						<td><?php echo esc_html( (string) get_the_title( (int) $convoca_entrega['task_id'] ) ); ?></td>
-						<td><?php echo esc_html( (string) $convoca_entrega['entregada_en'] ); ?></td>
+						<td><?php echo esc_html( \Convoca\Courses\Fechas::legible( (string) $convoca_entrega['entregada_en'] ) ); ?></td>
 						<td>
 							<?php echo esc_html( (string) $convoca_entrega['estado'] ); ?>
 							<?php if ( '' !== $convoca_adjunto ) : ?>
@@ -112,7 +114,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 										value="<?php echo esc_attr( (string) $convoca_entrega['nota'] ); ?>" />
 								</p>
 								<p>
-									<textarea name="convoca_comentario" rows="2" class="large-text" placeholder="<?php esc_attr_e( 'Comentario para el alumno', 'convoca-courses' ); ?>"><?php echo esc_textarea( (string) $convoca_entrega['comentario'] ); ?></textarea>
+									<label for="convoca_comentario_<?php echo esc_attr( (string) $convoca_entrega['id'] ); ?>"><?php esc_html_e( 'Comentario para el alumno', 'convoca-courses' ); ?></label>
+									<textarea id="convoca_comentario_<?php echo esc_attr( (string) $convoca_entrega['id'] ); ?>" name="convoca_comentario" rows="2" class="large-text" placeholder="<?php esc_attr_e( 'Comentario para el alumno', 'convoca-courses' ); ?>"><?php echo esc_textarea( (string) $convoca_entrega['comentario'] ); ?></textarea>
 								</p>
 								<p>
 									<button type="submit" class="button button-primary"><?php esc_html_e( 'Guardar corrección', 'convoca-courses' ); ?></button>
@@ -135,7 +138,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<input type="text" id="convoca_asunto" name="convoca_asunto" class="regular-text" />
 				</p>
 				<p>
-					<textarea name="convoca_mensaje" rows="4" class="large-text" placeholder="<?php esc_attr_e( 'Mensaje para el alumnado', 'convoca-courses' ); ?>"></textarea>
+					<label for="convoca_mensaje"><?php esc_html_e( 'Mensaje para el alumnado', 'convoca-courses' ); ?></label>
+					<textarea id="convoca_mensaje" name="convoca_mensaje" rows="4" class="large-text" placeholder="<?php esc_attr_e( 'Mensaje para el alumnado', 'convoca-courses' ); ?>"></textarea>
 				</p>
 				<p class="description">
 					<?php

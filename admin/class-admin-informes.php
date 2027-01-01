@@ -72,7 +72,8 @@ class Admin_Informes {
 		echo '<h1>' . esc_html__( 'Informes por alumno', 'convoca-courses' ) . '</h1>';
 
 		if ( ! Pro::enabled( 'informes_alumno' ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Los informes son una función PRO.', 'convoca-courses' ) . '</p></div></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Los informes son una función PRO.', 'convoca-courses' )
+				. ' <a href="' . esc_url( License::url_licencia() ) . '">' . esc_html__( 'Ir a Licencia', 'convoca-courses' ) . '</a></p></div></div>';
 			return;
 		}
 

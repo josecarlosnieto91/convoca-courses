@@ -39,7 +39,7 @@ class Admin_Registro {
 		add_submenu_page(
 			'edit.php?post_type=' . CPT_Curso::TYPE,
 			__( 'Registro de conexiones', 'convoca-courses' ),
-			__( 'Conexiones', 'convoca-courses' ),
+			__( 'Registro de conexiones', 'convoca-courses' ),
 			'convoca_manage_courses',
 			self::PAGE,
 			array( $this, 'render' )
@@ -60,7 +60,8 @@ class Admin_Registro {
 		echo '<h1>' . esc_html__( 'Registro de conexiones', 'convoca-courses' ) . '</h1>';
 
 		if ( ! Pro::enabled( 'registro_conexiones' ) ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'El registro inalterable es una función PRO.', 'convoca-courses' ) . '</p></div></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'El registro inalterable es una función PRO.', 'convoca-courses' )
+				. ' <a href="' . esc_url( License::url_licencia() ) . '">' . esc_html__( 'Ir a Licencia', 'convoca-courses' ) . '</a></p></div></div>';
 			return;
 		}
 

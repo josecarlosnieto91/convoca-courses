@@ -157,7 +157,7 @@ final class CierresDeAuditoriaTest extends TestCase {
 	public function test_el_progreso_va_por_usuario_cuando_se_pide(): void {
 		$fuente = $this->fuente( 'includes/Access.php' );
 
-		$ini = strpos( $fuente, 'private static function lecciones_hechas(' );
+		$ini = strpos( $fuente, 'static function lecciones_hechas(' );
 		$this->assertNotFalse( $ini );
 		$cuerpo = substr( $fuente, $ini, 1400 );
 

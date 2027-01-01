@@ -35,6 +35,35 @@ class Settings {
 		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'aviso_dompdf' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
+	}
+
+	/**
+	 * Selector de medios para el logo del certificado (courses#124).
+	 *
+	 * @return void
+	 */
+	public static function assets(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- solo lectura de la pantalla actual.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( (string) $_GET['page'] ) ) : '';
+
+		if ( self::PAGE !== $page ) {
+			return;
+		}
+
+		if ( function_exists( 'wp_enqueue_media' ) ) {
+			wp_enqueue_media();
+		}
+
+		if ( function_exists( 'wp_enqueue_script' ) ) {
+			wp_enqueue_script(
+				'convoca-courses-ajustes',
+				CONVOCA_COURSES_URL . 'assets/js/ajustes.js',
+				array(),
+				CONVOCA_COURSES_VERSION,
+				true
+			);
+		}
 	}
 
 	/**

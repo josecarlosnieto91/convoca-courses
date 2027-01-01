@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="convoca-courses convoca-courses-tasks">
 	<?php if ( '' !== $notice ) : ?>
-		<div class="convoca-courses-notice"><?php echo esc_html( (string) $notice ); ?></div>
+		<div class="convoca-courses-notice" role="status"><?php echo esc_html( (string) $notice ); ?></div>
 	<?php endif; ?>
 
 	<?php if ( empty( $tasks ) ) : ?>
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$convoca_puede   = $can_submit;
 		?>
 		<section class="convoca-courses-task" id="convoca-tarea-<?php echo esc_attr( (string) $convoca_tarea['id'] ); ?>">
-			<h4><?php echo esc_html( (string) $convoca_tarea['title'] ); ?></h4>
+			<h3><?php echo esc_html( (string) $convoca_tarea['title'] ); ?></h3>
 
 			<p class="convoca-courses-task__meta">
 				<?php if ( '' !== (string) $convoca_tarea['deadline'] ) : ?>
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					printf(
 						/* translators: %s: deadline date. */
 						esc_html__( 'Plazo: %s', 'convoca-courses' ),
-						esc_html( (string) $convoca_tarea['deadline'] )
+						esc_html( \Convoca\Courses\Fechas::legible( (string) $convoca_tarea['deadline'] ) )
 					);
 					?>
 				<?php else : ?>
@@ -72,7 +72,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						printf(
 							/* translators: %s: submission date and time. */
 							esc_html__( 'Entregada el %s.', 'convoca-courses' ),
-							esc_html( (string) $convoca_entrega['entregada_en'] )
+							esc_html( \Convoca\Courses\Fechas::legible( (string) $convoca_entrega['entregada_en'] ) )
 						);
 						?>
 						<?php if ( 'fuera_de_plazo' === $convoca_entrega['estado'] ) : ?>

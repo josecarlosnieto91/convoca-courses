@@ -30,6 +30,15 @@ class License {
 	public const GRACE_DAYS = 30;
 
 	/**
+	 * URL de la pantalla de licencia de Convoca Core (courses#132).
+	 *
+	 * @return string
+	 */
+	public static function url_licencia(): string {
+		return admin_url( 'admin.php?page=convoca-license' );
+	}
+
+	/**
 	 * ¿Hay licencia PRO activa para el módulo?
 	 *
 	 * @return bool
