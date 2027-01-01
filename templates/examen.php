@@ -37,7 +37,7 @@ if ( ! $logged_in ) {
 	<h3 class="convoca-courses-exam__title"><?php echo esc_html( (string) $title ); ?></h3>
 
 	<?php if ( '' !== $notice ) : ?>
-		<div class="convoca-courses-notice"><?php echo esc_html( $notice ); ?></div>
+		<div class="convoca-courses-notice" role="status"><?php echo esc_html( $notice ); ?></div>
 	<?php endif; ?>
 
 	<?php if ( '' !== (string) $intro ) : ?>

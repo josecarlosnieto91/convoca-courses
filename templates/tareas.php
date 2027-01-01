@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="convoca-courses convoca-courses-tasks">
 	<?php if ( '' !== $notice ) : ?>
-		<div class="convoca-courses-notice"><?php echo esc_html( (string) $notice ); ?></div>
+		<div class="convoca-courses-notice" role="status"><?php echo esc_html( (string) $notice ); ?></div>
 	<?php endif; ?>
 
 	<?php if ( empty( $tasks ) ) : ?>
