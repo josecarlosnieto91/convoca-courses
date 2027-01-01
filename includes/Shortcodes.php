@@ -214,8 +214,10 @@ class Shortcodes {
 			return self::error_box();
 		}
 
+		$resumen = strtolower( (string) $atts['resumen'] );
+
 		self::$renderizando = true;
-		$html               = self::render_course( $course_id, 'no' !== strtolower( (string) $atts['resumen'] ) );
+		$html               = self::render_course( $course_id, 'no' !== $resumen );
 		self::$renderizando = false;
 
 		return $html;
