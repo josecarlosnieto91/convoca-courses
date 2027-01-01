@@ -383,6 +383,35 @@ class Condiciones {
 	}
 
 	/**
+	 * URL de la página que publica las condiciones de venta, si existe.
+	 *
+	 * Busca una página publicada con el shortcode `[convoca_condiciones]`. Si la entidad está
+	 * incompleta el shortcode no pinta nada, así que tampoco se enlaza (courses#120).
+	 *
+	 * @return string URL o cadena vacía.
+	 */
+	public static function url_condiciones(): string {
+		if ( ! Entidad::completa() ) {
+			return '';
+		}
+
+		$paginas = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_s -- una búsqueda por formulario de matrícula.
+				's'              => '[' . self::SHORTCODE . ']',
+			)
+		);
+
+		$pagina = isset( $paginas[0] ) ? (int) $paginas[0] : 0;
+
+		return $pagina > 0 ? (string) get_permalink( $pagina ) : '';
+	}
+
+	/**
 	 * Shortcode: `[convoca_condiciones]`.
 	 *
 	 * @return string

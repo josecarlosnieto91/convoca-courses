@@ -218,8 +218,20 @@ body.dark,
 	text-decoration: line-through;
 }
 
-.convoca-courses__lesson.is-locked {
-	opacity: 0.55;
+/*
+ * Lección bloqueada: el estado lo dicen el badge y un color de texto con contraste AA.
+ *
+ * Antes el bloque entero bajaba a `opacity: 0.55`: el título quedaba en 3,79:1 y el tipo en 2,65:1
+ * (courses#116). Los tokens de abajo dan 7,96:1 y 6,44:1 sobre blanco y sobre el fondo del badge.
+ */
+.convoca-courses__lesson.is-locked .convoca-courses__lesson-title,
+.convoca-courses__lesson.is-locked .convoca-courses__lesson-type {
+	color: var(--cc-ink-soft);
+}
+
+.convoca-courses__lesson.is-locked .convoca-courses__lesson-number {
+	background: var(--cc-border);
+	color: var(--cc-ink);
 }
 
 .convoca-courses .convoca-courses__badge {
@@ -595,6 +607,11 @@ body.dark,
 		overflow-x: auto;
 		white-space: nowrap;
 	}
+}
+
+/* A 320 px el input de archivo de la tarea se salía 26 px de la pantalla (courses#119). */
+.convoca-courses input[type="file"] {
+	max-width: 100%;
 }
 
 /*

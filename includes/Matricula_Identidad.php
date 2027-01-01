@@ -103,12 +103,16 @@ class Matricula_Identidad {
 				'factura'     => __( 'Para la factura hacen falta el NIF y la razón social.', 'convoca-courses' ),
 				'nif'         => __( 'Ese NIF no es válido. Revisa el número y la letra.', 'convoca-courses' ),
 				'correo'      => __( 'Ese correo no es válido.', 'convoca-courses' ),
+				'bot'         => __( 'El formulario se ha enviado demasiado rápido o sin los campos de seguridad. Espera unos segundos y vuelve a enviarlo.', 'convoca-courses' ),
 			);
 			$mensaje  = $mensajes[ $clave ] ?? __( 'No se ha podido completar la matrícula. Revisa los datos.', 'convoca-courses' );
 
-			return '<div class="convoca-matricula convoca-alert convoca-alert--warning">'
+			// El aviso va junto al formulario: antes se pintaba solo el aviso y el formulario
+			// desaparecía hasta recargar (courses#115).
+			return '<div class="convoca-matricula convoca-alert convoca-alert--warning" role="alert">'
 				. esc_html( $mensaje )
-				. '</div>';
+				. '</div>'
+				. self::formulario( $course_id );
 		}
 
 		return self::formulario( $course_id );
@@ -177,8 +181,16 @@ class Matricula_Identidad {
 		}
 
 		// Consentimiento informado: sin marcarlo no hay matrícula, y sin él no se puede invocar el 103.m.
-		$html .= '<p><label><input type="checkbox" name="consentimiento" value="1" required /> ';
-		$html .= esc_html( Condiciones::texto_consentimiento() ) . '</label></p>';
+		// Si el sitio publica `[convoca_condiciones]` en una página, la casilla lleva a leerlas (courses#120).
+		$html                   .= '<p><label><input type="checkbox" name="consentimiento" value="1" required /> ';
+		$html                   .= esc_html( Condiciones::texto_consentimiento() ) . '</label>';
+		$convoca_condiciones_url = Condiciones::url_condiciones();
+		if ( '' !== $convoca_condiciones_url ) {
+			$html .= ' <a href="' . esc_url( $convoca_condiciones_url ) . '" target="_blank" rel="noopener">'
+				. esc_html__( 'Leer las condiciones de venta', 'convoca-courses' )
+				. '</a>';
+		}
+		$html .= '</p>';
 
 		// La casilla va aparte de la de condiciones, sin marcar y solo en cursos cien por cien digitales: la
 		// excepción del 103.m no cubre directos, tutorías ni material físico.
@@ -192,13 +204,18 @@ class Matricula_Identidad {
 		$html .= esc_html__( 'Tengo 14 años o más.', 'convoca-courses' ) . '</label></p>';
 
 		// Factura: opcional. Los datos solo se piden si se marca, y el servidor los exige entonces.
+		// Se etiquetan como «solo con factura» porque antes salían siempre y parecían obligatorios
+		// (courses#120).
 		$html .= '<p><label><input type="checkbox" name="factura" value="1" /> ';
 		$html .= esc_html__( 'Necesito factura', 'convoca-courses' ) . '</label></p>';
-		$html .= '<p><label for="convoca-nif-' . esc_attr( (string) $course_id ) . '">' . esc_html__( 'NIF / CIF', 'convoca-courses' ) . '</label>';
+		$html .= '<p class="convoca-matricula__factura-aviso">'
+			. esc_html__( 'Los tres campos siguientes solo hacen falta si has marcado «Necesito factura».', 'convoca-courses' )
+			. '</p>';
+		$html .= '<p><label for="convoca-nif-' . esc_attr( (string) $course_id ) . '">' . esc_html__( 'NIF / CIF (solo con factura)', 'convoca-courses' ) . '</label>';
 		$html .= '<input type="text" id="convoca-nif-' . esc_attr( (string) $course_id ) . '" name="factura_nif" autocomplete="off" /></p>';
-		$html .= '<p><label for="convoca-razon-' . esc_attr( (string) $course_id ) . '">' . esc_html__( 'Razón social', 'convoca-courses' ) . '</label>';
+		$html .= '<p><label for="convoca-razon-' . esc_attr( (string) $course_id ) . '">' . esc_html__( 'Razón social (solo con factura)', 'convoca-courses' ) . '</label>';
 		$html .= '<input type="text" id="convoca-razon-' . esc_attr( (string) $course_id ) . '" name="factura_razon" autocomplete="organization" /></p>';
-		$html .= '<p><label for="convoca-direccion-' . esc_attr( (string) $course_id ) . '">' . esc_html__( 'Dirección fiscal', 'convoca-courses' ) . '</label>';
+		$html .= '<p><label for="convoca-direccion-' . esc_attr( (string) $course_id ) . '">' . esc_html__( 'Dirección fiscal (solo con factura)', 'convoca-courses' ) . '</label>';
 		$html .= '<input type="text" id="convoca-direccion-' . esc_attr( (string) $course_id ) . '" name="factura_direccion" autocomplete="street-address" /></p>';
 
 		$html .= '<p><button type="submit" class="convoca-boton">' . esc_html__( 'Matricularme', 'convoca-courses' ) . '</button></p>';
@@ -208,11 +225,27 @@ class Matricula_Identidad {
 		// Si la página de acceso no existe, mejor no poner enlace que mandar a la portada (courses#38).
 		if ( Identidad_Acceso::pagina() > 0 ) {
 			$html .= '<p class="convoca-matricula__acceso"><a href="' . esc_url( Identidad_Acceso::url_acceso() ) . '">'
-				. esc_html__( '¿Ya te has matriculado? Entra aquí', 'convoca-courses' )
+				. esc_html__( '¿Ya te matriculaste con tu correo? Entra con el enlace o el código que te enviamos', 'convoca-courses' )
 				. '</a></p>';
 		}
 
 		return '<div class="convoca-matricula">' . $html . '</div>';
+	}
+
+	/**
+	 * Enlace de vuelta al formulario para los avisos que se quedan en `wp_die`.
+	 *
+	 * @param int $course Curso.
+	 * @return string HTML.
+	 */
+	private static function enlace_vuelta( int $course ): string {
+		$destino = wp_get_referer();
+
+		if ( ! $destino ) {
+			$destino = $course > 0 ? (string) get_permalink( $course ) : home_url( '/' );
+		}
+
+		return '<p><a href="' . esc_url( $destino ) . '">' . esc_html__( 'Volver al formulario de matrícula', 'convoca-courses' ) . '</a></p>';
 	}
 
 	/**
@@ -265,9 +298,9 @@ class Matricula_Identidad {
 
 		if ( ! wp_verify_nonce( $nonce, self::ACCION ) ) {
 			// Un nonce caducado es una petición inválida del cliente, no una caída: 403 y no 500
-			// (courses#33).
+			// (courses#33). Con enlace de vuelta: antes era una pantalla sin salida (courses#126).
 			wp_die(
-				esc_html__( 'La petición ha caducado. Vuelve a intentarlo.', 'convoca-courses' ),
+				esc_html__( 'La petición ha caducado. Vuelve a intentarlo.', 'convoca-courses' ) . self::enlace_vuelta( $course ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texto escapado y enlace escapado en enlace_vuelta().
 				'',
 				array( 'response' => 403 )
 			);
@@ -275,22 +308,19 @@ class Matricula_Identidad {
 
 		// Honeypot y trampa de tiempo, como en el acceso por correo: sin esto, un script con correos
 		// inventados llena las plazas y dispara correos a terceros (auditoría 2026-12, courses#77).
+		// Vuelve al formulario con el aviso, como los demás errores recuperables (courses#126).
 		if ( class_exists( '\\Convoca\\Core\\Anti_Bot' ) ) {
 			$motivo_bot = \Convoca\Core\Anti_Bot::motivo( $_POST );
 
 			if ( null !== $motivo_bot ) {
-				wp_die(
-					esc_html__( 'No hemos podido validar el formulario. Vuelve a intentarlo.', 'convoca-courses' ),
-					'',
-					array( 'response' => 400 )
-				);
+				self::volver_con_error( $course, 'bot' );
 			}
 		}
 
 		// La matrícula es pública: 10 altas por hora y conexión.
 		if ( class_exists( '\\Convoca\\Core\\Utils' ) && ! \Convoca\Core\Utils::check_rate_limit( 'convoca_courses_matricula', 10, 3600 ) ) {
 			wp_die(
-				esc_html__( 'Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar.', 'convoca-courses' ),
+				esc_html__( 'Demasiadas solicitudes de matrícula. Espera un rato y vuelve a probar.', 'convoca-courses' ) . self::enlace_vuelta( $course ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texto escapado y enlace escapado en enlace_vuelta().
 				'',
 				array( 'response' => 429 )
 			);

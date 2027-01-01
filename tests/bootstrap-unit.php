@@ -719,3 +719,24 @@ if ( ! function_exists( 'wp_clear_scheduled_hook' ) ) {
 		return 1;
 	}
 }
+
+if ( ! function_exists( 'wp_date' ) ) {
+	/**
+	 * Formatea una marca de tiempo en la zona que se le pase, como `wp_date()`.
+	 *
+	 * @param string             $format    Formato de PHP.
+	 * @param int|null           $timestamp Marca de tiempo.
+	 * @param DateTimeZone|mixed $timezone  Zona.
+	 * @return string
+	 */
+	function wp_date( $format, $timestamp = null, $timezone = null ) {
+		$ts = null === $timestamp ? time() : (int) $timestamp;
+
+		if ( $timezone instanceof DateTimeZone ) {
+			$momento = new DateTimeImmutable( '@' . $ts );
+			return $momento->setTimezone( $timezone )->format( (string) $format );
+		}
+
+		return gmdate( (string) $format, $ts );
+	}
+}

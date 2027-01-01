@@ -27,7 +27,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php elseif ( empty( $pieces ) ) : ?>
 		<p><?php esc_html_e( 'Este curso no tiene exámenes ni tareas: no hay nota que calcular.', 'convoca-courses' ); ?></p>
 	<?php else : ?>
-		<table class="convoca-courses-table convoca-courses-grades__table">
+		<table class="convoca-courses-table convoca-courses-grades__table" tabindex="0">
+			<caption class="screen-reader-text"><?php esc_html_e( 'Tus notas en este curso', 'convoca-courses' ); ?></caption>
 			<thead>
 				<tr>
 					<th><?php esc_html_e( 'Pieza', 'convoca-courses' ); ?></th>
@@ -56,7 +57,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<tfoot>
 				<tr>
 					<th><?php esc_html_e( 'Nota final', 'convoca-courses' ); ?></th>
-					<th><?php echo esc_html( number_format_i18n( (float) $weight, 2 ) ); ?></th>
+					<th>
+						<?php
+						// El peso de la fila de total es el de las piezas ya evaluadas: enseñarlo solo
+						// («60,00») parecía el peso del curso (courses#129).
+						printf(
+							/* translators: %s: weight evaluated so far, 0-100. */
+							esc_html__( '%s de 100', 'convoca-courses' ),
+							esc_html( number_format_i18n( (float) $weight, 2 ) )
+						);
+						?>
+					</th>
 					<th>
 						<?php if ( null === $final ) : ?>
 							<?php esc_html_e( 'sin nota todavía', 'convoca-courses' ); ?>

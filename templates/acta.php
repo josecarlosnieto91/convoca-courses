@@ -34,7 +34,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( empty( $rows ) ) : ?>
 		<p><?php esc_html_e( 'Este curso no tiene alumnado matriculado.', 'convoca-courses' ); ?></p>
 	<?php else : ?>
-		<table class="convoca-courses-table convoca-courses-gradebook__table">
+		<table class="convoca-courses-table convoca-courses-gradebook__table" tabindex="0">
+			<caption class="screen-reader-text"><?php esc_html_e( 'Acta de notas del curso', 'convoca-courses' ); ?></caption>
 			<thead>
 				<tr>
 					<th><?php esc_html_e( 'Alumno', 'convoca-courses' ); ?></th>
